@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npx wrangler pages dev dist`. Never commit .dev.vars.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+MASTER_KEY=base64-of-32-random-bytes
+ADMIN_EMAIL=you@example.com

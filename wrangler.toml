@@ -1,0 +1,23 @@
+name = "bandmate"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bandmate"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+
+[vars]
+FIREBASE_PROJECT_ID = "bandmate-english"
+FIREBASE_API_KEY = "REPLACE_WITH_FIREBASE_WEB_API_KEY"
+FIREBASE_AUTH_DOMAIN = "bandmate-english.firebaseapp.com"
+FIREBASE_APP_ID = "REPLACE_WITH_FIREBASE_APP_ID"
+TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
+ACCESS_AUD = "REPLACE_WITH_ACCESS_APP_AUD"
+# Secrets (wrangler pages secret put): TURNSTILE_SECRET, MASTER_KEY, ADMIN_EMAIL
