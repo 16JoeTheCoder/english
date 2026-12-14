@@ -9,15 +9,15 @@ binding = "AI"
 [[d1_databases]]
 binding = "DB"
 database_name = "bandmate"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "1e5f7a3e-50d9-4a94-845b-99f5c9fb97ff"
 migrations_dir = "migrations"
 
 [vars]
 FIREBASE_PROJECT_ID = "bandmate-english"
-FIREBASE_API_KEY = "REPLACE_WITH_FIREBASE_WEB_API_KEY"
+FIREBASE_API_KEY = "AIzaSyAQFsVqtsAWTn1LgxtRlK2I3KUtsCtHrHw"
 FIREBASE_AUTH_DOMAIN = "bandmate-english.firebaseapp.com"
-FIREBASE_APP_ID = "REPLACE_WITH_FIREBASE_APP_ID"
-TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
-ACCESS_TEAM_DOMAIN = "REPLACE_WITH_TEAM.cloudflareaccess.com"
-ACCESS_AUD = "REPLACE_WITH_ACCESS_APP_AUD"
+FIREBASE_APP_ID = "1:1037964243598:web:2aa95296a45af1f1a10fdf"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGvJO2dexXWLkA5B"
+ACCESS_TEAM_DOMAIN = "builtbyjosef.cloudflareaccess.com"
+ACCESS_AUD = "df5fb2d227172fb241431a81c651dd96436d1f91ce47611c993576e5acc6bc35"
 # Secrets (wrangler pages secret put): TURNSTILE_SECRET, MASTER_KEY, ADMIN_EMAIL
