@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { task1, task2, t1Prompt, T2_TAIL } from '../../shared/content';
 import { words } from '../../shared/grade';
 import { Chart } from '../components/Chart';
-import { api } from '../lib/api';
-import { token } from '../lib/auth';
+import { api, apiPut, apiDelete } from '../lib/api';
 import { nav, query } from '../lib/router';
+import { markEssay } from '../lib/mark';
+import { useTitle } from '../components/ui';
 
 const STEPS: Record<'T1' | 'T2', string[]> = {
   T2: ['Reading your essay', 'Checking your position against the question', 'Following how each paragraph links', 'Weighing your vocabulary', 'Marking grammar, sentence by sentence', 'Choosing the fixes that matter most', 'Rewriting your weakest paragraph'],
@@ -25,9 +26,24 @@ export function Write({ task }: { task: 'T1' | 'T2' }) {
   const [err, setErr] = useState('');
 
   useEffect(() => { sessionStorage.setItem(key + ':t', String(start)); const i = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(i); }, []);
-  useEffect(() => { localStorage.setItem(key, essay); }, [essay]);
+  useTitle(task === 'T1' ? 'Writing Task 1' : 'Writing Task 2');
+  // Drafts save locally at once and to the cloud after a pause, so they follow you between devices.
+  const [sync, setSync] = useState<'idle' | 'saving' | 'saved' | 'offline'>('idle');
+  const loaded = useRef(false);
   useEffect(() => {
-    if (parent && !essay) api(`/api/attempts/${parent}`).then(a => setEssay(a.essay)).catch(() => {});
+    localStorage.setItem(key, essay); localStorage.setItem(key + ':at', String(Date.now()));
+    if (!loaded.current) return;
+    setSync('saving');
+    const t = setTimeout(() => apiPut('/api/drafts', { task, promptId: pid, essay, updatedAt: Date.now() }).then(() => setSync('saved')).catch(() => setSync('offline')), 1500);
+    return () => clearTimeout(t);
+  }, [essay]);
+  useEffect(() => {
+    const local = Number(localStorage.getItem(key + ':at')) || 0;
+    api<any>(`/api/drafts?task=${task}&promptId=${pid}`).then(d => {
+      if (d?.essay && d.updated_at > local && d.essay !== essay) setEssay(d.essay);
+      else if (!essay && parent) api(`/api/attempts/${parent}`).then(a => setEssay(a.essay)).catch(() => {});
+    }).catch(() => { if (parent && !essay) api(`/api/attempts/${parent}`).then(a => setEssay(a.essay)).catch(() => {}); })
+      .finally(() => { loaded.current = true; });
   }, []);
 
   const left = mins * 60 - Math.floor((nowT - start) / 1000);
@@ -42,7 +58,8 @@ export function Write({ task }: { task: 'T1' | 'T2' }) {
     <div class="writebar"><div class="wrap">
       <span class={`timer ${left < 0 ? 'over' : ''}`} aria-label="Time left" role="timer">{clock}</span>
       {left < 0 && <span class="err small">Time is up. Keep going if you like; the real test would stop here.</span>}
-      <span class="mono small muted" style="margin-left:auto" aria-live="polite">{wc} / {min} words</span>
+      <span class="small muted" style="margin-left:auto">{sync === 'saving' ? 'Saving…' : sync === 'saved' ? 'Saved to your account' : sync === 'offline' ? 'Saved on this device' : ''}</span>
+      <span class="mono small muted" aria-live="polite">{wc} / {min} words</span>
       <button class="btn pen" disabled={wc < 50} onClick={() => { setErr(''); setPhase('grading'); }}>Submit for marking</button>
     </div></div>
     <div class="wrap">
@@ -56,7 +73,7 @@ export function Write({ task }: { task: 'T1' | 'T2' }) {
           <p class="kind">{task === 'T1' ? 'Writing Task 1' : `Writing Task 2 · ${d2!.kind}`}</p>
           {d1 ? <><p>{t1Prompt(d1)}</p><Chart d={d1} /></> : <><p><b>{d2!.text}</b></p><p>{T2_TAIL}</p></>}
           {parent && <p class="note-box small">Revising an earlier attempt. Your new mark will show the change.</p>}
-          <p class="small muted">Your draft saves on this device as you type. <a href={`/write/${task === 'T1' ? 1 : 2}?n=${Date.now()}`} onClick={() => { localStorage.removeItem(key); sessionStorage.removeItem(key + ':t'); }}>Try a different question</a></p>
+          <p class="small muted">Your draft saves as you type and follows you to other devices. <a href={`/write/${task === 'T1' ? 1 : 2}?n=${Date.now()}`} onClick={() => { localStorage.removeItem(key); sessionStorage.removeItem(key + ':t'); apiDelete(`/api/drafts?task=${task}&promptId=${pid}`).catch(() => {}); }}>Try a different question</a> · <a href="/write/mock">Full 60-minute mock</a></p>
         </div>
         <div class={tab === 'prompt' ? 'hide-m' : ''}>
           <label for="essay" class="small muted">Your answer</label>
@@ -79,48 +96,12 @@ function Grading({ task, pid, essay, parent, onFail, draftKey }: { task: 'T1' | 
     return () => { clearInterval(i); clearInterval(j); stop.current.abort(); };
   }, []);
 
-  async function grade(): Promise<{ raw: string; route: string }> {
-    const r = await fetch('/api/grade', {
-      method: 'POST', signal: stop.current.signal,
-      headers: { authorization: `Bearer ${await token()}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ task, promptId: pid, essay }),
-    });
-    if (!r.ok || !r.body) throw new Error(((await r.json().catch(() => ({}))) as any).error || 'Marking failed.');
-    const route = r.headers.get('x-route') || '?';
-    const rd = r.body.pipeThrough(new TextDecoderStream()).getReader();
-    let buf = '', raw = '', th = '';
-    for (;;) {
-      const { value, done } = await rd.read();
-      if (done) break;
-      buf += value;
-      const parts = buf.split('\n'); buf = parts.pop()!;
-      for (const line of parts) {
-        if (!line.startsWith('data:')) continue;
-        const data = line.slice(5).trim();
-        if (!data || data === '[DONE]') continue;
-        try {
-          const d = JSON.parse(data).choices?.[0]?.delta || {};
-          const r1 = d.reasoning_content ?? d.reasoning;
-          if (r1) th += r1;
-          if (d.content) raw += d.content;
-        } catch { /* ignore keep-alives */ }
-      }
-      const m = raw.match(/^\s*<think>([\s\S]*?)(<\/think>|$)/);
-      setThink(th + (m ? m[1] : ''));
-    }
-    return { raw, route };
-  }
-
   async function run() {
     try {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const { raw, route } = await grade();
-        try {
-          const { id } = await api('/api/attempts', { task, promptId: pid, essay, raw, route, ms: Date.now() - t0, parentId: parent });
-          localStorage.removeItem(draftKey); sessionStorage.removeItem(draftKey + ':t');
-          return nav(`/result/${id}`);
-        } catch (e: any) { if (e.status !== 422 || attempt === 1) throw e; setStep(0); setThink(''); }
-      }
+      const id = await markEssay({ task, promptId: pid, essay, parentId: parent, signal: stop.current.signal, onThink: setThink, onRetry: () => { setStep(0); setThink(''); } });
+      localStorage.removeItem(draftKey); sessionStorage.removeItem(draftKey + ':t');
+      apiDelete(`/api/drafts?task=${task}&promptId=${pid}`).catch(() => {});
+      nav(`/result/${id}`);
     } catch (e: any) {
       if (e?.name !== 'AbortError') onFail(e?.message || 'Marking failed. Your essay is still here.');
     }

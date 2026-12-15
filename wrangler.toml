@@ -21,3 +21,7 @@ TURNSTILE_SITE_KEY = "0x4AAAAAAGvJO2dexXWLkA5B"
 ACCESS_TEAM_DOMAIN = "builtbyjosef.cloudflareaccess.com"
 ACCESS_AUD = "df5fb2d227172fb241431a81c651dd96436d1f91ce47611c993576e5acc6bc35"
 # Secrets (wrangler pages secret put): TURNSTILE_SECRET, MASTER_KEY, ADMIN_EMAIL
+
+[[r2_buckets]]
+binding = "AUDIO"
+bucket_name = "bandmate-audio"

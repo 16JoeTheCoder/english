@@ -1,0 +1,721 @@
+{
+  "id": "r2",
+  "title": "Practice Test 2",
+  "blurb": "Desalination, dry-stone walls and the debate over measuring wellbeing, with flow-chart, table, matching and writer's-view questions.",
+  "passages": [
+    {
+      "id": "r2p1",
+      "title": "Fresh Water from the Sea",
+      "subtitle": "How engineers learned to turn salt water into a reliable supply, and the problems that remain",
+      "paragraphs": [
+        {
+          "text": "For most of human history, the sea has been a cruel joke played on the thirsty: an almost limitless reservoir of water that cannot be drunk. Sailors in the ancient world knew that boiling seawater and catching the steam produced something drinkable, and by the eighteenth century some naval ships carried crude stills. Yet these devices burned so much fuel for so little water that they were kept for emergencies and remained a last resort. Only in the second half of the twentieth century did desalination become an industry rather than a curiosity. Today, by one widely quoted estimate, some eighteen thousand plants supply part or all of the drinking water of around three hundred million people."
+        },
+        {
+          "text": "The first large installations were thermal. In a method known as multi-stage flash distillation, seawater is heated and then released into a series of chambers, each kept at a lower pressure than the one before. Because water boils at a lower temperature when pressure falls, part of the incoming flow 'flashes' instantly into vapour, which condenses on tubes carrying cooler seawater and is collected as fresh water. The design is robust and tolerates dirty or exceptionally salty feed water, which helps to explain why it spread so rapidly around the Persian Gulf, where cheap oil and gas made its enormous appetite for heat affordable. Many thermal plants were built beside power stations so that they could use their waste steam, an arrangement engineers call co-generation."
+        },
+        {
+          "text": "The rival technology grew out of a laboratory puzzle. Osmosis is the natural tendency of water to pass through a membrane from a weaker solution into a stronger one. Apply enough pressure to the salty side, however, and the flow reverses: water molecules are squeezed out through the membrane while most of the dissolved salt is left behind. The principle was understood long before anyone could exploit it, because early membranes were either too leaky or too slow. The breakthrough came in 1962, when the chemist Ruth Halvorsen, working in a small university laboratory in Oregon, produced a cellulose film with a dense outer 'skin' only a fraction of a micron thick, supported by a spongy layer beneath. Her membrane let water through many times faster than anything before it. Modern membranes are made from polyamide rather than cellulose, and they are wound into tight spirals so that a single pressure vessel can hold an enormous surface area."
+        },
+        {
+          "text": "A modern reverse osmosis plant follows a well-established sequence. Seawater is drawn in through pipes that extend several hundred metres offshore, where screens keep out fish and debris. Because membranes clog easily, the water then undergoes pretreatment: it is passed through beds of sand and, increasingly, through ultrafiltration units that remove algae and fine sediment. Next, high-pressure pumps raise the water to between 55 and 70 times atmospheric pressure and force it against the membranes. Roughly 45 per cent emerges as fresh water, known in the industry as permeate; the remainder, now about twice as salty as the sea, is called brine. Before the brine is discharged, it flows through an energy recovery device, which transfers its pressure to the incoming seawater and so reduces the work the pumps must do. Finally, because the permeate is so pure that it would corrode pipes and taste flat, minerals such as calcium are added back before the water enters the public supply."
+        },
+        {
+          "text": "Energy remains the industry's central preoccupation. In the 1980s, producing a cubic metre of fresh water by reverse osmosis consumed around eight kilowatt-hours of electricity; the best plants now need less than three, a saving owed largely to energy recovery devices. Thermal plants typically use several times as much energy, although much of it is low-grade heat that would otherwise be wasted. Even so, physics sets a floor. The theoretical minimum energy needed to separate salt from seawater is a little over one kilowatt-hour per cubic metre, and most engineers believe practical plants will never come close to it. Further gains, they argue, will come from cheaper electricity, particularly solar power, rather than from improvements to the membranes themselves."
+        },
+        {
+          "text": "The most stubborn problem, however, is what to do with the brine. For every litre of drinking water, a seawater plant produces roughly 1.2 litres of concentrated waste, often containing traces of the chemicals used in pretreatment. Discharged carelessly, the dense brine sinks and spreads across the seabed, where it can starve bottom-dwelling creatures of oxygen. Modern outfalls therefore use diffusers, rows of nozzles that spray the brine upwards so that it mixes rapidly with the surrounding water. Some researchers see the waste as a resource rather than a burden: a pilot project at Port Ellery in Western Australia is extracting magnesium and lithium from brine, while others are testing whether it can be used to farm salt-tolerant algae. Whether such schemes can operate at scale is still unclear, but they hint at a future in which the sea gives up more than its water."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r2p1g1",
+          "type": "summary_completion",
+          "instructions": "Complete the flow-chart below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "title": "Producing drinking water by reverse osmosis",
+          "limit": {
+            "words": 2
+          },
+          "template": "-> Seawater enters through long offshore pipes, where [[1]] stop fish and debris getting in\n-> Pretreatment: sand beds and ultrafiltration take out algae and fine [[2]] that would block the membranes\n-> [[3]] raise the water to 55-70 atmospheres and drive it against the membranes\n-> About 45% passes through as permeate; the saltier remainder (brine) is set aside\n-> Before discharge, the brine's [[4]] is passed on to the seawater coming into the plant\n-> Minerals such as [[5]] are put back so that the water does not damage pipes or taste flat",
+          "items": [
+            {
+              "n": 1,
+              "prompt": "",
+              "answer": [
+                "screens",
+                "screen"
+              ],
+              "evidenceQuote": "where screens keep out fish and debris",
+              "explanation": "The intake pipes have screens that keep out fish and debris. 'Pipes' is the tempting wrong answer, but the pipes carry the water in; it is the screens that block unwanted material."
+            },
+            {
+              "n": 2,
+              "prompt": "",
+              "answer": [
+                "sediment",
+                "fine sediment"
+              ],
+              "evidenceQuote": "through ultrafiltration units that remove algae and fine sediment",
+              "explanation": "Ultrafiltration removes algae and fine sediment, and the flow-chart already supplies 'algae and fine'. 'Sand' is the trap: the sand beds do the filtering, they are not what gets removed."
+            },
+            {
+              "n": 3,
+              "prompt": "",
+              "answer": [
+                "high-pressure pumps",
+                "pumps"
+              ],
+              "evidenceQuote": "high-pressure pumps raise the water to between 55 and 70 times atmospheric pressure and force it against the membranes",
+              "explanation": "The high-pressure pumps raise the pressure and force the water against the membranes. 'Pressure vessel' is a trap from the previous paragraph: the vessel only holds the membranes, it does not push the water."
+            },
+            {
+              "n": 4,
+              "prompt": "",
+              "answer": [
+                "pressure"
+              ],
+              "evidenceQuote": "which transfers its pressure to the incoming seawater",
+              "explanation": "The energy recovery device transfers the brine's pressure to the incoming seawater. 'Energy' is tempting because of the device's name, but the passage says it transfers pressure, not energy."
+            },
+            {
+              "n": 5,
+              "prompt": "",
+              "answer": [
+                "calcium"
+              ],
+              "evidenceQuote": "minerals such as calcium are added back before the water enters the public supply",
+              "explanation": "Calcium is the mineral named as being added back to stop corrosion and a flat taste. Magnesium appears later in the passage, but it is something extracted from brine, not added to the drinking water."
+            }
+          ]
+        },
+        {
+          "id": "r2p1g2",
+          "type": "tfng",
+          "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+          "items": [
+            {
+              "n": 6,
+              "prompt": "In the eighteenth century, stills were the main source of drinking water on naval ships.",
+              "answer": [
+                "FALSE"
+              ],
+              "evidenceQuote": "they were kept for emergencies and remained a last resort",
+              "explanation": "The stills were kept for emergencies and were a last resort, so they were not the main supply. Candidates who notice only that ships 'carried crude stills' may wrongly choose TRUE."
+            },
+            {
+              "n": 7,
+              "prompt": "The availability of inexpensive fuel helped thermal desalination to spread in the Gulf region.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "where cheap oil and gas made its enormous appetite for heat affordable",
+              "explanation": "Cheap oil and gas made the method's heavy heat use affordable, which helps explain its spread around the Gulf. It is not NOT GIVEN: the sentence links the spread directly to this cause."
+            },
+            {
+              "n": 8,
+              "prompt": "Halvorsen's membrane was quickly adopted by commercial desalination plants.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "Her membrane let water through many times faster than anything before it.",
+              "explanation": "The passage says the membrane was a breakthrough and much faster, but says nothing about when or whether companies used it. Calling it a 'breakthrough' tempts candidates into TRUE, but speed of adoption is never mentioned."
+            },
+            {
+              "n": 9,
+              "prompt": "Polyamide membranes last longer than membranes made from cellulose.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "Modern membranes are made from polyamide rather than cellulose",
+              "explanation": "The passage only says that modern membranes use polyamide instead of cellulose. It gives no reason for the change and makes no comparison of how long they last, so assuming greater durability is reading in information."
+            },
+            {
+              "n": 10,
+              "prompt": "The most efficient reverse osmosis plants now use less than half the electricity that was required in the 1980s.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "consumed around eight kilowatt-hours of electricity; the best plants now need less than three",
+              "explanation": "A fall from about eight kilowatt-hours to under three is a cut of more than half. Candidates who focus on 'physics sets a floor' may wrongly think savings were small, but that refers to future gains."
+            }
+          ]
+        },
+        {
+          "id": "r2p1g3",
+          "type": "summary_completion",
+          "instructions": "Complete the table below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "limit": {
+            "words": 2
+          },
+          "table": {
+            "head": [
+              "Topic",
+              "Key point",
+              "Term or example"
+            ],
+            "rows": [
+              [
+                "Thermal plants",
+                "Often sited next to power stations so they can use waste steam",
+                "This arrangement is known as [[11]]"
+              ],
+              [
+                "Energy in reverse osmosis",
+                "Theoretical minimum is just over 1 kWh per cubic metre",
+                "Future savings expected mainly from cheaper electricity, e.g. [[12]]"
+              ],
+              [
+                "Brine disposal",
+                "Dense brine sinks and can deprive seabed animals of oxygen",
+                "[[13]] spray the brine upwards so that it mixes quickly"
+              ]
+            ]
+          },
+          "items": [
+            {
+              "n": 11,
+              "prompt": "",
+              "answer": [
+                "co-generation",
+                "cogeneration",
+                "co generation"
+              ],
+              "evidenceQuote": "an arrangement engineers call co-generation",
+              "explanation": "Using a power station's waste steam is called co-generation. 'Multi-stage flash distillation' is the trap: it names the thermal method itself, not the arrangement with the power station, and it is too long."
+            },
+            {
+              "n": 12,
+              "prompt": "",
+              "answer": [
+                "solar power",
+                "solar",
+                "solar energy"
+              ],
+              "evidenceQuote": "will come from cheaper electricity, particularly solar power",
+              "explanation": "Engineers expect future gains from cheaper electricity, particularly solar power. 'Energy recovery devices' explains past savings, not future ones, so it is the wrong answer here."
+            },
+            {
+              "n": 13,
+              "prompt": "",
+              "answer": [
+                "diffusers",
+                "diffuser"
+              ],
+              "evidenceQuote": "Modern outfalls therefore use diffusers, rows of nozzles that spray the brine upwards",
+              "explanation": "Diffusers are the rows of nozzles that spray brine upwards. 'Nozzles' describes what diffusers are made of, but the passage gives 'diffusers' as the name of the device. 'Outfalls' is wrong because the outfalls contain the diffusers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2p2",
+      "title": "The Craft of the Dry-Stone Wall",
+      "subtitle": "Walls built without mortar are being rediscovered as engineering, history and habitat",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Across the uplands of northern and western Britain, tens of thousands of kilometres of walls built without a trace of mortar divide fields, mark ancient boundaries and climb hillsides at angles that seem to defy gravity. Yet for much of the twentieth century they were treated as little more than agricultural leftovers, to be patched with wire or pushed over by machinery when they got in the way. Only recently has the dry-stone wall been reappraised as a feat of engineering, a historical document and a habitat in its own right."
+        },
+        {
+          "label": "B",
+          "text": "The oldest surviving examples are remarkably ancient. On the Atlantic coast of Ireland, field walls buried beneath peat have been dated to around 3500 BC. The great majority of walls standing today, however, are far younger. Between roughly 1750 and 1850, a wave of enclosure acts divided common grazing land into private fields, and gangs of wallers were hired to partition the hills with straight, uniform walls. The landscape historian Miriam Okafor points out that enclosure walls can be told apart from their predecessors at a glance. 'Medieval walls wander. They follow the line of least resistance around boulders and wet ground. Enclosure walls were drawn with a ruler in a lawyer's office, and they march straight up the hillside regardless of what is in the way.'"
+        },
+        {
+          "label": "C",
+          "text": "Although they may look like simple heaps, well-built walls follow precise principles. Most consist of two outer faces of carefully placed stones that lean slightly inwards, a profile known as the batter. The gap between the faces is packed tightly with small stones called hearting, and at intervals long 'through stones' span the full width of the wall, tying the two faces together. 'Gravity is the only glue,' says Tomas Bryn, who has been walling in mid-Wales for forty years. 'Every stone must be placed so that its weight presses down and inwards. Put one stone in the wrong way and in fifty years the wall will tell you about it.'"
+        },
+        {
+          "label": "D",
+          "text": "Because walls are built from whatever stone lies to hand, they vary enormously from region to region. In Galloway, in south-west Scotland, builders developed a wall with deliberate gaps so that daylight shows through it; the farmers reasoned that sheep would be reluctant to jump a structure that looked as if it might collapse. Slate walls in north Wales, by contrast, are built of thin, flat slabs set vertically like the pages of a book. Okafor argues that these differences are as much cultural as geological. 'Two valleys with identical rock can have completely different walling traditions, because the knowledge was passed down within families and communities.'"
+        },
+        {
+          "label": "E",
+          "text": "It is only in the last three decades that ecologists have taken a serious interest in walls. Alan Ferris, an ecologist working in the Lake District, found that a single well-established wall could support over a hundred species of lichen and moss. The cavities between stones shelter wrens, stoats, voles and, in some areas, rare snails. Ferris believes walls also act as corridors, allowing small animals to cross open moorland without being exposed to predators. 'Repairing a wall is not ecologically neutral,' he cautions. 'Rebuilding a collapsed section is fine, but scraping the lichens off old stones to make a repair look tidy can destroy communities that took two centuries to develop.'"
+        },
+        {
+          "label": "F",
+          "text": "Despite their value, walls have been disappearing. A national survey in 1994 estimated that almost half of England's walls were in poor condition or derelict, and that without intervention a fifth would be lost entirely within a generation. A farmer with five hundred sheep and no hired help rarely has time to rebuild walls by hand; wire fencing is quicker and cheaper. Above all, the number of people with walling skills fell sharply as older wallers retired without apprentices to follow them."
+        },
+        {
+          "label": "G",
+          "text": "In 2009 Helen Ashdown founded the Upland Wall Trust to reverse that decline. The trust's main programme, Stone Year, places trainees with experienced wallers for twelve months, paying them a modest wage while they learn. Ashdown insists that the programme should not be confined to the young. 'Our oldest trainee was sixty-one,' she says. 'What matters is patience and a good eye, not age.' Bryn, who has mentored nine Stone Year trainees, is more cautious. In his view, a year is enough to learn the basics but not the judgement that comes only from handling stone for decades. Since its launch, the scheme has trained 214 wallers, roughly two thirds of whom still work in the trade."
+        },
+        {
+          "label": "H",
+          "text": "Not everyone is convinced that training alone will save the walls. Rhys Pennant, a sheep farmer in the Brecon Beacons who completed Stone Year in 2017, says the economics remain the real obstacle. 'I can build a wall now, and I love doing it,' he says, 'but unless the subsidy schemes pay farmers properly for maintaining them, most will go on putting up fences.' Ashdown accepts that payment matters but believes attitudes are changing, pointing to the growing number of landowners who commission new walls for their beauty alone. For Okafor, the question is ultimately one of what we choose to value. 'A wall is a record of human labour written in stone,' she says. 'Once it has gone, that record cannot be rewritten.'"
+        }
+      ],
+      "groups": [
+        {
+          "id": "r2p2g1",
+          "type": "matching_info",
+          "instructions": "The passage has eight paragraphs, A-H. Which paragraph contains the following information? Write the correct letter, A-H. NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Paragraph A"
+            },
+            {
+              "key": "B",
+              "text": "Paragraph B"
+            },
+            {
+              "key": "C",
+              "text": "Paragraph C"
+            },
+            {
+              "key": "D",
+              "text": "Paragraph D"
+            },
+            {
+              "key": "E",
+              "text": "Paragraph E"
+            },
+            {
+              "key": "F",
+              "text": "Paragraph F"
+            },
+            {
+              "key": "G",
+              "text": "Paragraph G"
+            },
+            {
+              "key": "H",
+              "text": "Paragraph H"
+            }
+          ],
+          "items": [
+            {
+              "n": 14,
+              "prompt": "a warning that some repair practices can cause damage",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "scraping the lichens off old stones to make a repair look tidy can destroy communities",
+              "explanation": "Paragraph E warns that cleaning lichens off stones during a repair destroys long-established communities. Paragraph C is the trap: Bryn says a badly placed stone causes trouble later, but that is about building technique, not harm done by repair."
+            },
+            {
+              "n": 15,
+              "prompt": "a way of distinguishing walls built in different periods",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "enclosure walls can be told apart from their predecessors at a glance",
+              "explanation": "Paragraph B explains that winding medieval walls differ from straight enclosure walls. Paragraph D also describes differences between walls, but those are regional differences, not differences of age."
+            },
+            {
+              "n": 16,
+              "prompt": "an example of a wall intentionally made to appear unstable",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "sheep would be reluctant to jump a structure that looked as if it might collapse",
+              "explanation": "Paragraph D describes the Galloway walls with gaps, built to look as if they might collapse so that sheep would not jump them. Paragraph A mentions walls that 'seem to defy gravity', but that describes steep slopes, not a deliberate design."
+            },
+            {
+              "n": 17,
+              "prompt": "figures showing the extent to which walls have deteriorated",
+              "answer": [
+                "F"
+              ],
+              "evidenceQuote": "almost half of England's walls were in poor condition or derelict",
+              "explanation": "Paragraph F gives the 1994 survey figures on walls in poor condition. Paragraph G also contains figures, but they count trainees, not the condition of walls."
+            },
+            {
+              "n": 18,
+              "prompt": "a reference to walls being built purely for their visual appeal",
+              "answer": [
+                "H"
+              ],
+              "evidenceQuote": "landowners who commission new walls for their beauty alone",
+              "explanation": "Paragraph H mentions landowners who commission walls for their beauty alone. Paragraph E mentions making a repair 'look tidy', but that is about repairing old walls, not building new ones for how they look."
+            }
+          ]
+        },
+        {
+          "id": "r2p2g2",
+          "type": "matching_features",
+          "instructions": "Look at the following statements and the list of people below. Match each statement with the correct person, A-E. NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Miriam Okafor"
+            },
+            {
+              "key": "B",
+              "text": "Tomas Bryn"
+            },
+            {
+              "key": "C",
+              "text": "Alan Ferris"
+            },
+            {
+              "key": "D",
+              "text": "Helen Ashdown"
+            },
+            {
+              "key": "E",
+              "text": "Rhys Pennant"
+            }
+          ],
+          "items": [
+            {
+              "n": 19,
+              "prompt": "The builders of later walls paid little attention to the shape of the land.",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "they march straight up the hillside regardless of what is in the way",
+              "explanation": "Okafor says enclosure walls run straight up hillsides whatever is in their way. Bryn is the trap because he also talks about how walls should be built, but he describes technique, not how later walls ignored the land."
+            },
+            {
+              "n": 20,
+              "prompt": "Local walling styles owe more to inherited knowledge than to the type of rock available.",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "Two valleys with identical rock can have completely different walling traditions",
+              "explanation": "Okafor argues that walling traditions passed down in communities explain the differences between regions. The paragraph opens by linking styles to local stone, which may tempt candidates, but that is the writer's point, which Okafor then qualifies."
+            },
+            {
+              "n": 21,
+              "prompt": "Walls allow small creatures to move across exposed land in relative safety.",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "allowing small animals to cross open moorland without being exposed to predators",
+              "explanation": "Ferris believes walls act as corridors for small animals. Okafor also values walls, but as a historical record, not as wildlife routes."
+            },
+            {
+              "n": 22,
+              "prompt": "One year of training is not enough to develop expert judgement, whatever Ashdown says about trainees' qualities.",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "a year is enough to learn the basics but not the judgement that comes only from handling stone for decades",
+              "explanation": "Bryn says a year teaches the basics but not the judgement that takes decades. Ashdown is the trap: she runs Stone Year and talks about trainees' patience and age, but she does not say a year falls short."
+            },
+            {
+              "n": 23,
+              "prompt": "Whether farmers keep their walls depends more on payment than on whether they have the skills, a point that Ashdown only partly accepts.",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "unless the subsidy schemes pay farmers properly for maintaining them, most will go on putting up fences",
+              "explanation": "Pennant can build walls himself but says farmers will keep putting up fences unless subsidies pay them properly. Ashdown is the trap: she 'accepts that payment matters', but she thinks attitudes are changing anyway, so the claim belongs to Pennant."
+            }
+          ]
+        },
+        {
+          "id": "r2p2g3",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+          "limit": {
+            "words": 3,
+            "number": true
+          },
+          "items": [
+            {
+              "n": 24,
+              "prompt": "What name is given to the small stones packed into the space between a wall's two faces?",
+              "answer": [
+                "hearting"
+              ],
+              "evidenceQuote": "The gap between the faces is packed tightly with small stones called hearting",
+              "explanation": "The small stones filling the gap are called hearting. 'Through stones' is the trap: they are long stones running across the whole wall, not small packing stones."
+            },
+            {
+              "n": 25,
+              "prompt": "What do farmers often choose instead of rebuilding walls because it is faster and less expensive?",
+              "answer": [
+                "wire fencing",
+                "fencing",
+                "wire fences",
+                "wire fence",
+                "fences"
+              ],
+              "evidenceQuote": "wire fencing is quicker and cheaper",
+              "explanation": "Paragraph F says wire fencing is quicker and cheaper than rebuilding walls by hand. 'Machinery' is the trap from paragraph A: it was used to push walls over, not to replace them."
+            },
+            {
+              "n": 26,
+              "prompt": "How long does a Stone Year placement last?",
+              "answer": [
+                "twelve months",
+                "12 months",
+                "one year",
+                "a year",
+                "1 year"
+              ],
+              "evidenceQuote": "places trainees with experienced wallers for twelve months",
+              "explanation": "Trainees are placed with experienced wallers for twelve months. 'Decades' is the trap: it is the time Bryn says real judgement takes, not the length of the placement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2p3",
+      "title": "Beyond GDP: Can We Measure Wellbeing?",
+      "subtitle": "Economists have spent decades looking for a better gauge of progress. Are they any closer?",
+      "paragraphs": [
+        {
+          "text": "Few statistics have enjoyed the authority of gross domestic product. Quarterly growth figures move markets, sway elections and decide whether finance ministers keep their jobs. Yet GDP was designed for a narrow purpose: to total the market value of the goods and services a country produces, chiefly so that wartime governments could judge how much output could be diverted to the war effort. Its early architects were careful to state that it was not a measure of welfare. Over the following decades that caution was largely forgotten, and a rising GDP came to be treated, in political speeches if not in economics textbooks, as more or less synonymous with progress."
+        },
+        {
+          "text": "The objections are familiar. GDP records the money spent cleaning up an oil spill as a contribution to output, while ignoring the damage the spill has done to the coastline. It assigns no value to unpaid work, such as caring for children or elderly relatives, which by some estimates would add a third to national output if it were priced at market rates. It is indifferent to distribution: a country in which all the gains of growth go to the richest tenth of the population can post the same figure as one in which they are widely shared. And it says nothing about whether the natural resources on which future output depends are being run down."
+        },
+        {
+          "text": "Dissatisfaction has produced a small industry of alternatives. The Human Development Index, which combines income with life expectancy and years of schooling, has been published since 1990 and is widely cited, although critics complain that the weights given to its three components are arbitrary. More ambitious 'dashboard' approaches abandon the idea of a single number altogether. The Calder Institute's Wellbeing Dashboard, launched in 2014, tracks forty-two indicators, ranging from air quality and housing costs to the proportion of people who say they have someone to rely on in a crisis. Several governments have since begun publishing similar dashboards alongside their annual budgets."
+        },
+        {
+          "text": "Another approach tries to keep the appeal of a single figure while correcting GDP's blind spots. So-called adjusted measures subtract the costs of pollution and resource depletion and add an estimated value for household work and volunteering. The arithmetic is ingenious, but every adjustment requires a judgement about price. How much is a hectare of wetland worth, or an hour spent reading to a child? Different but equally defensible assumptions can produce very different totals, which makes the results easy to dispute."
+        },
+        {
+          "text": "Yet another camp argues that the most direct method is simply to ask people. Surveys of life satisfaction, in which respondents rate their lives on a scale from nought to ten, have been conducted in dozens of countries for decades. Their defenders, notably the economist Lena Vasquez, point out that the answers correlate reassuringly with the things one would expect to matter, such as health, employment and relationships, and that they capture effects that no statistician would have thought to look for. When a town's main employer closes, for example, life satisfaction falls not only among those who lose their jobs but also among their neighbours, whose incomes are unaffected."
+        },
+        {
+          "text": "Sceptics are not persuaded. Martin Adeyemi, a statistician who advised the Calder Institute in its early years, notes that average life satisfaction in many wealthy countries has barely moved in half a century, despite enormous improvements in health and living standards. To him, this suggests that people adjust their expectations to their circumstances, so that a measure built on self-reported satisfaction will register little progress whatever governments achieve. He also warns that a target based on feelings could tempt politicians to manage moods rather than conditions."
+        },
+        {
+          "text": "My own view is that both camps are partly right, and that the search for a single replacement for GDP is misguided. GDP measures something real and important; the mistake has been to treat it as a measure of everything. A dashboard is harder to summarise in a headline, but that is precisely its virtue: it obliges governments to acknowledge trade-offs rather than hide them inside an aggregate. Where I part company with the dashboard enthusiasts is over the number of indicators. Forty-two measures are too many for any minister, journalist or voter to follow, and in practice a long dashboard allows governments to point to whichever indicators happen to be improving. A shorter list of perhaps eight to ten, chosen through public consultation and fixed for at least a decade, would be far harder to manipulate."
+        },
+        {
+          "text": "Nor should subjective wellbeing be dismissed. Adeyemi's adaptation argument is a serious one, but it applies more to income than to other conditions. People do not seem to adapt fully to long commutes, chronic pain or unemployment, and surveys can expose these persistent harms more vividly than any official statistic. The sensible course is to treat life satisfaction as one indicator among several, not as the single goal of policy. What matters in the end is less the precise choice of measures than the willingness of governments to be judged by them, including in years when the figures are unflattering."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r2p3g1",
+          "type": "ynng",
+          "instructions": "Do the following statements agree with the claims of the writer? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+          "items": [
+            {
+              "n": 27,
+              "prompt": "Those who first devised GDP intended it to indicate how well a nation's people were living.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "Its early architects were careful to state that it was not a measure of welfare.",
+              "explanation": "The writer says GDP's early architects stated plainly that it did not measure welfare. Later politicians treated it as a sign of progress, which may tempt YES, but that was the later misuse, not the original intention."
+            },
+            {
+              "n": 28,
+              "prompt": "Unpaid care is the largest single activity that GDP fails to record.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "which by some estimates would add a third to national output if it were priced at market rates",
+              "explanation": "The writer gives an estimate of what unpaid work would add, but does not compare it with anything else GDP leaves out. 'A third' sounds large, which tempts YES, but 'largest' needs a comparison that the passage never makes."
+            },
+            {
+              "n": 29,
+              "prompt": "The weightings in the Human Development Index were decided by a panel of economists.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "critics complain that the weights given to its three components are arbitrary",
+              "explanation": "The writer reports a criticism of the weights but never says who set them or how. The word 'arbitrary' may tempt NO, but a complaint about the result says nothing about who chose the weights."
+            },
+            {
+              "n": 30,
+              "prompt": "It is a mistake to look for one figure that could take the place of GDP.",
+              "answer": [
+                "YES"
+              ],
+              "evidenceQuote": "the search for a single replacement for GDP is misguided",
+              "explanation": "The writer calls the search for a single replacement misguided. This is not a rejection of GDP itself, which the writer says 'measures something real and important', so candidates should not answer NO."
+            },
+            {
+              "n": 31,
+              "prompt": "The indicators included in a wellbeing dashboard should be revised regularly to reflect changing priorities.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "chosen through public consultation and fixed for at least a decade",
+              "explanation": "The writer wants the indicators fixed for at least a decade, which contradicts regular revision. Public consultation might suggest flexibility, but it applies to the first choice of indicators, not to changing them often."
+            }
+          ]
+        },
+        {
+          "id": "r2p3g2",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B, C or D.",
+          "itemOptions": {
+            "32": [
+              {
+                "key": "A",
+                "text": "how much more unemployment harms wellbeing than other events do"
+              },
+              {
+                "key": "B",
+                "text": "the financial damage that job losses do to a whole community"
+              },
+              {
+                "key": "C",
+                "text": "the weak connection between income and life satisfaction"
+              },
+              {
+                "key": "D",
+                "text": "an effect that experts would probably not have thought to measure"
+              }
+            ],
+            "33": [
+              {
+                "key": "A",
+                "text": "people's expectations rise as their situation improves."
+              },
+              {
+                "key": "B",
+                "text": "improvements in health have been overstated."
+              },
+              {
+                "key": "C",
+                "text": "politicians have succeeded in managing public moods."
+              },
+              {
+                "key": "D",
+                "text": "surveys have used inconsistent scales over time."
+              }
+            ],
+            "34": [
+              {
+                "key": "A",
+                "text": "It produces figures that are easy to report in the media."
+              },
+              {
+                "key": "B",
+                "text": "It lets governments highlight the indicators that are improving."
+              },
+              {
+                "key": "C",
+                "text": "It forces governments to be open about trade-offs."
+              },
+              {
+                "key": "D",
+                "text": "It makes GDP figures unnecessary."
+              }
+            ],
+            "35": [
+              {
+                "key": "A",
+                "text": "They should become the main target of government policy."
+              },
+              {
+                "key": "B",
+                "text": "Adeyemi's adaptation argument shows they are of little use."
+              },
+              {
+                "key": "C",
+                "text": "They can reveal lasting harms that official statistics show less clearly."
+              },
+              {
+                "key": "D",
+                "text": "They are a more reliable guide to the effects of income than of other conditions."
+              }
+            ]
+          },
+          "items": [
+            {
+              "n": 32,
+              "prompt": "The example of a town's main employer closing is used to illustrate",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "they capture effects that no statistician would have thought to look for",
+              "explanation": "The closure example shows surveys picking up an unexpected effect: neighbours feel worse even though their incomes are unchanged. Option C is the trap. The example does involve unchanged incomes, but its purpose is to show what surveys can detect, not to claim that income is a weak predictor."
+            },
+            {
+              "n": 33,
+              "prompt": "According to Adeyemi, the stability of average life satisfaction in wealthy countries suggests that",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "people adjust their expectations to their circumstances",
+              "explanation": "Adeyemi concludes that people adjust their expectations as their circumstances improve. Option C is the trap: he warns that politicians might be tempted to manage moods, but he does not say they have done so."
+            },
+            {
+              "n": 34,
+              "prompt": "What does the writer regard as the main strength of a dashboard?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "it obliges governments to acknowledge trade-offs rather than hide them inside an aggregate",
+              "explanation": "The writer says the dashboard's virtue is that it makes governments acknowledge trade-offs. Option B is the trap: letting governments pick out improving indicators is a weakness the writer criticises, not a strength."
+            },
+            {
+              "n": 35,
+              "prompt": "What is the writer's conclusion about life-satisfaction surveys?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "surveys can expose these persistent harms more vividly than any official statistic",
+              "explanation": "The writer says surveys show persistent harms, such as chronic pain, more vividly than official statistics. Option D reverses the point about income: adaptation applies mostly to income, so surveys are least informative there, not most reliable. Option A is ruled out because the writer rejects life satisfaction as 'the single goal of policy'."
+            }
+          ]
+        },
+        {
+          "id": "r2p3g3",
+          "type": "sentence_completion",
+          "instructions": "Complete the sentences below. Choose NO MORE THAN THREE WORDS from the passage for each answer.",
+          "limit": {
+            "words": 3
+          },
+          "items": [
+            {
+              "n": 36,
+              "prompt": "GDP was originally intended to help governments at war calculate how much ______ could be redirected to military needs.",
+              "answer": [
+                "output",
+                "national output"
+              ],
+              "evidenceQuote": "how much output could be diverted to the war effort",
+              "explanation": "GDP was meant to show how much output could be diverted to the war effort. 'Market value' is the trap: it is what GDP adds up, but it is not what was being diverted."
+            },
+            {
+              "n": 37,
+              "prompt": "When money is spent repairing environmental harm, GDP counts this spending as a ______.",
+              "answer": [
+                "contribution to output",
+                "contribution"
+              ],
+              "evidenceQuote": "GDP records the money spent cleaning up an oil spill as a contribution to output",
+              "explanation": "Clean-up spending is recorded as a contribution to output. 'Damage' is the trap: GDP ignores the damage itself, which is the opposite of what the sentence asks."
+            },
+            {
+              "n": 38,
+              "prompt": "Because GDP takes no account of ______, a very unequal economy can produce the same figure as a fairer one.",
+              "answer": [
+                "distribution",
+                "the distribution"
+              ],
+              "evidenceQuote": "It is indifferent to distribution",
+              "explanation": "GDP is 'indifferent to distribution', so equal and unequal countries can post the same figure. 'Growth' is tempting because it is in the same sentence, but GDP measures growth; what it ignores is how the gains are shared."
+            },
+            {
+              "n": 39,
+              "prompt": "One Calder indicator measures how many people feel they have someone to depend on ______.",
+              "answer": [
+                "in a crisis",
+                "in crisis"
+              ],
+              "evidenceQuote": "the proportion of people who say they have someone to rely on in a crisis",
+              "explanation": "The indicator asks whether people have someone to rely on in a crisis. 'Housing costs' and 'air quality' are other indicators on the same list, but they do not complete this sentence."
+            },
+            {
+              "n": 40,
+              "prompt": "The writer suggests that a shorter list of indicators should be selected by means of ______.",
+              "answer": [
+                "public consultation",
+                "consultation"
+              ],
+              "evidenceQuote": "chosen through public consultation and fixed for at least a decade",
+              "explanation": "The writer says the shorter list should be chosen through public consultation. 'Eight to ten' is the trap: it is the suggested number of indicators, not the way they should be chosen."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

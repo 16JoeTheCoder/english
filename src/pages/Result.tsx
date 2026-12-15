@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { api, fmtBand, fmtDate } from '../lib/api';
+import { Icon } from '../components/Icon';
+import { toast, useTitle } from '../components/ui';
+import { mockActive } from './Mock';
 import { CRITERIA, type Result as R, type Crit } from '../../shared/grade';
 import { task1, task2, t1Prompt } from '../../shared/content';
 
@@ -28,6 +31,10 @@ export function Result({ id }: { id: string }) {
   const [filter, setFilter] = useState<Crit | null>(null), [open, setOpen] = useState<number | null>(null);
   useEffect(() => { api(`/api/attempts/${id}`).then(setA).catch(e => setErr(e.message)); }, [id]);
   const segs = useMemo(() => (a ? segments(a.essay, a.result.notes) : []), [a]);
+  const [saved, setSaved] = useState<Set<string>>(new Set());
+  useTitle(a ? `Band ${fmtBand(a.result.band)} · ${a.task === 'T1' ? 'Task 1' : 'Task 2'}` : 'Marked script');
+  const keep = (k: string, original: string, upgrade: string, note: string) => api('/api/vocab', { source_skill: 'writing', original, upgrade, note })
+    .then(() => { setSaved(new Set([...saved, k])); toast('Saved to your vocabulary bank.'); }).catch(e => toast(e.message));
   if (err) return <div class="wrap" style="padding:48px 24px"><p class="err">{err}</p></div>;
   if (!a) return <div class="wrap" style="padding:48px 24px" aria-busy="true"><p class="muted">Opening your script…</p></div>;
   const r: R = a.result, t: 'T1' | 'T2' = a.task;
@@ -35,8 +42,9 @@ export function Result({ id }: { id: string }) {
   const show = (i: number) => { setOpen(i); document.getElementById(`n${i}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
   const delta = a.parent_band != null ? r.band - a.parent_band : null;
 
-  return <div class="wrap">
+  return <div class="wrap resultpage">
     <div style="padding-top:32px">
+      <p class="print-only mono small">Bandmate · examiner report sheet</p>
       <p class="mono small muted" style="margin:0">{t === 'T1' ? 'TASK 1' : 'TASK 2'} · {fmtDate(a.created_at)} · {Math.round((a.ms || 0) / 1000)}s</p>
       <h1 style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap">Band {fmtBand(r.band)}
         {delta != null && <span class="mono" style={{ fontSize: '1rem', color: delta >= 0 ? 'var(--ok)' : 'var(--pen)' }}>{delta >= 0 ? '+' : ''}{delta.toFixed(1)} on your last try</span>}</h1>
@@ -72,6 +80,8 @@ export function Result({ id }: { id: string }) {
             <p style="margin:4px 0"><q>{n.quote}</q></p>
             <p style="margin:0 0 4px">{n.issue}</p>
             <p class="fix" style="margin:0">→ {n.fix}</p>
+            {(n.criterion === 'LR' || n.criterion === 'GRA') && n.fix && <button class="link small no-print" disabled={saved.has('n' + i)} onClick={() => keep('n' + i, n.quote, n.fix, n.issue)}>
+              {saved.has('n' + i) ? 'Saved to vocabulary bank' : 'Save to vocabulary bank'}</button>}
           </li>)}</ul>
         </div>
         {r.strengths.length > 0 && <div class="card">
@@ -81,9 +91,13 @@ export function Result({ id }: { id: string }) {
         {r.rewrite.text && <div class="card">
           <h3>Paragraph {r.rewrite.paragraph}, one band higher</h3>
           <p style="font-family:var(--serif);margin:0">{r.rewrite.text}</p>
+          <button class="link small no-print" style="margin-top:8px" disabled={saved.has('rw')} onClick={() => keep('rw', '', r.rewrite.text.slice(0, 400), `Paragraph ${r.rewrite.paragraph} rewritten one band higher`)}>
+            {saved.has('rw') ? 'Saved to vocabulary bank' : 'Save rewrite to vocabulary bank'}</button>
         </div>}
-        <div class="row">
+        <div class="row no-print">
+          {mockActive() && <a class="btn pen" href="/write/mock">Back to the writing mock</a>}
           <a class="btn" href={`/write/${t === 'T1' ? 1 : 2}?p=${a.prompt_id}&parent=${a.id}`}>Revise and resubmit</a>
+          <button class="btn ghost" onClick={() => print()}><Icon name="print" size={16} />Print or save PDF</button>
           <a class="btn ghost" href={`/write/${t === 'T1' ? 1 : 2}?n=${Date.now()}`}>New question</a>
         </div>
         <p class="small muted">Marked by {a.route.split('/').pop()}. Practice marks are an estimate, not an official score.</p>

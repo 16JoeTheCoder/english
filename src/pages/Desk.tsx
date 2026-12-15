@@ -1,0 +1,117 @@
+import '../styles/modules.css';
+import { profile, countdown, loadProfile, type Profile, type Weak } from '../lib/profile';
+import { reloadUser } from '../lib/auth';
+import { fmtBand, fmtDate } from '../lib/api';
+import { Icon } from '../components/Icon';
+import { Meter, useTitle } from '../components/ui';
+import { rung } from '../../shared/bands';
+import { QTYPE_NAMES, type QType } from '../../shared/exam';
+
+const SKILL: Record<string, { label: string; icon: string; href: string; cta: string }> = {
+  reading: { label: 'Reading', icon: 'reading', href: '/reading', cta: 'Take a test' },
+  listening: { label: 'Listening', icon: 'listening', href: '/listening', cta: 'Take a test' },
+  writing: { label: 'Writing', icon: 'writing', href: '/write/2', cta: 'Write an essay' },
+  speaking: { label: 'Speaking', icon: 'speaking', href: '/speaking?tab=cue', cta: 'Cue card' },
+};
+const WCRIT: Record<string, string> = { TR: 'Task response', CC: 'Coherence & cohesion', LR: 'Vocabulary', GRA: 'Grammar' };
+export const tagName = (w: Pick<Weak, 'skill' | 'tag'>) =>
+  w.skill === 'writing' ? `Writing: ${WCRIT[w.tag] || w.tag}` : w.tag.startsWith('part') ? `Listening Part ${w.tag.slice(4)}` : `${w.skill === 'reading' ? 'Reading' : 'Listening'}: ${QTYPE_NAMES[w.tag as QType] || w.tag}`;
+export const drillHref = (w: Pick<Weak, 'skill' | 'tag'>) =>
+  w.skill === 'reading' ? `/reading/drill/${w.tag}` : w.skill === 'listening' ? (w.tag.startsWith('part') ? `/listening/drill/${w.tag.slice(4)}` : '/listening/drill/3') : w.skill === 'writing' ? '/write/2' : '/speaking';
+export const contentName = (skill: string, id: string, mode: string) => {
+  if (skill === 'writing') return mode === 'T1' ? 'Writing Task 1' : 'Writing Task 2';
+  if (id.startsWith('drill:')) return skill === 'listening' ? `Listening Part ${id.slice(6)} drill` : `Drill · ${QTYPE_NAMES[id.slice(6) as QType] || id.slice(6)}`;
+  if (skill === 'speaking') return mode === 'self_report' ? 'Speaking self-report' : 'Speaking practice';
+  if (skill === 'mock') return 'Full mock exam';
+  const m = id.match(/^([rl])(\d+)/);
+  return m ? `${m[1] === 'r' ? 'Reading' : 'Listening'} test ${m[2]}` : id;
+};
+
+/** Today's set: built from the countdown phase, weak spots and the weakest skill. */
+function todaysSet(p: Profile) {
+  const cd = countdown(p.exam_date), out: { label: string; href: string; mins: number }[] = [];
+  const weak = p.weak.filter(w => !w.retired).slice(0, 2);
+  const skills = (['reading', 'listening', 'writing', 'speaking'] as const);
+  const untried = skills.filter(s => !p.skills[s].n);
+  const lowest = skills.filter(s => p.skills[s].band != null).sort((a, b) => (p.skills[a].band! - p.skills[b].band!))[0] || p.weakest_skill || 'reading';
+  if (cd?.phase === 'Mock sprint') out.push({ label: 'Full mock exam', href: '/mock', mins: 150 });
+  for (const w of weak) out.push({ label: tagName(w), href: drillHref(w), mins: 10 });
+  if (untried.length && out.length < 3) { const s = untried[0]; out.push({ label: s === 'writing' ? 'Your first Task 2 essay' : s === 'speaking' ? 'Your first cue card' : `Your first ${s} test`, href: s === 'reading' ? '/reading/r1' : s === 'listening' ? '/listening/l1' : SKILL[s].href, mins: s === 'reading' ? 60 : s === 'listening' ? 30 : s === 'writing' ? 40 : 5 }); }
+  if (out.length < 3) out.push(lowest === 'writing' ? { label: 'Task 2 essay', href: '/write/2', mins: 40 } : lowest === 'speaking' ? { label: 'Cue card, 2 minutes', href: '/speaking?tab=cue&card=random', mins: 5 } : lowest === 'listening' ? { label: 'Listening Part 3 drill', href: '/listening/drill/3', mins: 8 } : { label: 'True / False / Not Given drill', href: '/reading/drill/tfng', mins: 10 });
+  if (out.length < 3) out.push({ label: 'Pronunciation lab, 5 minutes', href: '/speaking?tab=lab', mins: 5 });
+  return out.slice(0, 3);
+}
+
+export function Desk() {
+  useTitle('Desk');
+  const p = profile.value;
+  if (p === undefined) return <div class="wrap page" aria-busy="true" />;
+  if (!p) return <div class="wrap page"><p class="err">Your desk could not load. <button class="link" onClick={() => loadProfile()}>Try again</button></p></div>;
+  if (p.blocked) return <div class="wrap page"><h1>One more step</h1><p class="note-box">{p.blocked} <a href="/signin">Sign in again</a>.</p></div>;
+  const cd = countdown(p.exam_date), set = todaysSet(p);
+  const hello = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening';
+  const days = Array.from({ length: 7 }, (_, i) => 6 - i);
+  const lastIdx = p.streak.last ? Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(p.streak.last)) / 864e5) : 99;
+
+  return <div class="wrap page desk2">
+    <header class="pagehead">
+      <div><p class="eyebrow">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <h1>{hello}.</h1>
+        <p class="muted">Target band <b class="mono" style="color:var(--ink)">{p.target_band.toFixed(1)}</b>{cd && cd.days >= 0 ? <> · exam in <b class="mono" style="color:var(--ink)">{cd.days}</b> days</> : ''}. <a href="/settings">Change</a></p></div>
+    </header>
+    {!p.verified && <div class="note-box">Verify your email to get essays and speaking answers marked. The link is in your inbox. <button class="link" onClick={() => reloadUser().then(() => location.reload())}>I've verified it</button></div>}
+
+    <section class="deskstrip" aria-label="Today">
+      <div><p class="eyebrow">Exam countdown</p>
+        {cd ? <><span class="big">{Math.max(0, cd.days)}</span><span class="unit">days</span><p class="sub"><span class={`badge ${cd.phase === 'Mock sprint' ? 'pen' : cd.phase === 'Drill' ? 'link' : ''}`}>{cd.phase}</span></p></>
+          : <><span class="big" style="color:var(--rule-strong)">–</span><p class="sub"><a href="/settings">Add your exam date</a> to get a phased plan.</p></>}
+      </div>
+      <div><p class="eyebrow">{p.overall.label}</p><span class="big pen">{fmtBand(p.overall.band)}</span>
+        <p class="sub">{p.overall.count ? `${p.overall.count} of 4 skills measured` : 'Finish one test to see it'}</p></div>
+      <div><p class="eyebrow">Streak</p><span class="big">{p.streak.days}</span><span class="unit">{p.streak.days === 1 ? 'day' : 'days'}</span>
+        <div class="week" aria-label="Last seven days">{days.map(d => <i key={d} class={d >= lastIdx && d < lastIdx + p.streak.days ? 'on' : ''} title={d === 0 ? 'Today' : `${d} days ago`} />)}</div>
+        <p class="sub">{p.streak.today ? 'Done for today.' : 'Practise anything to keep it.'} {p.streak.freezeUsed ? 'Weekly freeze used.' : '1 freeze left this week.'}</p></div>
+      <div><p class="eyebrow">Today's set</p>
+        <ul class="todo">{set.map(x => <li key={x.href}><a href={x.href}><Icon name="arrow" size={14} /><span>{x.label}</span><span class="mono small muted" style="margin-left:auto">{x.mins}m</span></a></li>)}</ul></div>
+    </section>
+
+    <div class="cols-2">
+      <section aria-labelledby="ledger">
+        <h2 class="h-sec" id="ledger">Skills ledger <span class="small muted">rolling band from your last three attempts</span></h2>
+        <div class="skills">{(['reading', 'listening', 'writing', 'speaking'] as const).map(k => {
+          const s = p.skills[k], r = rung(s.band), d = s.band != null && s.prev != null ? s.band - s.prev : null;
+          return <div class="skill" key={k}>
+            <a class="sname" href={SKILL[k].href}><Icon name={SKILL[k].icon} />{SKILL[k].label}</a>
+            <div><span class={`sband ${s.band == null ? 'none' : ''}`}>{fmtBand(s.band)}</span>
+              {d != null && <span class={`trend ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}`}>{d > 0 ? '▲' : d < 0 ? '▼' : '='} {Math.abs(d).toFixed(1)}</span>}</div>
+            <div class="rung"><span class="small"><span class="muted">{s.band == null ? 'No attempts yet' : `Next rung ${r.next.toFixed(1)}`}</span><span class="mono muted">{s.n} done</span></span>
+              <Meter value={s.band == null ? 0 : Math.min(1, s.band / p.target_band)} tone={s.band != null && s.band >= p.target_band ? 'ok' : ''} label={`${SKILL[k].label} toward target`} /></div>
+            <a class="btn ghost sm" href={SKILL[k].href}>{SKILL[k].cta}</a>
+          </div>;
+        })}</div>
+      </section>
+      <section aria-labelledby="radar">
+        <h2 class="h-sec" id="radar"><Icon name="radar" size={18} />Weak-spot radar</h2>
+        {p.weak.length === 0 ? <p class="empty">Nothing flagged yet. Finish a Reading or Listening test and the question types that cost you marks appear here.</p> :
+          <div class="radar">{p.weak.slice(0, 3).map(w => <div class="wspot" key={w.skill + w.tag}>
+            <b>{tagName(w)}</b><a class="btn sm pen" href={drillHref(w)}>10-min drill</a>
+            <span class="small muted">{w.misses} marks lost</span>
+            <span class="pips" aria-label={`${w.clear_streak} of 3 clears`}>{[0, 1, 2].map(i => <i key={i} class={i < w.clear_streak ? 'on' : ''} />)}</span>
+          </div>)}
+            <p class="small muted">Score 90% or more in three drills in a row and a weak spot retires.</p></div>}
+      </section>
+    </div>
+
+    <section class="block0" style="margin-top:40px" aria-labelledby="recent">
+      <h2 class="h-sec" id="recent">Recent work</h2>
+      {p.activity.length === 0 ? <p class="empty">Your marked tests and essays will be listed here. <a href="/reading/r1">Start with Reading Practice Test 1</a>.</p> :
+        <div class="scroll-x"><table class="ledger"><thead><tr><th>Date</th><th>Skill</th><th>What</th><th>Score</th><th>Band</th><th /></tr></thead><tbody>
+          {p.activity.map(a => <tr key={a.id}><td class="mono">{fmtDate(a.created_at)}</td><td>{SKILL[a.skill]?.label || 'Mock'}</td>
+            <td>{contentName(a.skill, a.content_id, a.mode)}</td><td class="mono">{a.raw_score != null ? `${a.raw_score}/${a.max_score}` : '–'}</td>
+            <td class="mono">{fmtBand(a.band)}</td>
+            <td>{a.skill === 'writing' ? <a href={`/result/${a.id}`}>Open</a> : a.skill === 'reading' && !a.content_id.startsWith('drill') ? <a href={`/reading/${a.content_id}`}>Review</a>
+              : a.skill === 'listening' && !a.content_id.startsWith('drill') ? <a href={`/listening/${a.content_id}`}>Review</a> : null}</td></tr>)}
+        </tbody></table></div>}
+    </section>
+  </div>;
+}

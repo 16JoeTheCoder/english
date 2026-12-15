@@ -1,0 +1,25 @@
+.diag { border: 1px solid var(--pen); border-left-width: 4px; border-radius: var(--radius); background: var(--card); padding: 18px 20px; display: grid; gap: 8px; }
+.diag p { margin: 0; }
+.health { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 2fr); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); margin-bottom: 24px; }
+.hc { display: flex; gap: 10px; align-items: start; padding: 12px 14px; min-width: 0; }
+.hc + .hc { border-left: 1px solid var(--rule); }
+.hc i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none; }
+.hc.ok i { background: var(--ok); } .hc.bad i { background: var(--pen); }
+.hc b { display: block; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--graphite); }
+.hc span { font-size: .88rem; } .hc.bad span { color: var(--pen); }
+.hc.rows span { font-size: .75rem; color: var(--graphite); }
+.admingrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.admingrid .card:nth-child(2), .admingrid .card:nth-child(4) { grid-column: 1 / -1; }
+.admingrid h2 { font-size: 1.2rem; }
+.rstat { display: block; font-size: .72rem; color: var(--graphite); margin-top: 2px; }
+.limgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.admin2 table, .utable { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.admin2 td, .admin2 th { text-align: left; padding: 8px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+.admin2 th { font: 500 .72rem var(--mono); text-transform: uppercase; color: var(--graphite); white-space: nowrap; }
+.utable select, .utable input { min-height: 34px; padding: 4px 8px; font-size: .85rem; width: auto; }
+.uexp td { background: var(--card); }
+.uact { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 6px 0; }
+.uact ul { margin: 0; padding-left: 18px; font-size: .88rem; }
+.dimrow { opacity: .6; }
+@media (max-width: 1100px) { .health { grid-template-columns: repeat(3, 1fr); } .hc:nth-child(4) { border-left: 0; } .hc:nth-child(n+4) { border-top: 1px solid var(--rule); } .hc.rows { grid-column: 1 / -1; border-left: 0; } }
+@media (max-width: 860px) { .admingrid { grid-template-columns: 1fr; } .health { grid-template-columns: 1fr 1fr; } .hc:nth-child(odd) { border-left: 0; } .hc:nth-child(even) { border-left: 1px solid var(--rule); } .hc:nth-child(n+3) { border-top: 1px solid var(--rule); } .limgrid, .uact { grid-template-columns: 1fr; } }
