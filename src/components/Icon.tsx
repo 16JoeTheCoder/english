@@ -1,0 +1,52 @@
+// Line icons, 24px grid, 1.75 stroke, currentColor. Hand-drawn for Bandmate; no icon font.
+const P: Record<string, string> = {
+  desk: 'M3 10h18M5 10v9M19 10v9M8 6h8l2 4H6l2-4z',
+  reading: 'M4 5.5c2.5-1 5-1 8 1 3-2 5.5-2 8-1v13c-2.5-1-5-1-8 1-3-2-5.5-2-8-1v-13zM12 6.5v13',
+  listening: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1v-5zM20 14h-3v6h2a1 1 0 0 0 1-1v-5z',
+  writing: 'M14.5 4.5l5 5L9 20H4v-5L14.5 4.5zM12.5 6.5l5 5',
+  speaking: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7',
+  mock: 'M6 3h12v18H6zM9 7h6M9 11h6M9 15h3',
+  history: 'M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4M12 8v4l3 2',
+  vocab: 'M5 4h11l3 3v13H5zM9 9h6M9 13h6M9 17h3',
+  settings: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 13.5l1.6 1-2 3.4-1.8-.6a7 7 0 0 1-2 1.2L15 20.5h-4l-.3-2a7 7 0 0 1-2-1.2l-1.8.6-2-3.4 1.6-1a7 7 0 0 1 0-3l-1.6-1 2-3.4 1.8.6a7 7 0 0 1 2-1.2L11 3.5h4l.3 2a7 7 0 0 1 2 1.2l1.8-.6 2 3.4-1.6 1a7 7 0 0 1 0 3z',
+  admin: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3zM9 12l2 2 4-4',
+  search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM20 20l-4.8-4.8',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z',
+  flame: 'M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.9-8.3.6 1.8 1.6 2.9 2.8 3.4.2-2.6 1.3-4.6 3.3-6.4-.3 3.4 3 5.6 3 10.5 0 4-2.7 7-6.5 7z',
+  target: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zM12 11.5a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1z',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  back: 'M19 12H5M11 6l-6 6 6 6',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  x: 'M6 6l12 12M18 6L6 18',
+  flag: 'M5 21V4M5 4h11l-2 4 2 4H5',
+  play: 'M7 4.5v15l12-7.5-12-7.5z',
+  pause: 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z',
+  repeat: 'M4 9a5 5 0 0 1 5-5h8l-2.5-2.5M20 15a5 5 0 0 1-5 5H7l2.5 2.5',
+  record: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
+  stop: 'M7 7h10v10H7z',
+  highlight: 'M15 4l5 5-9 9H6v-5l9-9zM4 21h16',
+  note: 'M5 4h14v11l-5 5H5zM14 20v-5h5',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  collapse: 'M9 4v16M4 4h16v16H4zM15 10l-2 2 2 2',
+  user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 20c1.2-3.6 4-5 7.5-5s6.3 1.4 7.5 5',
+  logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
+  copy: 'M8 8h11v12H8zM5 16V4h11',
+  plus: 'M12 5v14M5 12h14',
+  bolt: 'M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z',
+  radar: 'M12 3a9 9 0 1 0 9 9M12 7.5a4.5 4.5 0 1 0 4.5 4.5M12 12l6.5-6.5',
+  print: 'M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z',
+  volume: 'M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11',
+  clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
+  spark: 'M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18',
+  book: 'M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h10',
+  layers: 'M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5',
+  refresh: 'M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4',
+};
+export type IconName = keyof typeof P;
+export function Icon({ name, size, title }: { name: IconName | string; size?: number; title?: string }) {
+  return <svg viewBox="0 0 24 24" width={size ?? 20} height={size ?? 20} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined}>{title && <title>{title}</title>}<path d={P[name] || P.spark} /></svg>;
+}
+export const Tick = () => <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17l7 7L27 8" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>;

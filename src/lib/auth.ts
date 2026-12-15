@@ -4,6 +4,7 @@ import {
   setPersistence, browserLocalPersistence, browserSessionPersistence, signOut as fbSignOut, type User, type Auth,
 } from 'firebase/auth';
 import { signal } from '@preact/signals';
+import { PREVIEW, previewUser } from './preview';
 
 export const me = signal<User | null | undefined>(undefined); // undefined = still loading
 export let siteKey = '';
@@ -12,12 +13,14 @@ let auth: Auth;
 export const ready = fetch('/api/config').then(r => r.json()).then((c: any) => {
   siteKey = c.turnstile;
   auth = getAuth(initializeApp(c.firebase));
+  if (PREVIEW) { me.value = previewUser; return; }
   onAuthStateChanged(auth, u => (me.value = u));
-});
+}).catch(() => { me.value = PREVIEW ? previewUser : null; }); // config unreachable: show the signed-out site, not a blank page
 
 export async function token() {
   await ready;
-  return auth.currentUser ? auth.currentUser.getIdToken() : null;
+  if (PREVIEW) return 'preview';
+  return auth?.currentUser ? auth.currentUser.getIdToken() : null;
 }
 
 async function session(turnstile: string) {

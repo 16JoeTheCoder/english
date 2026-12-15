@@ -1,0 +1,1351 @@
+{
+  "id": "l1",
+  "title": "Practice Test 1",
+  "blurb": "A full four-part Listening test: booking a pottery course, a tour of a restored riverside mill, a tutorial on a student heat project and a lecture on soundscape ecology.",
+  "parts": [
+    {
+      "n": 1,
+      "title": "Booking a pottery course",
+      "context": "A man phones a community studio to book a place on a beginners' pottery course.",
+      "speakers": [
+        {
+          "id": "rec",
+          "name": "Helen (receptionist)",
+          "voice": "pandora"
+        },
+        {
+          "id": "dan",
+          "name": "Daniel",
+          "voice": "hyperion"
+        }
+      ],
+      "prepSeconds": 30,
+      "script": [
+        {
+          "id": "p1-01",
+          "speaker": "rec",
+          "text": "Good morning, Kiln Lane Community Studio, Helen speaking. How can I help?",
+          "pauseAfter": 0.5
+        },
+        {
+          "id": "p1-02",
+          "speaker": "dan",
+          "text": "Oh, hi there. I saw a poster in the library about your pottery classes for beginners, and I was wondering if you've still got any places."
+        },
+        {
+          "id": "p1-03",
+          "speaker": "rec",
+          "text": "We have, yes. The beginners' course is always popular, but there are a few spaces left. We run two groups: one on Tuesday evenings and one on Saturday mornings."
+        },
+        {
+          "id": "p1-04",
+          "speaker": "dan",
+          "text": "Right. Tuesday would suit me best, to be honest, because my weekends are usually pretty busy."
+        },
+        {
+          "id": "p1-05",
+          "speaker": "rec",
+          "text": "Let me just check for you. Er... I'm afraid Tuesday's down to its last place, and that's being held for someone until this afternoon. I could put you on the waiting list, if you like?",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p1-06",
+          "speaker": "dan",
+          "text": "Hmm. No, don't worry, I'd rather have a definite place. I can move my football to Sunday, so let's go for the Saturday morning group."
+        },
+        {
+          "id": "p1-07",
+          "speaker": "rec",
+          "text": "Lovely. That runs from ten o'clock until half past twelve, with a short break for tea in the middle."
+        },
+        {
+          "id": "p1-08",
+          "speaker": "dan",
+          "text": "Great. And how long does the course last? A friend of mine did it a couple of years ago, and I think hers was six weeks."
+        },
+        {
+          "id": "p1-09",
+          "speaker": "rec",
+          "text": "It used to be six, but people were only just getting the hang of the wheel when it finished, so it's now eight weeks. The next one starts on the fourteenth of next month.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p1-10",
+          "speaker": "dan",
+          "text": "That's good to hear. And what's the cost?"
+        },
+        {
+          "id": "p1-11",
+          "speaker": "rec",
+          "text": "The full fee is £114... oh, sorry, I'm reading the wrong line. That's the one-day taster session. The beginners' course is £145."
+        },
+        {
+          "id": "p1-12",
+          "speaker": "dan",
+          "text": "OK. And does that include materials?"
+        },
+        {
+          "id": "p1-13",
+          "speaker": "rec",
+          "text": "It does. All your clay is included, and the firing as well, so there's nothing extra to pay unless you want to take home more than six finished pieces."
+        },
+        {
+          "id": "p1-14",
+          "speaker": "dan",
+          "text": "That sounds very reasonable."
+        },
+        {
+          "id": "p1-15",
+          "speaker": "rec",
+          "text": "So, shall I take a few details and get you booked in?",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "p1-16",
+          "speaker": "dan",
+          "text": "Yes, please. My name's Daniel Thackeray."
+        },
+        {
+          "id": "p1-17",
+          "speaker": "rec",
+          "text": "Could you spell your surname for me, Daniel?"
+        },
+        {
+          "id": "p1-18",
+          "speaker": "dan",
+          "text": "Sure. It's T-H-A-C-K-E-R-A-Y."
+        },
+        {
+          "id": "p1-19",
+          "speaker": "rec",
+          "text": "T-H-A-C-K... E-R-A-Y. Thackeray. Got it. And could I have your postcode?"
+        },
+        {
+          "id": "p1-20",
+          "speaker": "dan",
+          "text": "Yep, it's B-S-six, four-Q-V... no, sorry, it ends in W, not V. W for whisky."
+        },
+        {
+          "id": "p1-21",
+          "speaker": "rec",
+          "text": "So that's BS6 4QW."
+        },
+        {
+          "id": "p1-22",
+          "speaker": "dan",
+          "text": "That's right.",
+          "pauseAfter": 0.5
+        },
+        {
+          "id": "p1-23",
+          "speaker": "rec",
+          "text": "And how would you like to pay? I'm afraid we can't accept cheques any more, but you can pay by card over the phone now, or by bank transfer."
+        },
+        {
+          "id": "p1-24",
+          "speaker": "dan",
+          "text": "I'd normally just use my card, but it's in my other jacket and I'm out at the moment. Could I do a bank transfer instead?"
+        },
+        {
+          "id": "p1-25",
+          "speaker": "rec",
+          "text": "Of course. I'll email you our bank details this afternoon. If you could put your surname as the reference, that'd be really helpful."
+        },
+        {
+          "id": "p1-26",
+          "speaker": "dan",
+          "text": "No problem. Is there anything I need to bring on the first day?"
+        },
+        {
+          "id": "p1-27",
+          "speaker": "rec",
+          "text": "Well, we provide aprons, so you don't need one of those. But it gets quite messy at the wheel, so we ask everyone to bring an old towel, for drying your hands and covering your knees."
+        },
+        {
+          "id": "p1-28",
+          "speaker": "dan",
+          "text": "Good idea. And what about parking? I'll probably drive over."
+        },
+        {
+          "id": "p1-29",
+          "speaker": "rec",
+          "text": "There's no parking at the studio itself. A lot of people try the supermarket car park across the road, but they're very strict there, you only get forty-five minutes. Use the car park behind the library instead. It's free on Saturdays.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p1-30",
+          "speaker": "dan",
+          "text": "Perfect. And who'll be teaching the class?"
+        },
+        {
+          "id": "p1-31",
+          "speaker": "rec",
+          "text": "Your tutor will be Marta Szabo. She's been with us for about ten years and she's brilliant with beginners."
+        },
+        {
+          "id": "p1-32",
+          "speaker": "dan",
+          "text": "Sorry, how do you spell her surname?"
+        },
+        {
+          "id": "p1-33",
+          "speaker": "rec",
+          "text": "It's S-Z-A-B-O. Szabo."
+        },
+        {
+          "id": "p1-34",
+          "speaker": "dan",
+          "text": "Thanks. Oh, and if I can't make one of the sessions, should I just email you?"
+        },
+        {
+          "id": "p1-35",
+          "speaker": "rec",
+          "text": "Er, you can, but the office inbox isn't checked at weekends, so Marta might not find out in time. It's much better to send a text message to the studio mobile. The number's on your booking confirmation."
+        },
+        {
+          "id": "p1-36",
+          "speaker": "dan",
+          "text": "Brilliant. Thanks so much for your help."
+        },
+        {
+          "id": "p1-37",
+          "speaker": "rec",
+          "text": "You're very welcome, Daniel. We'll see you on the fourteenth. Bye now."
+        }
+      ],
+      "groups": [
+        {
+          "id": "l1-p1-g1",
+          "type": "form_completion",
+          "instructions": "Complete the form below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "limit": {
+            "words": 2,
+            "number": true
+          },
+          "title": "Kiln Lane Community Studio",
+          "template": "## Booking form: beginners' pottery course\n- Day: [[1]] mornings\n- Length of course: [[2]] weeks\n- Total fee: £[[3]] (includes clay and firing)\n- Name: Daniel [[4]]\n- Postcode: [[5]]\n- Payment method: [[6]]\n## Information for new students\n- Bring an old [[7]]\n- Park in the car park behind the [[8]]\n- Tutor: Marta [[9]]\n- To report an absence, send a [[10]]",
+          "items": [
+            {
+              "n": 1,
+              "prompt": "Day",
+              "answer": [
+                "Saturday",
+                "Saturdays"
+              ],
+              "evidenceQuote": "so let's go for the Saturday morning group",
+              "explanation": "Daniel first says Tuesday would suit him best, but Tuesday has only one place and it is being held for someone else, so he chooses the Saturday morning group. Tuesday is the distractor: it is mentioned first and then ruled out."
+            },
+            {
+              "n": 2,
+              "prompt": "Length of course (weeks)",
+              "answer": [
+                "eight",
+                "8"
+              ],
+              "evidenceQuote": "so it's now eight weeks",
+              "explanation": "Daniel's friend did a six-week course, and the receptionist confirms it \"used to be six\", but the course has been lengthened to eight weeks. Six is the old length, so it is wrong."
+            },
+            {
+              "n": 3,
+              "prompt": "Total fee (£)",
+              "answer": [
+                "145",
+                "£145",
+                "145 pounds"
+              ],
+              "evidenceQuote": "The beginners' course is £145.",
+              "explanation": "The receptionist first reads out £114, then corrects herself: £114 is the one-day taster. The beginners' course costs £145. Writing 114 is the classic self-correction trap."
+            },
+            {
+              "n": 4,
+              "prompt": "Surname",
+              "answer": [
+                "Thackeray"
+              ],
+              "evidenceQuote": "It's T-H-A-C-K-E-R-A-Y.",
+              "explanation": "The surname is spelled out letter by letter and confirmed by the receptionist as Thackeray. Spelling must be exact, so variants such as \"Thackery\" are wrong."
+            },
+            {
+              "n": 5,
+              "prompt": "Postcode",
+              "answer": [
+                "BS6 4QW",
+                "BS64QW"
+              ],
+              "evidenceQuote": "So that's BS6 4QW.",
+              "explanation": "Daniel first says the postcode ends in V, then corrects it to W (\"W for whisky\"). The receptionist reads back the final version, BS6 4QW. An answer ending in V copies the corrected mistake."
+            },
+            {
+              "n": 6,
+              "prompt": "Payment method",
+              "answer": [
+                "bank transfer",
+                "transfer"
+              ],
+              "evidenceQuote": "Could I do a bank transfer instead?",
+              "explanation": "Cheques are no longer accepted, and Daniel would normally pay by card but does not have it with him, so he asks to pay by bank transfer. Both card and cheque are mentioned but rejected."
+            },
+            {
+              "n": 7,
+              "prompt": "Bring",
+              "answer": [
+                "towel",
+                "old towel"
+              ],
+              "evidenceQuote": "bring an old towel",
+              "explanation": "The receptionist says aprons are provided, so students do not need to bring one; what they must bring is an old towel. \"Apron\" is the distractor because it is heard first."
+            },
+            {
+              "n": 8,
+              "prompt": "Parking",
+              "answer": [
+                "library"
+              ],
+              "evidenceQuote": "Use the car park behind the library instead.",
+              "explanation": "The supermarket car park across the road is mentioned first, but it only allows forty-five minutes, so the receptionist recommends the car park behind the library. The library was also mentioned at the start of the call, as the place Daniel saw the poster."
+            },
+            {
+              "n": 9,
+              "prompt": "Tutor surname",
+              "answer": [
+                "Szabo"
+              ],
+              "evidenceQuote": "It's S-Z-A-B-O. Szabo.",
+              "explanation": "The tutor's surname is spelled out in answer to Daniel's question: S-Z-A-B-O. Listen for the letter Z, which is easy to miss after S."
+            },
+            {
+              "n": 10,
+              "prompt": "How to report an absence",
+              "answer": [
+                "text message",
+                "text",
+                "text messages",
+                "SMS"
+              ],
+              "evidenceQuote": "It's much better to send a text message to the studio mobile.",
+              "explanation": "Daniel suggests email, and the receptionist says he can, but the inbox is not checked at weekends. She recommends sending a text message instead, so \"email\" is the distractor."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Hollins Mill heritage site",
+      "context": "A volunteer guide welcomes visitors to a restored riverside mill.",
+      "speakers": [
+        {
+          "id": "guide",
+          "name": "Gareth (guide)",
+          "voice": "draco"
+        }
+      ],
+      "prepSeconds": 30,
+      "script": [
+        {
+          "id": "p2-01",
+          "speaker": "guide",
+          "text": "Good morning, everyone, and welcome to Hollins Mill. My name's Gareth, and I'm one of the volunteer guides here. Before you head off and explore on your own, I'd like to tell you a little about the mill's history, and then show you how to find your way around the site.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-02",
+          "speaker": "guide",
+          "text": "The mill stands on the River Wend, and there's been a building on this spot since the seventeen-eighties. When it finally closed in 1962, it was left empty, and for nearly forty years it was little more than a ruin."
+        },
+        {
+          "id": "p2-03",
+          "speaker": "guide",
+          "text": "Restoration began in 2009. People often assume the council paid for it. In fact, the council's only contribution was the land, which it leases to us for a pound a year."
+        },
+        {
+          "id": "p2-04",
+          "speaker": "guide",
+          "text": "We did receive a heritage grant, which covered about a fifth of the cost, but by far the largest share came from local residents, who raised the money themselves through sponsored walks, concerts and, believe it or not, an awful lot of cake sales.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-05",
+          "speaker": "guide",
+          "text": "Now, the word mill probably makes you think of sacks of flour. And it's true that in its last few years the mill ground animal feed for local farms. But for almost all of its working life, around a hundred and fifty years, Hollins Mill made paper."
+        },
+        {
+          "id": "p2-06",
+          "speaker": "guide",
+          "text": "High-quality writing paper, in fact, which was sold as far away as London. The river water here is unusually clean, and that's what made the paper so white.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-07",
+          "speaker": "guide",
+          "text": "Then there's the waterwheel, on the east side of the main building. I'm often asked whether it's the original. Sadly not. The original rotted away long ago, and this one was built in 2012 from the old drawings."
+        },
+        {
+          "id": "p2-08",
+          "speaker": "guide",
+          "text": "It isn't the largest wheel in the county, either. That title belongs to the one at Calder Bridge. What makes ours special is that it's still doing a job: it generates electricity, and on a good day it provides all the power for the café and the workshops.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "p2-09",
+          "speaker": "guide",
+          "text": "Right. If you look at the plan in your leaflet, you'll see we're standing at the entrance, at the bottom of the map. The main path runs straight ahead from here, up to the mill."
+        },
+        {
+          "id": "p2-10",
+          "speaker": "guide",
+          "text": "The first building on your right as you walk up the path is the ticket office, which you've already visited. Keep going, and the next building on the right, just before you reach the mill, is the café. It's in the old carpenter's workshop, and it does an excellent lunch.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-11",
+          "speaker": "guide",
+          "text": "On the other side of the path, to the left of the mill, you'll see a long, narrow building. That was the drying shed, where the paper was hung up, and it's now home to our weaving workshop."
+        },
+        {
+          "id": "p2-12",
+          "speaker": "guide",
+          "text": "Please don't confuse it with the small hut next to the car park. That's only used for storage, and it's kept locked.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-13",
+          "speaker": "guide",
+          "text": "Now, the toilets. They aren't in the main mill, I'm afraid. As you come in, take the little path on your right, just before the ticket office, follow it towards the far corner of the site, and you'll find them in the old stable block in the south-east corner.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-14",
+          "speaker": "guide",
+          "text": "If you've brought your own lunch, the picnic area is across the river. Walk up to the footbridge, cross over, and turn right. It's the grassy area along the bank."
+        },
+        {
+          "id": "p2-15",
+          "speaker": "guide",
+          "text": "Please don't turn left after the bridge. That field belongs to a neighbouring farm, and it's private.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p2-16",
+          "speaker": "guide",
+          "text": "And for the birdwatchers among you, we've built a hide where you can watch the kingfishers. A lot of visitors expect it to be on the far bank, but it's actually on this side of the river, to the east of the footbridge, right at the water's edge.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "p2-17",
+          "speaker": "guide",
+          "text": "Just a couple of practical points before you go. The stairs in the mill are steep and narrow, so large bags aren't allowed inside. There used to be lockers by the café, but they've been taken out, so please leave anything bulky at the ticket office, and we'll keep an eye on it."
+        },
+        {
+          "id": "p2-18",
+          "speaker": "guide",
+          "text": "Guided tours of the machinery run every hour. We used to take groups of twenty, but because of those narrow stairs it's now a maximum of 12 people per tour, so do put your name down early if you'd like to join one.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p2-19",
+          "speaker": "guide",
+          "text": "Right, that's everything from me. Enjoy your visit, and do come and find me if you have any questions."
+        }
+      ],
+      "groups": [
+        {
+          "id": "l1-p2-g1",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B or C.",
+          "itemOptions": {
+            "11": [
+              {
+                "key": "A",
+                "text": "a heritage grant"
+              },
+              {
+                "key": "B",
+                "text": "money raised by local people"
+              },
+              {
+                "key": "C",
+                "text": "the local council"
+              }
+            ],
+            "12": [
+              {
+                "key": "A",
+                "text": "animal feed"
+              },
+              {
+                "key": "B",
+                "text": "paper"
+              },
+              {
+                "key": "C",
+                "text": "flour"
+              }
+            ],
+            "13": [
+              {
+                "key": "A",
+                "text": "It is the original wheel built for the mill."
+              },
+              {
+                "key": "B",
+                "text": "It is the largest wheel in the county."
+              },
+              {
+                "key": "C",
+                "text": "It supplies electricity to parts of the site."
+              }
+            ]
+          },
+          "items": [
+            {
+              "n": 11,
+              "prompt": "Most of the money for restoring the mill came from",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "by far the largest share came from local residents",
+              "explanation": "The guide says the largest share came from local residents through walks, concerts and cake sales (B). The council (C) is mentioned and ruled out: it only provided the land. The heritage grant (A) covered only about a fifth of the cost."
+            },
+            {
+              "n": 12,
+              "prompt": "For most of its working life, the mill produced",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "Hollins Mill made paper",
+              "explanation": "For about a hundred and fifty years, almost all of its working life, the mill made paper (B). Flour (C) is what people imagine, and animal feed (A) was produced only in its last few years."
+            },
+            {
+              "n": 13,
+              "prompt": "What does the guide say about the waterwheel?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "it generates electricity, and on a good day it provides all the power for the café and the workshops",
+              "explanation": "The wheel generates electricity for the café and workshops (C). It is not the original (A): that rotted away and this one was built in 2012. It is not the largest in the county (B): the one at Calder Bridge is."
+            }
+          ]
+        },
+        {
+          "id": "l1-p2-g2",
+          "type": "map_label",
+          "instructions": "Label the plan below. Write the correct letter, A–H, next to Questions 14–18.",
+          "options": [
+            {
+              "key": "A",
+              "text": "A"
+            },
+            {
+              "key": "B",
+              "text": "B"
+            },
+            {
+              "key": "C",
+              "text": "C"
+            },
+            {
+              "key": "D",
+              "text": "D"
+            },
+            {
+              "key": "E",
+              "text": "E"
+            },
+            {
+              "key": "F",
+              "text": "F"
+            },
+            {
+              "key": "G",
+              "text": "G"
+            },
+            {
+              "key": "H",
+              "text": "H"
+            }
+          ],
+          "diagram": {
+            "viewBox": "0 0 400 320",
+            "svg": "<path d=\"M0,60 C100,48 300,72 400,58\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M0,88 C100,76 300,100 400,86\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><text x=\"96\" y=\"77\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">River Wend</text><rect x=\"294\" y=\"56\" width=\"12\" height=\"38\" stroke=\"currentColor\" fill=\"none\"/><text x=\"312\" y=\"80\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">Footbridge</text><rect x=\"170\" y=\"8\" width=\"100\" height=\"38\" rx=\"6\" stroke=\"currentColor\" fill=\"none\" stroke-dasharray=\"4 3\"/><rect x=\"318\" y=\"8\" width=\"72\" height=\"38\" rx=\"6\" stroke=\"currentColor\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M247,90 L247,141 M257,91 L257,141\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"160\" y=\"125\" width=\"80\" height=\"55\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><text x=\"174\" y=\"157\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Main mill</text><circle cx=\"252\" cy=\"152\" r=\"11\" stroke=\"currentColor\" fill=\"none\"/><text x=\"267\" y=\"156\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">Wheel</text><path d=\"M195,318 L195,180 M205,318 L205,180\" stroke=\"currentColor\" fill=\"none\"/><text x=\"211\" y=\"314\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Entrance</text><path d=\"M205,292 C250,300 280,296 310,288\" stroke=\"currentColor\" fill=\"none\" stroke-dasharray=\"3 3\"/><rect x=\"70\" y=\"120\" width=\"50\" height=\"70\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"230\" y=\"200\" width=\"40\" height=\"26\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"230\" y=\"262\" width=\"40\" height=\"26\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"128\" y=\"258\" width=\"18\" height=\"18\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"310\" y=\"270\" width=\"60\" height=\"30\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"350\" y=\"100\" width=\"20\" height=\"16\" stroke=\"currentColor\" fill=\"none\"/><rect x=\"20\" y=\"235\" width=\"95\" height=\"65\" stroke=\"currentColor\" fill=\"none\"/><text x=\"40\" y=\"272\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Car park</text><path d=\"M385,240 L385,210 M380,218 L385,210 L390,218\" stroke=\"currentColor\" fill=\"none\"/><text x=\"381\" y=\"254\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">N</text>",
+            "labels": [
+              {
+                "key": "A",
+                "x": 95,
+                "y": 155
+              },
+              {
+                "key": "B",
+                "x": 220,
+                "y": 27
+              },
+              {
+                "key": "C",
+                "x": 250,
+                "y": 213
+              },
+              {
+                "key": "D",
+                "x": 250,
+                "y": 275
+              },
+              {
+                "key": "E",
+                "x": 354,
+                "y": 27
+              },
+              {
+                "key": "F",
+                "x": 360,
+                "y": 108
+              },
+              {
+                "key": "G",
+                "x": 137,
+                "y": 267
+              },
+              {
+                "key": "H",
+                "x": 340,
+                "y": 285
+              }
+            ],
+            "caption": "Hollins Mill site plan. North is at the top."
+          },
+          "items": [
+            {
+              "n": 14,
+              "prompt": "Café",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "the next building on the right, just before you reach the mill, is the café",
+              "explanation": "Walking up the path from the entrance, the first building on the right is the ticket office (D); the café is the next building on the right, just before the mill (C). Choosing D confuses the two buildings on the right of the path."
+            },
+            {
+              "n": 15,
+              "prompt": "Weaving workshop",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "it's now home to our weaving workshop",
+              "explanation": "The weaving workshop is in the long, narrow former drying shed to the left of the mill (A). The guide warns not to confuse it with the small storage hut next to the car park (G)."
+            },
+            {
+              "n": 16,
+              "prompt": "Toilets",
+              "answer": [
+                "H"
+              ],
+              "evidenceQuote": "you'll find them in the old stable block in the south-east corner",
+              "explanation": "The toilets are not in the main mill (which some candidates assume); you take the small path on the right just before the ticket office and follow it to the stable block in the south-east corner (H). The ticket office (D) is only a landmark for the turning."
+            },
+            {
+              "n": 17,
+              "prompt": "Picnic area",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "cross over, and turn right. It's the grassy area along the bank",
+              "explanation": "After crossing the footbridge to the north bank, turning right (east) leads to the picnic area (E). Turning left leads to the private farm field (B), which the guide tells visitors to avoid."
+            },
+            {
+              "n": 18,
+              "prompt": "Bird hide",
+              "answer": [
+                "F"
+              ],
+              "evidenceQuote": "it's actually on this side of the river, to the east of the footbridge, right at the water's edge",
+              "explanation": "Many visitors expect the hide to be on the far bank, but it is on this side of the river, east of the footbridge, at the water's edge (F). E is on the far bank, so it is wrong."
+            }
+          ]
+        },
+        {
+          "id": "l1-p2-g3",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "limit": {
+            "words": 2,
+            "number": true
+          },
+          "items": [
+            {
+              "n": 19,
+              "prompt": "Where should visitors leave large bags?",
+              "answer": [
+                "ticket office"
+              ],
+              "evidenceQuote": "please leave anything bulky at the ticket office",
+              "explanation": "Large bags are not allowed in the mill. The lockers by the café have been removed, so the café is no longer the answer; bags should be left at the ticket office."
+            },
+            {
+              "n": 20,
+              "prompt": "What is the maximum number of people on each guided tour?",
+              "answer": [
+                "12",
+                "twelve",
+                "12 people"
+              ],
+              "evidenceQuote": "it's now a maximum of 12 people per tour",
+              "explanation": "Groups used to be twenty, but because of the narrow stairs the limit is now 12 people per tour. Twenty is the old figure and therefore wrong."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Urban heat project tutorial",
+      "context": "Two students discuss their group project on campus temperatures with their tutor.",
+      "speakers": [
+        {
+          "id": "tut",
+          "name": "Dr Morales (tutor)",
+          "voice": "asteria"
+        },
+        {
+          "id": "pri",
+          "name": "Priya",
+          "voice": "pandora"
+        },
+        {
+          "id": "tom",
+          "name": "Tom",
+          "voice": "arcas"
+        }
+      ],
+      "prepSeconds": 30,
+      "script": [
+        {
+          "id": "p3-01",
+          "speaker": "tut",
+          "text": "Come in, both of you, and have a seat. So, I've read the draft of your urban heat project. Before I give you my comments, tell me how the data collection went.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p3-02",
+          "speaker": "pri",
+          "text": "Mostly well, I think. We had twelve temperature loggers in different places around campus for three weeks."
+        },
+        {
+          "id": "p3-03",
+          "speaker": "tom",
+          "text": "We were really worried that people would move them, or even take them, especially the ones near the bus stop. But we put them in those little wire cages you suggested, and nobody touched them at all."
+        },
+        {
+          "id": "p3-04",
+          "speaker": "tut",
+          "text": "Good. And the batteries? Those loggers can be a bit unreliable."
+        },
+        {
+          "id": "p3-05",
+          "speaker": "pri",
+          "text": "They were fine, actually. We changed them halfway through just to be safe."
+        },
+        {
+          "id": "p3-06",
+          "speaker": "tom",
+          "text": "And for a while we thought we'd put the library logger too close to an air-conditioning vent, but we checked, and it was far enough away."
+        },
+        {
+          "id": "p3-07",
+          "speaker": "pri",
+          "text": "No, the real problem was the manual readings. We were supposed to take them at nine, one and five every day, but with lectures and part-time jobs, we ended up doing them whenever we could, so the times were all over the place.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p3-08",
+          "speaker": "tut",
+          "text": "Hmm, that does make comparisons harder. Anything else?"
+        },
+        {
+          "id": "p3-09",
+          "speaker": "tom",
+          "text": "Yeah, and that was sort of my fault. My laptop crashed while I was transferring the files from the loggers, and we lost two whole days of data."
+        },
+        {
+          "id": "p3-10",
+          "speaker": "tut",
+          "text": "Ouch. Well, do mention both of those problems in the report. Which brings me to the report itself. Let's go through it section by section.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p3-11",
+          "speaker": "tut",
+          "text": "Your introduction is clear, but it goes on for nearly two pages."
+        },
+        {
+          "id": "p3-12",
+          "speaker": "pri",
+          "text": "Should we rewrite it in a more academic style? I wasn't sure about the tone."
+        },
+        {
+          "id": "p3-13",
+          "speaker": "tut",
+          "text": "No, the tone's fine. It's just that you explain what a heat island is three separate times. Cut it down to half a page or so."
+        },
+        {
+          "id": "p3-14",
+          "speaker": "tom",
+          "text": "OK. What about the literature review?"
+        },
+        {
+          "id": "p3-15",
+          "speaker": "tut",
+          "text": "That's the weakest part, honestly. You rely almost entirely on two textbooks. I'd like to see at least five or six journal articles in there, especially the recent studies on university campuses.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p3-16",
+          "speaker": "pri",
+          "text": "Right. And the methodology? Tom thought we should trim it, because it's really long."
+        },
+        {
+          "id": "p3-17",
+          "speaker": "tut",
+          "text": "I'd disagree with Tom there. Someone should be able to repeat your study from that section alone, and at the moment they could. I wouldn't change a word."
+        },
+        {
+          "id": "p3-18",
+          "speaker": "tom",
+          "text": "Fair enough. Then there's the results section, with all those tables."
+        },
+        {
+          "id": "p3-19",
+          "speaker": "tut",
+          "text": "Yes, eleven of them, and they really break up your argument. Keep the two summary graphs in the main text, but put all the tables at the back, after the references, where readers can check them if they want to.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p3-20",
+          "speaker": "pri",
+          "text": "And the limitations section? I know it's quite short."
+        },
+        {
+          "id": "p3-21",
+          "speaker": "tut",
+          "text": "It is, and a lot of it repeats what you say in your discussion. I'd merge the two, so you end up with one section that deals with both.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p3-22",
+          "speaker": "tom",
+          "text": "Great. Now, for the presentation next month, we were planning to start with the equipment and explain how we set it all up."
+        },
+        {
+          "id": "p3-23",
+          "speaker": "tut",
+          "text": "I'd keep that part very brief. Your audience will have the report if they want the details. And I know you have some recommendations for the university, but save those for the very end."
+        },
+        {
+          "id": "p3-24",
+          "speaker": "tut",
+          "text": "What will really hold people's attention is the multi-storey car park turning out to be cooler than the library courtyard. Build the talk around that."
+        },
+        {
+          "id": "p3-25",
+          "speaker": "pri",
+          "text": "That one surprised all of us. We checked the logger twice because we thought it must be broken.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p3-26",
+          "speaker": "tut",
+          "text": "Exactly, so let the audience share that surprise. Now, Priya, you mentioned in your email that you'd like to continue the study."
+        },
+        {
+          "id": "p3-27",
+          "speaker": "pri",
+          "text": "Yes, for my dissertation next year. Tom suggested comparing our campus with the city-centre campus, but I think it would be more useful to repeat the readings in winter, when the heating's on, to see if the pattern still holds."
+        },
+        {
+          "id": "p3-28",
+          "speaker": "tut",
+          "text": "That's sensible. And would you use the same loggers?"
+        },
+        {
+          "id": "p3-29",
+          "speaker": "pri",
+          "text": "I think so. They worked well, apart from the human error.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p3-30",
+          "speaker": "tom",
+          "text": "So, should we send you a revised draft before we do anything else?"
+        },
+        {
+          "id": "p3-31",
+          "speaker": "tut",
+          "text": "I'm away at a conference for the next ten days, so there's no rush on that."
+        },
+        {
+          "id": "p3-32",
+          "speaker": "pri",
+          "text": "Then I think the first thing is to email the estates manager. We need his permission to use our photos of the buildings in the presentation, and that could take a while."
+        },
+        {
+          "id": "p3-33",
+          "speaker": "tom",
+          "text": "Good point. We can book a room to practise in after that."
+        },
+        {
+          "id": "p3-34",
+          "speaker": "tut",
+          "text": "Sounds like a plan. Well done, both of you. It's a really promising piece of work."
+        }
+      ],
+      "groups": [
+        {
+          "id": "l1-p3-g1",
+          "type": "mcq_multi",
+          "pick": 2,
+          "instructions": "Choose TWO letters, A–E.",
+          "title": "Which TWO problems did the students have while collecting their data?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Members of the public moved some equipment."
+            },
+            {
+              "key": "B",
+              "text": "Some batteries ran out."
+            },
+            {
+              "key": "C",
+              "text": "Readings were not taken at regular times."
+            },
+            {
+              "key": "D",
+              "text": "A logger was placed in an unsuitable position."
+            },
+            {
+              "key": "E",
+              "text": "Some data was lost."
+            }
+          ],
+          "items": [
+            {
+              "n": 21,
+              "prompt": "Which TWO problems did the students have while collecting their data?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "we ended up doing them whenever we could, so the times were all over the place",
+              "explanation": "The manual readings were meant to be at nine, one and five but were taken whenever the students could (C). The worries about people moving loggers (A), batteries (B) and the library logger's position (D) are all raised and then ruled out."
+            },
+            {
+              "n": 22,
+              "prompt": "Which TWO problems did the students have while collecting their data?",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "we lost two whole days of data",
+              "explanation": "Tom's laptop crashed during the file transfer and two days of data were lost (E). A, B and D are distractors: nobody moved the loggers, the batteries were fine and the logger near the vent was far enough away."
+            }
+          ]
+        },
+        {
+          "id": "l1-p3-g2",
+          "type": "matching",
+          "instructions": "What does the tutor advise the students to do with each section of their report? Choose FIVE answers from the box and write the correct letter, A–F, next to Questions 23–27.",
+          "title": "Advice",
+          "options": [
+            {
+              "key": "A",
+              "text": "leave it unchanged"
+            },
+            {
+              "key": "B",
+              "text": "make it shorter"
+            },
+            {
+              "key": "C",
+              "text": "add more sources"
+            },
+            {
+              "key": "D",
+              "text": "move it to an appendix"
+            },
+            {
+              "key": "E",
+              "text": "make the style more formal"
+            },
+            {
+              "key": "F",
+              "text": "combine it with another section"
+            }
+          ],
+          "items": [
+            {
+              "n": 23,
+              "prompt": "Introduction",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "Cut it down to half a page or so.",
+              "explanation": "The tutor says the introduction is nearly two pages and repeats the definition, so it should be cut to half a page (B). Priya suggests a more academic style (E), but the tutor says the tone is fine."
+            },
+            {
+              "n": 24,
+              "prompt": "Literature review",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "I'd like to see at least five or six journal articles in there",
+              "explanation": "The review relies on two textbooks; the tutor wants five or six journal articles added (C). \"Weakest part\" might suggest rewriting, but the specific advice is about sources."
+            },
+            {
+              "n": 25,
+              "prompt": "Methodology",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "I wouldn't change a word.",
+              "explanation": "Tom thought the methodology should be trimmed (B), but the tutor disagrees: it allows the study to be repeated, so it should not be changed (A)."
+            },
+            {
+              "n": 26,
+              "prompt": "Results tables",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "put all the tables at the back, after the references",
+              "explanation": "\"At the back, after the references\" is a paraphrase of an appendix (D). The two summary graphs stay in the main text, so \"leave it unchanged\" does not apply to the tables."
+            },
+            {
+              "n": 27,
+              "prompt": "Limitations",
+              "answer": [
+                "F"
+              ],
+              "evidenceQuote": "I'd merge the two, so you end up with one section that deals with both",
+              "explanation": "The limitations section is short, but the tutor does not ask for it to be longer; because it repeats the discussion, she says to merge the two sections (F)."
+            }
+          ]
+        },
+        {
+          "id": "l1-p3-g3",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B or C.",
+          "itemOptions": {
+            "28": [
+              {
+                "key": "A",
+                "text": "how the temperatures were measured"
+              },
+              {
+                "key": "B",
+                "text": "a result the students did not expect"
+              },
+              {
+                "key": "C",
+                "text": "their recommendations for the university"
+              }
+            ],
+            "29": [
+              {
+                "key": "A",
+                "text": "to collect data in a different season"
+              },
+              {
+                "key": "B",
+                "text": "to compare two university sites"
+              },
+              {
+                "key": "C",
+                "text": "to test a different type of equipment"
+              }
+            ],
+            "30": [
+              {
+                "key": "A",
+                "text": "contact a member of staff"
+              },
+              {
+                "key": "B",
+                "text": "book a room to rehearse in"
+              },
+              {
+                "key": "C",
+                "text": "send the tutor a revised draft"
+              }
+            ]
+          },
+          "items": [
+            {
+              "n": 28,
+              "prompt": "The tutor thinks the presentation should focus on",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "What will really hold people's attention is the multi-storey car park turning out to be cooler than the library courtyard.",
+              "explanation": "The tutor tells them to build the talk around the car park being cooler than the courtyard, a finding Priya says \"surprised all of us\" (B). The equipment set-up (A) should be brief and the recommendations (C) kept for the end."
+            },
+            {
+              "n": 29,
+              "prompt": "Why does Priya want to continue the study?",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "repeat the readings in winter, when the heating's on",
+              "explanation": "Priya wants to repeat the readings in winter (A). Comparing with the city-centre campus (B) was Tom's idea, which she rejects, and she plans to use the same loggers, so C is wrong."
+            },
+            {
+              "n": 30,
+              "prompt": "What will the students do first?",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "the first thing is to email the estates manager",
+              "explanation": "Tom suggests sending a revised draft (C), but the tutor is away so there is no rush. Priya says the first step is to email the estates manager (A). Booking a practice room (B) comes \"after that\"."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Soundscape ecology",
+      "context": "A university lecture on the history and methods of soundscape ecology.",
+      "speakers": [
+        {
+          "id": "lec",
+          "name": "Lecturer",
+          "voice": "hyperion"
+        }
+      ],
+      "prepSeconds": 45,
+      "script": [
+        {
+          "id": "p4-01",
+          "speaker": "lec",
+          "text": "Good afternoon, everyone. Today I want to introduce a relatively young field called soundscape ecology. Put simply, it's the study of all the sounds in a landscape, and what those sounds can tell us about the health of an ecosystem.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p4-02",
+          "speaker": "lec",
+          "text": "Let's start with the word itself. Soundscape is sometimes credited to urban planners, and it's true that a few of them used it back in the 1960s. But it only really caught on in the 1970s, when a Canadian composer made it the centre of his work on the acoustic environment."
+        },
+        {
+          "id": "p4-03",
+          "speaker": "lec",
+          "text": "He wasn't a scientist at all. He was worried about how noise was changing the character of cities, and he began recording them, street by street.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p4-04",
+          "speaker": "lec",
+          "text": "Ecologists picked up the idea later. A key figure here was a sound recordist who'd spent decades capturing wildlife. He divided any soundscape into three parts."
+        },
+        {
+          "id": "p4-05",
+          "speaker": "lec",
+          "text": "First, biophony, the sounds made by living things. Second, geophony, non-biological sounds like wind and rain. And third, anthrophony, the sounds that we humans produce.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "p4-06",
+          "speaker": "lec",
+          "text": "And he noticed something rather odd. In a healthy, undisturbed habitat, the animal sounds weren't a chaotic jumble. You might expect the loudest species simply to drown out all the others, but that isn't what happens."
+        },
+        {
+          "id": "p4-07",
+          "speaker": "lec",
+          "text": "Instead, each species seemed to occupy its own space, calling at different frequencies, a bit like the instruments in an orchestra. This became known as the acoustic niche hypothesis.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p4-08",
+          "speaker": "lec",
+          "text": "Now, here's the practical consequence. When a habitat is damaged, say by logging, some species disappear. And if you look at a visual display of the recording, what we call a spectrogram, you can actually see gaps where those species used to be. So a soundscape works as a kind of health check.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "p4-09",
+          "speaker": "lec",
+          "text": "So how is this research done in practice? These days, putting out recorders is fairly straightforward. They're weatherproof, they're relatively cheap, and they can be left running for months at a time."
+        },
+        {
+          "id": "p4-10",
+          "speaker": "lec",
+          "text": "You might assume the main difficulty is the equipment, but it isn't. The real bottleneck is the sheer amount of data. A single recorder can produce several terabytes in one season, and nobody could ever listen to all of that."
+        },
+        {
+          "id": "p4-11",
+          "speaker": "lec",
+          "text": "To deal with this, researchers use what we call acoustic indices. These are calculations that summarise a whole recording as a single number, for example how varied the sound is across frequencies."
+        },
+        {
+          "id": "p4-12",
+          "speaker": "lec",
+          "text": "Increasingly, these are combined with machine learning, which can be trained to recognise individual species, although, um, that's still far from perfect.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "p4-13",
+          "speaker": "lec",
+          "text": "Let me give you two applications. The first is on coral reefs. Researchers found that healthy reefs are surprisingly noisy places, full of crackling shrimp and grunting fish, while damaged reefs fall quiet."
+        },
+        {
+          "id": "p4-14",
+          "speaker": "lec",
+          "text": "In one experiment, they played recordings of a healthy reef through underwater speakers placed on a damaged one. There was some interest in whether this might attract coral larvae, but the clearest result was that young fish arrived in far greater numbers, and they stayed.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p4-15",
+          "speaker": "lec",
+          "text": "The second application is closer to home. Plenty of studies have looked at aircraft noise around airports, but the most consistent findings concern traffic. Birds living near busy roads have been shown to sing at a higher pitch, so their songs aren't masked by the low rumble of engines.",
+          "pauseAfter": 1
+        },
+        {
+          "id": "p4-16",
+          "speaker": "lec",
+          "text": "So why does all this matter? Ecosystems are changing quickly, and very often we simply don't know what a place sounded like even fifty years ago."
+        },
+        {
+          "id": "p4-17",
+          "speaker": "lec",
+          "text": "People sometimes talk about building an archive of sound, but that suggests something finished and stored away. I prefer to think of today's recordings as a baseline, something that future researchers can measure change against.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p4-18",
+          "speaker": "lec",
+          "text": "In my own group, we're not working in rainforests, which is where most of the research has been done. We're recording in peat bogs, which most people assume are almost silent, but which turn out to be acoustically very rich.",
+          "pauseAfter": 0.8
+        },
+        {
+          "id": "p4-19",
+          "speaker": "lec",
+          "text": "Finally, for next week, I'd like each of you to make a ten-minute recording. Please don't do it in your garden or on your street, as there'll be too much anthrophony to hear anything else."
+        },
+        {
+          "id": "p4-20",
+          "speaker": "lec",
+          "text": "Go to a local park instead, ideally early in the morning, and bring the file along to the seminar. Right, that's all for today."
+        }
+      ],
+      "groups": [
+        {
+          "id": "l1-p4-g1",
+          "type": "form_completion",
+          "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+          "limit": {
+            "words": 1
+          },
+          "title": "Soundscape ecology",
+          "template": "## Origins of the field\n- The word 'soundscape' was popularised in the 1970s by a [[31]]\n- Three sources of sound: biophony, geophony and anthrophony\n- Acoustic niche hypothesis: species call at different [[32]] to avoid overlap\n- In damaged habitats, a spectrogram shows [[33]] where species have been lost\n## Research methods\n- Recorders are cheap and can run for months\n- Main problem: the quantity of [[34]] produced\n- Recordings are summarised using acoustic [[35]]\n## Applications\n- Damaged coral reefs: playing healthy-reef sounds attracted young [[36]]\n- Birds: studies of the effects of [[37]] noise on song pitch",
+          "items": [
+            {
+              "n": 31,
+              "prompt": "popularised by a",
+              "answer": [
+                "composer"
+              ],
+              "evidenceQuote": "when a Canadian composer made it the centre of his work",
+              "explanation": "Urban planners used the word in the 1960s, but it was popularised in the 1970s by a Canadian composer. \"Planner\" is the distractor: it is heard first but refers to the earlier, limited use."
+            },
+            {
+              "n": 32,
+              "prompt": "call at different",
+              "answer": [
+                "frequencies"
+              ],
+              "evidenceQuote": "calling at different frequencies",
+              "explanation": "The lecturer rejects the idea that the loudest species drown out the others; instead each species calls at different frequencies. \"Loud\" or \"volume\" is the rejected expectation."
+            },
+            {
+              "n": 33,
+              "prompt": "spectrogram shows",
+              "answer": [
+                "gaps"
+              ],
+              "evidenceQuote": "you can actually see gaps where those species used to be",
+              "explanation": "In a spectrogram of a damaged habitat you can see gaps where lost species used to be. The note paraphrases \"used to be\" as \"have been lost\"."
+            },
+            {
+              "n": 34,
+              "prompt": "quantity of",
+              "answer": [
+                "data"
+              ],
+              "evidenceQuote": "The real bottleneck is the sheer amount of data",
+              "explanation": "The lecturer says you might assume the equipment is the main difficulty, but it is not; the bottleneck is the amount of data. \"Bottleneck\" is paraphrased as \"main problem\"."
+            },
+            {
+              "n": 35,
+              "prompt": "acoustic",
+              "answer": [
+                "indices"
+              ],
+              "evidenceQuote": "researchers use what we call acoustic indices",
+              "explanation": "Recordings are summarised as a single number using acoustic indices. Machine learning is mentioned afterwards as a separate, still imperfect tool for recognising species, not for summarising recordings."
+            },
+            {
+              "n": 36,
+              "prompt": "attracted young",
+              "answer": [
+                "fish"
+              ],
+              "evidenceQuote": "the clearest result was that young fish arrived in far greater numbers",
+              "explanation": "There was interest in whether coral larvae would be attracted, but the clear result concerned young fish. \"Larvae\" is the distractor heard first."
+            },
+            {
+              "n": 37,
+              "prompt": "effects of ... noise",
+              "answer": [
+                "traffic"
+              ],
+              "evidenceQuote": "the most consistent findings concern traffic",
+              "explanation": "Aircraft noise is mentioned first but the lecturer says the most consistent findings concern traffic, with birds near busy roads singing at a higher pitch."
+            }
+          ]
+        },
+        {
+          "id": "l1-p4-g2",
+          "type": "sentence_completion",
+          "instructions": "Complete the sentences below. Write NO MORE THAN TWO WORDS for each answer.",
+          "limit": {
+            "words": 2
+          },
+          "items": [
+            {
+              "n": 38,
+              "prompt": "The lecturer prefers to describe today's recordings as a ______ for future research.",
+              "answer": [
+                "baseline",
+                "a baseline"
+              ],
+              "evidenceQuote": "I prefer to think of today's recordings as a baseline",
+              "explanation": "People talk about an \"archive\" of sound, but the lecturer rejects that word because it suggests something finished; he prefers \"baseline\". \"Archive\" is the distractor."
+            },
+            {
+              "n": 39,
+              "prompt": "The lecturer's research group is currently making recordings in ______.",
+              "answer": [
+                "peat bogs",
+                "peat bog",
+                "bogs"
+              ],
+              "evidenceQuote": "We're recording in peat bogs",
+              "explanation": "Most research has been done in rainforests, but the lecturer's group is not working there; they are recording in peat bogs. \"Rainforests\" is mentioned first and ruled out."
+            },
+            {
+              "n": 40,
+              "prompt": "Before next week, students should make a recording in a ______.",
+              "answer": [
+                "local park",
+                "park"
+              ],
+              "evidenceQuote": "Go to a local park instead",
+              "explanation": "Students are told not to record in their garden or street because of human noise, and to go to a local park instead. Garden and street are the ruled-out options."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

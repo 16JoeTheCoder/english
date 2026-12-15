@@ -1,0 +1,371 @@
+{
+  "id": "l2",
+  "title": "Practice Test 2",
+  "blurb": "A lost bag on a city tram, a wildlife rescue centre briefing, a tutorial on a food packaging research proposal and a lecture on self-healing concrete.",
+  "parts": [
+    {
+      "n": 1,
+      "title": "Reporting lost property",
+      "context": "A man phones a city transport lost property office about a bag he left on a tram.",
+      "speakers": [
+        { "id": "clerk", "name": "Megan (office assistant)", "voice": "pandora" },
+        { "id": "daniel", "name": "Daniel", "voice": "hyperion" }
+      ],
+      "prepSeconds": 30,
+      "script": [
+        { "id": "p1-01", "speaker": "clerk", "text": "Good morning, City Transit lost property, Megan speaking. How can I help?", "pauseAfter": 0.5 },
+        { "id": "p1-02", "speaker": "daniel", "text": "Oh, hi. Um, I left my bag on a tram earlier this week, and I was hoping someone might've handed it in.", "pauseAfter": 0.5 },
+        { "id": "p1-03", "speaker": "clerk", "text": "Right, well, let's see if we can track it down. I'll just fill in a report for you first. Can I take your name?", "pauseAfter": 0.4 },
+        { "id": "p1-04", "speaker": "daniel", "text": "Sure, it's Daniel. Daniel Brennick.", "pauseAfter": 0.4 },
+        { "id": "p1-05", "speaker": "clerk", "text": "Could you spell the surname for me?", "pauseAfter": 0.4 },
+        { "id": "p1-06", "speaker": "daniel", "text": "Yep. B-R-E-N-I-C-K. Oh, hang on, sorry, there are two Ns. So it's B-R-E-N-N-I-C-K.", "pauseAfter": 0.6 },
+        { "id": "p1-07", "speaker": "clerk", "text": "Brennick, with a double N. Got it. And when did you lose the bag?", "pauseAfter": 0.4 },
+        { "id": "p1-08", "speaker": "daniel", "text": "It was Wednesday the 13th. Actually, no, wait. Wednesday's when I went to the bank to cancel my cards, just in case. I lost it the day before, so Tuesday the 12th.", "pauseAfter": 0.6 },
+        { "id": "p1-09", "speaker": "clerk", "text": "OK, so that's Tuesday the 12th of March. And which tram were you on?", "pauseAfter": 0.4 },
+        { "id": "p1-10", "speaker": "daniel", "text": "Well, normally I catch the number 85 into the city, but it was diverted that morning because of roadworks, so I took route 58 instead.", "pauseAfter": 0.5 },
+        { "id": "p1-11", "speaker": "clerk", "text": "Route 58, right. And do you remember roughly what time you got off?", "pauseAfter": 0.4 },
+        { "id": "p1-12", "speaker": "daniel", "text": "Er, I got on at about quarter past eight. I'd usually say I get off around half past, but there was a delay that day, and I remember checking my phone as I stepped off, and it said 8:40.", "pauseAfter": 0.6 },
+        { "id": "p1-13", "speaker": "clerk", "text": "Lovely. Now, can you describe the bag for me?", "pauseAfter": 0.4 },
+        { "id": "p1-14", "speaker": "daniel", "text": "It's a canvas backpack, medium-sized. My wife always calls it navy, but it's actually dark green. It just looks navy in bad light.", "pauseAfter": 0.5 },
+        { "id": "p1-15", "speaker": "clerk", "text": "Dark green canvas. And what was inside it?", "pauseAfter": 0.4 },
+        { "id": "p1-16", "speaker": "daniel", "text": "Let's see... my laptop charger, though thank goodness not the laptop itself. And my reading glasses, they're in a hard case, a black one.", "pauseAfter": 0.3 },
+        { "id": "p1-17", "speaker": "daniel", "text": "I was worried my wallet was in there too, but it turned out it was in my jacket pocket the whole time.", "pauseAfter": 0.5 },
+        { "id": "p1-18", "speaker": "clerk", "text": "That's a relief. Is there anything that would help us identify it? We get a lot of backpacks in, and to be honest, plenty of them look alike.", "pauseAfter": 0.5 },
+        { "id": "p1-19", "speaker": "daniel", "text": "Yeah, there's a badge on the front pocket. There used to be a little koala keyring hanging off the zip as well, but that fell off a few weeks ago.", "pauseAfter": 0.3 },
+        { "id": "p1-20", "speaker": "daniel", "text": "The badge is shaped like a lighthouse. We picked it up on holiday in Tasmania.", "pauseAfter": 0.5 },
+        { "id": "p1-21", "speaker": "clerk", "text": "A lighthouse badge. That's really useful. OK, let me just check the system for you...", "pauseAfter": 1.5 },
+        { "id": "p1-22", "speaker": "clerk", "text": "Right, you're in luck. We've got a dark green backpack logged from route 58 on the 12th, with a badge on the front. It's almost certainly yours.", "pauseAfter": 0.5 },
+        { "id": "p1-23", "speaker": "daniel", "text": "Oh, fantastic! So what do I need to do to pick it up?", "pauseAfter": 0.4 },
+        { "id": "p1-24", "speaker": "clerk", "text": "You'll need to bring some photo ID, so a driver's licence or a passport. We used to accept a bank card or a utility bill, but we stopped doing that last year, so it does have to be photo ID.", "pauseAfter": 0.5 },
+        { "id": "p1-25", "speaker": "daniel", "text": "No problem, I'll bring my licence. Is there a deadline, though? I'm away for work next week.", "pauseAfter": 0.4 },
+        { "id": "p1-26", "speaker": "clerk", "text": "We hold unclaimed items for 6 weeks from the date they're handed in. It used to be three months, but we just don't have the storage space anymore. So you've got plenty of time.", "pauseAfter": 0.5 },
+        { "id": "p1-27", "speaker": "daniel", "text": "Great. And is the office still at the depot on Harbour Road? That's where I went the last time I lost something.", "pauseAfter": 0.4 },
+        { "id": "p1-28", "speaker": "clerk", "text": "Ah, no, that office closed in January. We've moved into the Central Interchange, on level 2, right next to the customer service desk.", "pauseAfter": 0.5 },
+        { "id": "p1-29", "speaker": "daniel", "text": "The Central Interchange. Perfect, that's actually closer to my work.", "pauseAfter": 0.4 },
+        { "id": "p1-30", "speaker": "clerk", "text": "Oh, and there's no charge for collection, by the way. Some people expect a fee, but it's a free service.", "pauseAfter": 0.4 },
+        { "id": "p1-31", "speaker": "daniel", "text": "Even better. Thanks so much for your help, Megan.", "pauseAfter": 0.3 },
+        { "id": "p1-32", "speaker": "clerk", "text": "You're welcome, Mr Brennick. Have a good day.", "pauseAfter": 1.0 }
+      ],
+      "groups": [
+        {
+          "id": "l2-p1-g1",
+          "type": "form_completion",
+          "instructions": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "title": "City Transit: Lost Property Report",
+          "limit": { "words": 2, "number": true },
+          "table": {
+            "head": ["Detail", "Information"],
+            "rows": [
+              ["Name", "Daniel [[1]]"],
+              ["Date of loss", "Tuesday [[2]] March"],
+              ["Service", "Tram route [[3]]"],
+              ["Time he got off", "[[4]]"],
+              ["Item", "[[5]] canvas backpack, medium-sized"],
+              ["Contents", "laptop charger; [[6]] in a black hard case"],
+              ["Identifying feature", "badge shaped like a [[7]] on the front pocket"]
+            ]
+          },
+          "items": [
+            { "n": 1, "prompt": "Surname", "answer": ["Brennick"], "evidenceQuote": "there are two Ns. So it's B-R-E-N-N-I-C-K", "explanation": "The surname is Brennick, with a double N. Daniel first spells it with one N (B-R-E-N-I-C-K) but immediately corrects himself, so 'Brenick' is the self-corrected distractor and is marked wrong." },
+            { "n": 2, "prompt": "Date of loss", "answer": ["12th", "12", "twelfth", "12th March"], "evidenceQuote": "I lost it the day before, so Tuesday the 12th", "explanation": "He first says Wednesday the 13th, then corrects himself: Wednesday was the day he went to the bank, and he lost the bag the day before, Tuesday the 12th. The clerk confirms 'Tuesday the 12th of March'." },
+            { "n": 3, "prompt": "Tram route", "answer": ["58"], "evidenceQuote": "so I took route 58 instead", "explanation": "His usual tram is the number 85, but it was diverted, so he took route 58. 85 is the distractor, heard first and using the same digits reversed." },
+            { "n": 4, "prompt": "Time he got off", "answer": ["8:40", "8.40", "8:40 am", "8.40 am", "8:40am", "8.40am"], "evidenceQuote": "I remember checking my phone as I stepped off, and it said 8:40", "explanation": "His phone showed 8:40 when he got off. 'Quarter past eight' is when he got on, and 'half past' is when he usually gets off, but there was a delay that day." },
+            { "n": 5, "prompt": "Colour of backpack", "answer": ["dark green"], "evidenceQuote": "My wife always calls it navy, but it's actually dark green", "explanation": "He says the bag is actually dark green. Navy is what his wife calls it and how it looks in bad light, so 'navy' is the distractor." },
+            { "n": 6, "prompt": "Contents", "answer": ["reading glasses", "glasses"], "evidenceQuote": "And my reading glasses, they're in a hard case, a black one", "explanation": "The item in the black hard case is his reading glasses. The laptop was not in the bag (only the charger), and the wallet turned out to be in his jacket pocket, so neither fits the gap." },
+            { "n": 7, "prompt": "Shape of badge", "answer": ["lighthouse"], "evidenceQuote": "The badge is shaped like a lighthouse", "explanation": "The badge on the front pocket is shaped like a lighthouse. The koala was a keyring on the zip, and it fell off a few weeks ago, so it is not a current identifying feature." }
+          ]
+        },
+        {
+          "id": "l2-p1-g2",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
+          "limit": { "words": 2, "number": true },
+          "items": [
+            { "n": 8, "prompt": "What must Daniel bring when he collects the bag?", "answer": ["photo ID", "photo identification", "photographic ID", "photo identity"], "evidenceQuote": "so it does have to be photo ID", "explanation": "He must bring photo ID, such as a driver's licence or passport. A bank card or utility bill used to be accepted, but the office stopped accepting them last year." },
+            { "n": 9, "prompt": "How long does the office keep unclaimed items?", "answer": ["6 weeks", "six weeks"], "evidenceQuote": "We hold unclaimed items for 6 weeks from the date they're handed in", "explanation": "Unclaimed items are kept for 6 weeks. Three months was the old policy, which changed because of a lack of storage space." },
+            { "n": 10, "prompt": "In which building is the lost property office now?", "answer": ["Central Interchange"], "evidenceQuote": "We've moved into the Central Interchange", "explanation": "The office is now in the Central Interchange, on level 2. The depot on Harbour Road is where Daniel went before, but that office closed in January." }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Volunteer briefing at a wildlife rescue centre",
+      "context": "A volunteer coordinator welcomes new volunteers to a wildlife rescue centre.",
+      "speakers": [
+        { "id": "graham", "name": "Graham (volunteer coordinator)", "voice": "draco" }
+      ],
+      "prepSeconds": 30,
+      "script": [
+        { "id": "p2-01", "speaker": "graham", "text": "Good morning, everyone, and welcome to Hollow Creek Wildlife Rescue. I'm Graham, the volunteer coordinator, and I'll be looking after you during your first month here.", "pauseAfter": 0.6 },
+        { "id": "p2-02", "speaker": "graham", "text": "Before we head out, I'm going to run through two things: what you'll be doing on each day of the week, and then where everything is in the main building, because, er, it's a bit of a maze at first.", "pauseAfter": 0.8 },
+        { "id": "p2-03", "speaker": "graham", "text": "So, the weekly routine. Mondays are when the vets carry out their big health checks on every animal in our care, which means the enclosures are mostly off limits.", "pauseAfter": 0.4 },
+        { "id": "p2-04", "speaker": "graham", "text": "So on Mondays, you'll spend most of your time in the kitchen, chopping fruit and veg, weighing out seeds, and getting each animal's meals ready for the rest of the week. It's not glamorous, but it matters enormously.", "pauseAfter": 0.7 },
+        { "id": "p2-05", "speaker": "graham", "text": "Tuesday is our school visit day. Now, a lot of new volunteers assume they'll be showing the children around, but our education team handle all of that themselves.", "pauseAfter": 0.4 },
+        { "id": "p2-06", "speaker": "graham", "text": "What we need from you on Tuesdays is for the pens and cages to be scrubbed out and hosed down before the groups arrive, so it's a fairly physical morning. Bring old clothes!", "pauseAfter": 0.7 },
+        { "id": "p2-07", "speaker": "graham", "text": "On Wednesdays, a couple of local hotels drop off their old towels and blankets. We get through hundreds of them, because injured animals need warm, clean bedding.", "pauseAfter": 0.4 },
+        { "id": "p2-08", "speaker": "graham", "text": "So that's the day you'll be loading and unloading our washing machines and folding everything up. Some people expect to be sorting the donations for the charity shop as well, but that's all done off-site.", "pauseAfter": 0.7 },
+        { "id": "p2-09", "speaker": "graham", "text": "Thursday is probably the most important day for new volunteers, because it's when we're shortest of staff. You'll be on the phones, taking calls from members of the public who've found an injured animal, and noting down exactly where it is.", "pauseAfter": 0.5 },
+        { "id": "p2-10", "speaker": "graham", "text": "Now, you might be thinking, 'Great, I'll get to go out on the rescues.' I'm afraid driving the rescue van is only for staff who've done the advanced handling course, so that'll have to wait.", "pauseAfter": 0.7 },
+        { "id": "p2-11", "speaker": "graham", "text": "And finally, Friday. On Friday afternoons we open to the public, and that's when you'll take small groups of visitors around the site and explain the work we do. Don't worry, you'll have a script to start with.", "pauseAfter": 0.4 },
+        { "id": "p2-12", "speaker": "graham", "text": "The gift shop's open on Fridays too, but that's run by our paid staff, so you won't need to handle any money.", "pauseAfter": 1.2 },
+        { "id": "p2-13", "speaker": "graham", "text": "Right, now let's look at the plan of the main building. You should all have a copy. We're standing in reception at the moment, and you came in through the entrance at the bottom of your plan.", "pauseAfter": 0.5 },
+        { "id": "p2-14", "speaker": "graham", "text": "When you walk out of reception, you'll find yourself in the long corridor that runs across the whole building. Let's start with the left-hand side.", "pauseAfter": 0.5 },
+        { "id": "p2-15", "speaker": "graham", "text": "If you turn left into the corridor, the first door on your left is the laundry, so that's where you'll be on Wednesdays. Don't go into the room after it, in the corner. That's only a storeroom, and it's usually locked anyway.", "pauseAfter": 0.6 },
+        { "id": "p2-16", "speaker": "graham", "text": "Opposite those two rooms, on the other side of the corridor, there's one large room, and that's the food preparation room. It has its own fridges and a big sink, and you'll be in there every Monday.", "pauseAfter": 0.6 },
+        { "id": "p2-17", "speaker": "graham", "text": "Now, straight across the corridor from reception is a room some of you might have seen on our old website, labelled as the staff room. Well, it isn't anymore.", "pauseAfter": 0.3 },
+        { "id": "p2-18", "speaker": "graham", "text": "Last year we turned it into the quarantine ward, for newly arrived animals that might be carrying a disease. Please don't go in there unless a member of staff is with you.", "pauseAfter": 0.6 },
+        { "id": "p2-19", "speaker": "graham", "text": "If you turn right out of reception instead, the room on your left, at the far end of the corridor, is the treatment room. That's where the vets work. There's a red light above the door, and if it's on, they're operating, so keep out.", "pauseAfter": 0.6 },
+        { "id": "p2-20", "speaker": "graham", "text": "On the opposite side, on your right, there are two doors. The first one leads to the volunteers' toilets and lockers, and the second, the one right in the corner, is the new staff room.", "pauseAfter": 0.3 },
+        { "id": "p2-21", "speaker": "graham", "text": "Feel free to use it for your breaks. There's always tea and coffee, and usually biscuits, if you're quick.", "pauseAfter": 0.6 },
+        { "id": "p2-22", "speaker": "graham", "text": "OK, any questions so far? No? Then let's go and meet some of our residents.", "pauseAfter": 1.0 }
+      ],
+      "groups": [
+        {
+          "id": "l2-p2-g1",
+          "type": "matching",
+          "instructions": "What will new volunteers mainly do on each day? Choose FIVE answers from the box and write the correct letter, A-G, next to Questions 11-15.",
+          "options": [
+            { "key": "A", "text": "preparing animal food" },
+            { "key": "B", "text": "cleaning enclosures" },
+            { "key": "C", "text": "answering the rescue hotline" },
+            { "key": "D", "text": "giving guided tours" },
+            { "key": "E", "text": "doing laundry" },
+            { "key": "F", "text": "working in the gift shop" },
+            { "key": "G", "text": "driving the rescue van" }
+          ],
+          "items": [
+            { "n": 11, "prompt": "Monday", "answer": ["A"], "evidenceQuote": "getting each animal's meals ready for the rest of the week", "explanation": "On Mondays volunteers chop fruit and veg, weigh seeds and get the animals' meals ready, which paraphrases 'preparing animal food'. The vets' health checks happen on Mondays, but that is the vets' job, and the enclosures are off limits." },
+            { "n": 12, "prompt": "Tuesday", "answer": ["B"], "evidenceQuote": "for the pens and cages to be scrubbed out and hosed down", "explanation": "Scrubbing and hosing down pens and cages means cleaning enclosures. Showing the school children around (D) is mentioned and then ruled out, because the education team does it." },
+            { "n": 13, "prompt": "Wednesday", "answer": ["E"], "evidenceQuote": "you'll be loading and unloading our washing machines", "explanation": "Washing and folding the donated towels and blankets is laundry. Sorting donations for the charity shop is mentioned as something people expect to do, but it is done off-site." },
+            { "n": 14, "prompt": "Thursday", "answer": ["C"], "evidenceQuote": "You'll be on the phones, taking calls from members of the public", "explanation": "Taking calls from the public about injured animals is answering the rescue hotline. Driving the rescue van (G) is ruled out: only staff with the advanced handling course can do it." },
+            { "n": 15, "prompt": "Friday", "answer": ["D"], "evidenceQuote": "you'll take small groups of visitors around the site and explain the work we do", "explanation": "Taking visitors around the site and explaining the work is giving guided tours. The gift shop (F) is open on Fridays but is run by paid staff." }
+          ]
+        },
+        {
+          "id": "l2-p2-g2",
+          "type": "map_label",
+          "instructions": "Label the plan below. Write the correct letter, A-G, next to Questions 16-20.",
+          "title": "Hollow Creek Wildlife Rescue: main building",
+          "options": [
+            { "key": "A", "text": "A" },
+            { "key": "B", "text": "B" },
+            { "key": "C", "text": "C" },
+            { "key": "D", "text": "D" },
+            { "key": "E", "text": "E" },
+            { "key": "F", "text": "F" },
+            { "key": "G", "text": "G" }
+          ],
+          "diagram": {
+            "viewBox": "0 0 420 300",
+            "svg": "<path d=\"M195 260 H20 V20 H400 V260 H225\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"2\"/><path d=\"M20 150 H400 M20 190 H400 M150 20 V150 M270 20 V150 M90 190 V260 M160 190 V260 M260 190 V260 M330 190 V260\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M210 296 V270 M204 276 L210 268 L216 276\" stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"/><text x=\"210\" y=\"174\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Corridor</text><text x=\"210\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Reception</text><text x=\"245\" y=\"290\" text-anchor=\"start\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Entrance</text>",
+            "labels": [
+              { "key": "A", "x": 85, "y": 85 },
+              { "key": "B", "x": 210, "y": 85 },
+              { "key": "C", "x": 335, "y": 85 },
+              { "key": "D", "x": 55, "y": 225 },
+              { "key": "E", "x": 125, "y": 225 },
+              { "key": "F", "x": 295, "y": 225 },
+              { "key": "G", "x": 365, "y": 225 }
+            ],
+            "caption": "Plan of the main building. The entrance is at the bottom."
+          },
+          "items": [
+            { "n": 16, "prompt": "Laundry", "answer": ["E"], "evidenceQuote": "If you turn left into the corridor, the first door on your left is the laundry", "explanation": "Turning left out of reception, the rooms on your left are the bottom row; the first one, next to reception, is E. D is the room after it in the corner, which is only a storeroom." },
+            { "n": 17, "prompt": "Food preparation room", "answer": ["A"], "evidenceQuote": "there's one large room, and that's the food preparation room", "explanation": "The food preparation room is the single large room on the other side of the corridor, opposite the laundry and storeroom: A. B is opposite reception, not opposite those two rooms." },
+            { "n": 18, "prompt": "Quarantine ward", "answer": ["B"], "evidenceQuote": "Last year we turned it into the quarantine ward", "explanation": "The room straight across the corridor from reception, B, used to be the staff room but is now the quarantine ward. Anyone relying on the old website label would wrongly write B for the staff room." },
+            { "n": 19, "prompt": "Treatment room", "answer": ["C"], "evidenceQuote": "the room on your left, at the far end of the corridor, is the treatment room", "explanation": "Turning right out of reception, the top row is on your left; the room at the far end is C. The rooms on the right (F and G) are the toilets and lockers and the staff room." },
+            { "n": 20, "prompt": "Staff room", "answer": ["G"], "evidenceQuote": "the second, the one right in the corner, is the new staff room", "explanation": "On the right after turning right there are two doors: the first (F) is the toilets and lockers, the second, in the corner, is the new staff room, G. B was the old staff room." }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Tutorial: a research proposal on food packaging",
+      "context": "Two students, Lucas and Priya, discuss their research proposal on food packaging with their tutor.",
+      "speakers": [
+        { "id": "tutor", "name": "Dr Hartley (tutor)", "voice": "pandora" },
+        { "id": "lucas", "name": "Lucas", "voice": "arcas" },
+        { "id": "priya", "name": "Priya", "voice": "asteria" }
+      ],
+      "prepSeconds": 30,
+      "script": [
+        { "id": "p3-01", "speaker": "tutor", "text": "Come in, both of you. So, I've read through your research proposal on food packaging. Before I give you my comments, can you remind me how you arrived at this topic?", "pauseAfter": 0.5 },
+        { "id": "p3-02", "speaker": "lucas", "text": "Sure. Well, everyone assumes it was that documentary about plastic in the oceans, the one that was all over social media last year. But actually, it came from Priya's weekend job.", "pauseAfter": 0.4 },
+        { "id": "p3-03", "speaker": "priya", "text": "Yeah, I work at a supermarket, and I kept noticing how confused customers were by the new packaging. People would literally stand at the recycling bins near the checkout, reading the labels, and then just give up.", "pauseAfter": 0.5 },
+        { "id": "p3-04", "speaker": "tutor", "text": "That's a nice real-world starting point. Now, your working title. It's 'Consumer Responses to Sustainable Food Packaging'.", "pauseAfter": 0.3 },
+        { "id": "p3-05", "speaker": "tutor", "text": "The wording itself is perfectly clear, so I've no problem there. The difficulty is that it covers every kind of packaging, in every kind of shop. You'd need a team of ten and about three years to do that properly.", "pauseAfter": 0.5 },
+        { "id": "p3-06", "speaker": "priya", "text": "Yeah, we kind of realised that. So we've been discussing narrowing it down to one product category.", "pauseAfter": 0.4 },
+        { "id": "p3-07", "speaker": "lucas", "text": "My first thought was fresh fruit and vegetables, because there's so much packaging there. But Priya pointed out that her store's already running its own trial on produce, so we'd just be getting in the way.", "pauseAfter": 0.4 },
+        { "id": "p3-08", "speaker": "priya", "text": "We also looked at ready meals, but the trays are made of about five different materials, which makes comparison really messy. So in the end we went for bread and cakes, the bakery section, because most of it's sold in either plastic bags or the new compostable ones.", "pauseAfter": 0.5 },
+        { "id": "p3-09", "speaker": "tutor", "text": "Good, that's much more manageable. Let's talk about your survey. You're planning to ask two hundred shoppers?", "pauseAfter": 0.3 },
+        { "id": "p3-10", "speaker": "lucas", "text": "That's right. We did wonder whether that's enough, though.", "pauseAfter": 0.3 },
+        { "id": "p3-11", "speaker": "tutor", "text": "For an undergraduate project, two hundred is perfectly adequate. And you mention being worried about getting enough older shoppers, but honestly, a store's normal mix of customers will give you a reasonable age spread.", "pauseAfter": 0.3 },
+        { "id": "p3-12", "speaker": "tutor", "text": "What does concern me is that every single response would come from the one branch where Priya works. Its customers might be quite different from those elsewhere, so try to get at least two or three other stores involved.", "pauseAfter": 0.5 },
+        { "id": "p3-13", "speaker": "priya", "text": "OK, I can ask my manager about the other branches.", "pauseAfter": 0.4 },
+        { "id": "p3-14", "speaker": "tutor", "text": "Now, the bin audit. Remind me why you want to include that alongside the survey?", "pauseAfter": 0.4 },
+        { "id": "p3-15", "speaker": "lucas", "text": "Well, we'll be weighing the bags, so we'll get some figures on the amount of waste, but, um, that's really a side benefit.", "pauseAfter": 0.3 },
+        { "id": "p3-16", "speaker": "lucas", "text": "The main reason is that people tend to tell you they compost everything. There's often a big gap between what people say they do and what actually ends up in their bins, and the audit lets us check that.", "pauseAfter": 0.5 },
+        { "id": "p3-17", "speaker": "tutor", "text": "That's a strong justification. Now, you've allowed three weeks for it, which is plenty, so time isn't the problem. And hygiene's manageable with gloves and the right equipment.", "pauseAfter": 0.3 },
+        { "id": "p3-18", "speaker": "tutor", "text": "But you're going through the contents of people's household rubbish. Before you do anything else, you must apply to the ethics committee for approval, and that can take a month or more.", "pauseAfter": 0.5 },
+        { "id": "p3-19", "speaker": "priya", "text": "Right. We hadn't really thought about that.", "pauseAfter": 0.4 },
+        { "id": "p3-20", "speaker": "tutor", "text": "Now, in your background section you list the main problems with compostable packaging. Talk me through them.", "pauseAfter": 0.4 },
+        { "id": "p3-21", "speaker": "priya", "text": "Well, the first thing we found is that a lot of shoppers can't tell it apart from normal plastic. It looks and feels almost exactly the same, so it ends up in the wrong bin.", "pauseAfter": 0.4 },
+        { "id": "p3-22", "speaker": "lucas", "text": "We originally had cost down as a big issue too, but prices have actually dropped a lot in the last couple of years, so we've taken that out.", "pauseAfter": 0.3 },
+        { "id": "p3-23", "speaker": "lucas", "text": "The other main one is collection. In our area, and in most of the councils we looked at, the green waste bins won't take compostable packaging at all, so people have nowhere to put it.", "pauseAfter": 0.4 },
+        { "id": "p3-24", "speaker": "priya", "text": "There's also a common belief that it starts breaking down while it's still on the shelf, but the research we read suggests that isn't true, so we mention it as a myth rather than a problem.", "pauseAfter": 0.5 },
+        { "id": "p3-25", "speaker": "tutor", "text": "Good. Finally, a few changes I'd like to see before you submit. First, please run a small pilot study, maybe with ten shoppers, to test your questionnaire before the real thing.", "pauseAfter": 0.4 },
+        { "id": "p3-26", "speaker": "lucas", "text": "Should we also cut down the literature review? It's quite long.", "pauseAfter": 0.3 },
+        { "id": "p3-27", "speaker": "tutor", "text": "No, leave that as it is. It's actually the strongest part of the proposal.", "pauseAfter": 0.3 },
+        { "id": "p3-28", "speaker": "lucas", "text": "What about interviewing the store managers? We thought that could add another angle.", "pauseAfter": 0.3 },
+        { "id": "p3-29", "speaker": "tutor", "text": "It's an interesting idea, but that's really a separate project. What I would do is reduce the questionnaire itself. Thirty questions is far too many for someone standing in a supermarket with a trolley. Aim for about twelve.", "pauseAfter": 0.5 },
+        { "id": "p3-30", "speaker": "priya", "text": "That makes sense. We'll get started on those changes this week.", "pauseAfter": 0.3 },
+        { "id": "p3-31", "speaker": "tutor", "text": "Great. Send me the revised version by the end of the month, and good luck.", "pauseAfter": 1.0 }
+      ],
+      "groups": [
+        {
+          "id": "l2-p3-g1",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B or C.",
+          "itemOptions": {
+            "21": [
+              { "key": "A", "text": "a documentary about ocean plastic" },
+              { "key": "B", "text": "a lecture on waste management" },
+              { "key": "C", "text": "one student's part-time job" }
+            ],
+            "22": [
+              { "key": "A", "text": "It is too broad." },
+              { "key": "B", "text": "It is too technical." },
+              { "key": "C", "text": "It is unclear." }
+            ],
+            "23": [
+              { "key": "A", "text": "fresh fruit and vegetables" },
+              { "key": "B", "text": "ready meals" },
+              { "key": "C", "text": "bakery products" }
+            ],
+            "24": [
+              { "key": "A", "text": "It needs more older shoppers." },
+              { "key": "B", "text": "It is too small." },
+              { "key": "C", "text": "It should come from more than one shop." }
+            ],
+            "25": [
+              { "key": "A", "text": "to compare what people say with what they actually do" },
+              { "key": "B", "text": "to measure the total weight of packaging waste" },
+              { "key": "C", "text": "to replace part of the survey" }
+            ],
+            "26": [
+              { "key": "A", "text": "getting ethical approval" },
+              { "key": "B", "text": "keeping the work hygienic" },
+              { "key": "C", "text": "allowing enough time" }
+            ]
+          },
+          "items": [
+            { "n": 21, "prompt": "What first gave the students the idea for their topic?", "answer": ["C"], "evidenceQuote": "But actually, it came from Priya's weekend job", "explanation": "The idea came from Priya's weekend job at a supermarket, which is a part-time job. The ocean plastic documentary (A) is mentioned first but ruled out: it is what 'everyone assumes'." },
+            { "n": 22, "prompt": "What does the tutor think of the working title?", "answer": ["A"], "evidenceQuote": "The difficulty is that it covers every kind of packaging, in every kind of shop", "explanation": "Covering every kind of packaging in every kind of shop means the title is too broad. The tutor says the wording is perfectly clear, which rules out B and C." },
+            { "n": 23, "prompt": "Which product category have the students chosen?", "answer": ["C"], "evidenceQuote": "So in the end we went for bread and cakes, the bakery section", "explanation": "They chose bread and cakes, the bakery section. Fresh produce (A) was rejected because the store is already running a trial, and ready meals (B) because the trays use too many materials." },
+            { "n": 24, "prompt": "What does the tutor say about the survey sample?", "answer": ["C"], "evidenceQuote": "try to get at least two or three other stores involved", "explanation": "Her concern is that every response would come from one branch, so they should involve other stores. She says two hundred is adequate (not B) and the normal customer mix will give a reasonable age spread (not A)." },
+            { "n": 25, "prompt": "What is the main reason for the bin audit?", "answer": ["A"], "evidenceQuote": "There's often a big gap between what people say they do and what actually ends up in their bins", "explanation": "The audit checks the gap between what people report and what they actually throw away. Weighing the bags (B) is mentioned first but described as only a side benefit." },
+            { "n": 26, "prompt": "What does the tutor say the students must deal with first for the bin audit?", "answer": ["A"], "evidenceQuote": "Before you do anything else, you must apply to the ethics committee for approval", "explanation": "They must apply for ethics approval before anything else. Time (C) and hygiene (B) are both mentioned first and dismissed: three weeks is plenty, and gloves make hygiene manageable." }
+          ]
+        },
+        {
+          "id": "l2-p3-g2",
+          "type": "mcq_multi",
+          "instructions": "Choose TWO letters, A-E. Which TWO problems with compostable packaging do the students include in their proposal?",
+          "pick": 2,
+          "options": [
+            { "key": "A", "text": "It costs more to produce than plastic." },
+            { "key": "B", "text": "Shoppers mistake it for ordinary plastic." },
+            { "key": "C", "text": "It starts to break down before it is sold." },
+            { "key": "D", "text": "Many local councils do not collect it." },
+            { "key": "E", "text": "It is difficult to print labels on." }
+          ],
+          "items": [
+            { "n": 27, "prompt": "Which TWO problems with compostable packaging do the students include in their proposal?", "answer": ["B"], "evidenceQuote": "a lot of shoppers can't tell it apart from normal plastic", "explanation": "Shoppers cannot tell it apart from normal plastic, so they mistake it for ordinary plastic (B). Cost (A) was removed because prices have dropped." },
+            { "n": 28, "prompt": "Which TWO problems with compostable packaging do the students include in their proposal?", "answer": ["D"], "evidenceQuote": "the green waste bins won't take compostable packaging at all", "explanation": "Most councils' green waste bins will not take it, so it is not collected (D). Breaking down on the shelf (C) is mentioned but described as a myth, not a problem; printing (E) is never discussed." }
+          ]
+        },
+        {
+          "id": "l2-p3-g3",
+          "type": "mcq_multi",
+          "instructions": "Choose TWO letters, A-E. Which TWO changes does the tutor ask the students to make?",
+          "pick": 2,
+          "options": [
+            { "key": "A", "text": "test the questionnaire first" },
+            { "key": "B", "text": "shorten the literature review" },
+            { "key": "C", "text": "add a timeline" },
+            { "key": "D", "text": "interview store managers" },
+            { "key": "E", "text": "ask fewer survey questions" }
+          ],
+          "items": [
+            { "n": 29, "prompt": "Which TWO changes does the tutor ask the students to make?", "answer": ["A"], "evidenceQuote": "please run a small pilot study, maybe with ten shoppers, to test your questionnaire", "explanation": "A pilot study with about ten shoppers is a way to test the questionnaire first (A). Lucas suggests shortening the literature review (B), but the tutor says to leave it, as it is the strongest part." },
+            { "n": 30, "prompt": "Which TWO changes does the tutor ask the students to make?", "answer": ["E"], "evidenceQuote": "What I would do is reduce the questionnaire itself", "explanation": "She wants the questionnaire cut from thirty questions to about twelve (E). Interviewing store managers (D) is Lucas's idea, which she rejects as a separate project; a timeline (C) is never requested." }
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "Lecture: Roman concrete and self-healing concrete",
+      "context": "An engineering lecturer compares ancient Roman concrete with modern self-healing concrete.",
+      "speakers": [
+        { "id": "lecturer", "name": "Lecturer", "voice": "hyperion" }
+      ],
+      "prepSeconds": 45,
+      "script": [
+        { "id": "p4-01", "speaker": "lecturer", "text": "Good afternoon, everyone. Today we're looking at a material that's literally all around us, concrete, and in particular at what modern engineers have been learning from a civilisation that disappeared over fifteen hundred years ago: ancient Rome.", "pauseAfter": 0.7 },
+        { "id": "p4-02", "speaker": "lecturer", "text": "Let's start with a puzzle. Some Roman harbour walls have stood in the Mediterranean for roughly two thousand years. They've been battered by storms, yes, but more importantly, they've been soaked in seawater every single day.", "pauseAfter": 0.4 },
+        { "id": "p4-03", "speaker": "lecturer", "text": "Now, if you put a typical modern concrete structure in those conditions, you'd expect serious damage within a few decades. Salt gets in, the steel reinforcement rusts, and the whole thing starts to crack from the inside.", "pauseAfter": 0.7 },
+        { "id": "p4-04", "speaker": "lecturer", "text": "So what did the Romans know that we didn't? The first part of the answer lies in their ingredients. Roman builders mixed lime with ash.", "pauseAfter": 0.3 },
+        { "id": "p4-05", "speaker": "lecturer", "text": "Early historians assumed this was wood ash from ordinary fires, but chemical analysis has shown it was volcanic ash, collected from around the Bay of Naples.", "pauseAfter": 0.5 },
+        { "id": "p4-06", "speaker": "lecturer", "text": "This ash reacts with the lime and the seawater to form rare minerals that actually strengthen the concrete over time, rather than weakening it. But, er, that's only part of the story.", "pauseAfter": 0.7 },
+        { "id": "p4-07", "speaker": "lecturer", "text": "If you look closely at a piece of Roman concrete, you'll see small white lumps scattered through it, a few millimetres across. For decades, scientists put these down to careless mixing. The assumption was that Roman workers simply hadn't stirred things properly.", "pauseAfter": 0.5 },
+        { "id": "p4-08", "speaker": "lecturer", "text": "Then, a few years ago, a research team took a fresh look at those lumps and came to a very different conclusion. They argued that the lumps were deliberate, or at least a predictable result of the way the Romans prepared their lime.", "pauseAfter": 0.5 },
+        { "id": "p4-09", "speaker": "lecturer", "text": "Instead of using slaked lime, which is lime that's already been combined with water, the Romans appear to have used quicklime. And when quicklime meets water, it gives off an enormous amount of heat. This method is known as hot mixing.", "pauseAfter": 0.6 },
+        { "id": "p4-10", "speaker": "lecturer", "text": "The high temperatures meant the concrete set faster, but they also left behind these small lime-rich lumps. And here's the clever part. When a crack forms and water seeps into it, the water reaches one of these lumps and dissolves some of the calcium.", "pauseAfter": 0.4 },
+        { "id": "p4-11", "speaker": "lecturer", "text": "That calcium-rich water then reacts with carbon dioxide and recrystallises as calcium carbonate, which fills the crack and seals it. In other words, the concrete repairs itself. When researchers tested this, cracked samples were sealed within about two weeks.", "pauseAfter": 0.9 },
+        { "id": "p4-12", "speaker": "lecturer", "text": "Which brings us to the present day. Modern engineers have been developing their own self-healing concrete, and one of the most promising approaches uses bacteria. Let me take you through how it works.", "pauseAfter": 0.5 },
+        { "id": "p4-13", "speaker": "lecturer", "text": "First, bacterial spores are mixed into the concrete, along with a food source for them, which is a compound called calcium lactate. That's lactate, L-A-C-T-A-T-E. Both are packed into tiny capsules so they don't react too early.", "pauseAfter": 0.5 },
+        { "id": "p4-14", "speaker": "lecturer", "text": "The bacteria used are a type that naturally lives in extremely alkaline environments, such as soda lakes, so they can cope with the harsh chemistry inside concrete.", "pauseAfter": 0.4 },
+        { "id": "p4-15", "speaker": "lecturer", "text": "Once the concrete has set, the spores lie dormant. Some newspaper articles have claimed they can survive for 500 years, which is an exaggeration. The more realistic estimate is up to 200 years, which is still far longer than most buildings are designed to last.", "pauseAfter": 0.6 },
+        { "id": "p4-16", "speaker": "lecturer", "text": "So what actually wakes them up? People often guess it's air or light reaching them through the crack. In fact, it's water. When a crack forms and water gets in, the capsules break open and the spores become active.", "pauseAfter": 0.5 },
+        { "id": "p4-17", "speaker": "lecturer", "text": "The bacteria then feed on the calcium lactate, and as they do so, they produce limestone. That limestone gradually builds up and fills the crack, usually within around three weeks for cracks up to about 0.8 millimetres wide.", "pauseAfter": 0.6 },
+        { "id": "p4-18", "speaker": "lecturer", "text": "Now, I should be careful here. The repaired section doesn't get back all of its original strength, so this isn't a way to fix major structural damage.", "pauseAfter": 0.3 },
+        { "id": "p4-19", "speaker": "lecturer", "text": "What it does do is make the concrete watertight again, and that's the key benefit. If water can't get in, it can't reach the steel reinforcement, and that means far less rust and far fewer expensive repairs.", "pauseAfter": 0.6 },
+        { "id": "p4-20", "speaker": "lecturer", "text": "There are still obstacles, of course. Bacterial concrete currently costs roughly twice as much as the ordinary kind, so for now it's mainly used in places that are hard to inspect, like tunnels and underground car parks.", "pauseAfter": 0.5 },
+        { "id": "p4-21", "speaker": "lecturer", "text": "But if the price comes down, it could greatly extend the life of our buildings and bridges. And it's rather nice to think that, in some ways, we're only now catching up with the Romans. Next week, we'll move on to timber construction.", "pauseAfter": 1.0 }
+      ],
+      "groups": [
+        {
+          "id": "l2-p4-g1",
+          "type": "sentence_completion",
+          "instructions": "Complete the sentences below. Write ONE WORD ONLY for each answer.",
+          "limit": { "words": 1 },
+          "items": [
+            { "n": 31, "prompt": "Roman harbour walls have survived daily contact with ______, which would seriously damage most modern concrete within a few decades.", "answer": ["seawater", "sea-water"], "evidenceQuote": "they've been soaked in seawater every single day", "explanation": "The walls have been soaked in seawater every day. Storms are mentioned just before, but the lecturer says 'more importantly' seawater, and it is daily contact with seawater that destroys modern concrete." },
+            { "n": 32, "prompt": "The ash that the Romans mixed with lime was ______ ash.", "answer": ["volcanic"], "evidenceQuote": "but chemical analysis has shown it was volcanic ash", "explanation": "Analysis showed it was volcanic ash from around the Bay of Naples. Wood ash is what early historians wrongly assumed." },
+            { "n": 33, "prompt": "Scientists used to think that white lumps in Roman concrete were caused by careless ______.", "answer": ["mixing"], "evidenceQuote": "scientists put these down to careless mixing", "explanation": "For decades the lumps were put down to careless mixing. Later research suggests they were deliberate, the result of hot mixing, but the question asks what scientists used to think." },
+            { "n": 34, "prompt": "Quicklime produces a large amount of ______ when it comes into contact with water.", "answer": ["heat"], "evidenceQuote": "when quicklime meets water, it gives off an enormous amount of heat", "explanation": "Quicklime gives off an enormous amount of heat when it meets water. Slaked lime is the alternative the Romans did not use; it has already been combined with water." },
+            { "n": 35, "prompt": "In Roman concrete, cracks are sealed by calcium ______ that forms from the dissolved lime.", "answer": ["carbonate"], "evidenceQuote": "recrystallises as calcium carbonate, which fills the crack and seals it", "explanation": "The calcium-rich water recrystallises as calcium carbonate, which seals the crack. Carbon dioxide is what the water reacts with, not what fills the crack." }
+          ]
+        },
+        {
+          "id": "l2-p4-g2",
+          "type": "form_completion",
+          "instructions": "Complete the flow-chart below. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "title": "How bacterial self-healing concrete works",
+          "limit": { "words": 1, "number": true },
+          "template": "## How bacterial self-healing concrete works\n-> Bacterial spores and their food, calcium [[36]], are sealed in capsules and mixed into the concrete\n-> The spores remain dormant, possibly for up to [[37]] years\n-> A crack forms and [[38]] gets in, so the capsules break and the spores become active\n-> The bacteria feed and produce [[39]], which fills the crack\n-> The repaired concrete does not regain full strength, but it becomes [[40]], so the steel inside is protected",
+          "items": [
+            { "n": 36, "prompt": "", "answer": ["lactate"], "evidenceQuote": "a compound called calcium lactate. That's lactate, L-A-C-T-A-T-E", "explanation": "The food source is calcium lactate, spelled out by the lecturer. Calcium carbonate belongs to the Roman part of the lecture, not the bacterial process." },
+            { "n": 37, "prompt": "", "answer": ["200"], "evidenceQuote": "The more realistic estimate is up to 200 years", "explanation": "The realistic estimate is up to 200 years. The 500 years claimed in newspaper articles is described as an exaggeration." },
+            { "n": 38, "prompt": "", "answer": ["water"], "evidenceQuote": "In fact, it's water. When a crack forms and water gets in", "explanation": "Water wakes the spores. Air and light are what people often guess, and the lecturer rejects both." },
+            { "n": 39, "prompt": "", "answer": ["limestone"], "evidenceQuote": "they produce limestone. That limestone gradually builds up and fills the crack", "explanation": "As the bacteria feed on the calcium lactate they produce limestone, which fills the crack. Lactate is what they eat, not what they produce." },
+            { "n": 40, "prompt": "", "answer": ["watertight", "water-tight"], "evidenceQuote": "What it does do is make the concrete watertight again", "explanation": "The key benefit is that the concrete becomes watertight again, which protects the steel from rust. The lecturer stresses it does not regain all its original strength, so 'strong' would be wrong." }
+          ]
+        }
+      ]
+    }
+  ]
+}

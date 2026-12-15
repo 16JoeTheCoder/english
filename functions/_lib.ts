@@ -1,7 +1,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 export interface Env {
-  DB: D1Database; AI: Ai;
+  DB: D1Database; AI: Ai; AUDIO?: R2Bucket;
   FIREBASE_PROJECT_ID: string; FIREBASE_API_KEY: string; FIREBASE_AUTH_DOMAIN: string; FIREBASE_APP_ID: string;
   TURNSTILE_SITE_KEY: string; TURNSTILE_SECRET: string; MASTER_KEY: string;
   ACCESS_TEAM_DOMAIN: string; ACCESS_AUD: string; ADMIN_EMAIL: string;
@@ -10,7 +10,7 @@ export type Ctx = EventContext<Env, string, unknown>;
 
 export const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-export const fail = (status: number, error: string) => json({ error }, status);
+export const fail = (status: number, error: string, extra?: Record<string, unknown>) => json({ error, ...extra }, status);
 export const now = () => Date.now();
 export const today = () => new Date().toISOString().slice(0, 10);
 
@@ -33,16 +33,59 @@ export async function user(req: Request, env: Env): Promise<User | null> {
   } catch { return null; }
 }
 
-// ---- Cloudflare Access (admin) ----
-let accessKeys: ReturnType<typeof createRemoteJWKSet> | null = null;
-export async function admin(req: Request, env: Env): Promise<boolean> {
-  const t = req.headers.get('cf-access-jwt-assertion');
-  if (!t || !env.ACCESS_AUD || !env.ACCESS_TEAM_DOMAIN || env.ACCESS_AUD.startsWith('REPLACE')) return false;
-  accessKeys ??= createRemoteJWKSet(new URL(`https://${env.ACCESS_TEAM_DOMAIN}/cdn-cgi/access/certs`));
-  try {
-    const { payload } = await jwtVerify(t, accessKeys, { issuer: `https://${env.ACCESS_TEAM_DOMAIN}`, audience: env.ACCESS_AUD });
-    return !!env.ADMIN_EMAIL && String(payload.email || '').toLowerCase() === env.ADMIN_EMAIL.trim().toLowerCase();
-  } catch { return false; }
+// ---- Admin: Cloudflare Access JWT, or a verified Firebase token on the ADMIN_EMAIL list ----
+export type AdminCode = 'NO_CREDENTIALS' | 'ACCESS_ENV_PLACEHOLDER' | 'ACCESS_JWT_INVALID' | 'EMAIL_NOT_ALLOWED' | 'FIREBASE_EMAIL_UNVERIFIED' | 'ADMIN_EMAIL_UNSET';
+export type AdminResult = { ok: true; email: string; via: 'cf-access' | 'firebase-admin' } | { ok: false; code: AdminCode; hint: string };
+
+const HINTS: Record<AdminCode, string> = {
+  NO_CREDENTIALS: 'No Cloudflare Access token and no signed-in account reached the server. Sign in with an admin account, or add english.josefyang.com/api/admin to the Access application.',
+  ACCESS_ENV_PLACEHOLDER: 'ACCESS_AUD or ACCESS_TEAM_DOMAIN is unset or still a placeholder, and no admin Firebase sign-in was sent.',
+  ACCESS_JWT_INVALID: 'The Cloudflare Access token did not verify. Check ACCESS_AUD matches the Access app AUD tag and ACCESS_TEAM_DOMAIN is <team>.cloudflareaccess.com.',
+  EMAIL_NOT_ALLOWED: 'You are signed in, but this email is not on the ADMIN_EMAIL list.',
+  FIREBASE_EMAIL_UNVERIFIED: 'Verify this email address first. Unverified accounts cannot open admin.',
+  ADMIN_EMAIL_UNSET: 'The ADMIN_EMAIL secret is not set on the Pages project.',
+};
+const deny = (code: AdminCode): AdminResult => ({ ok: false, code, hint: HINTS[code] });
+export const adminEmails = (env: Env) => String(env.ADMIN_EMAIL || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+export const isAdminEmail = (env: Env, email: string) => !!email && adminEmails(env).includes(email.trim().toLowerCase());
+const placeholder = (v?: string) => !v || /^REPLACE/i.test(v.trim());
+export const teamDomain = (v: string) => String(v || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+export const accessConfigured = (env: Env) => !placeholder(env.ACCESS_AUD) && !placeholder(env.ACCESS_TEAM_DOMAIN);
+
+const accessKeys = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
+function cookie(req: Request, name: string) {
+  const m = (req.headers.get('cookie') || '').match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
+  return m ? decodeURIComponent(m[1]) : null;
+}
+
+export async function verifyAdmin(req: Request, env: Env): Promise<AdminResult> {
+  if (!adminEmails(env).length) return deny('ADMIN_EMAIL_UNSET');
+  const cfTok = req.headers.get('cf-access-jwt-assertion') || cookie(req, 'CF_Authorization');
+  let accessFail: AdminCode | null = null;
+  // Path A: Cloudflare Access.
+  if (cfTok && accessConfigured(env)) {
+    const dom = teamDomain(env.ACCESS_TEAM_DOMAIN);
+    let keys = accessKeys.get(dom);
+    if (!keys) { keys = createRemoteJWKSet(new URL(`https://${dom}/cdn-cgi/access/certs`)); accessKeys.set(dom, keys); }
+    try {
+      const { payload } = await jwtVerify(cfTok, keys, { issuer: `https://${dom}`, audience: env.ACCESS_AUD.trim() });
+      const email = String(payload.email || '');
+      if (isAdminEmail(env, email)) return { ok: true, email, via: 'cf-access' };
+      accessFail = 'EMAIL_NOT_ALLOWED';
+    } catch { accessFail = 'ACCESS_JWT_INVALID'; }
+  } else if (cfTok) accessFail = 'ACCESS_ENV_PLACEHOLDER';
+  // Path B: verified Firebase account on the admin list.
+  if (req.headers.get('authorization')) {
+    const u = await user(req, env);
+    if (u) {
+      if (!isAdminEmail(env, u.email)) return deny('EMAIL_NOT_ALLOWED');
+      if (!u.verified) return deny('FIREBASE_EMAIL_UNVERIFIED');
+      return { ok: true, email: u.email, via: 'firebase-admin' };
+    }
+  }
+  if (accessFail) return deny(accessFail);
+  if (req.headers.get('authorization')) return { ok: false, code: 'NO_CREDENTIALS', hint: 'Your Bandmate sign-in was sent but rejected (expired or from another project). Sign out and sign in again.' };
+  return deny(accessConfigured(env) ? 'NO_CREDENTIALS' : 'ACCESS_ENV_PLACEHOLDER');
 }
 
 // ---- Turnstile ----
@@ -86,4 +129,124 @@ export const DEFAULT_ROUTES: Route[] = [
   { id: 'thinkingmachines/inkling-2-small', on: true },
   { id: WORKERS_AI, on: true },
 ];
-export const DEFAULT_LIMITS = { perUser: 5, global: 150 };
+export type Limits = { free: number; pro: number; global: number; tts: number };
+export const DEFAULT_LIMITS: Limits = { free: 5, pro: 25, global: 150, tts: 400 };
+/** Older settings stored { perUser, global }; read either shape. */
+export async function getLimits(env: Env): Promise<Limits> {
+  const s = await getSetting<any>(env, 'limits', DEFAULT_LIMITS);
+  return { free: s.free ?? s.perUser ?? DEFAULT_LIMITS.free, pro: s.pro ?? DEFAULT_LIMITS.pro, global: s.global ?? DEFAULT_LIMITS.global, tts: s.tts ?? DEFAULT_LIMITS.tts };
+}
+
+// ---- Account gate shared by every signed-in endpoint ----
+export type Row = { uid: string; email: string; human: number; disabled: number; plan: string; custom_limit: number | null;
+  target_band: number; exam_date: string | null; streak_days: number; streak_last_day: string | null; streak_freeze_week: string | null;
+  theme: string; onboarded: number; weakest_skill: string | null };
+export async function account(req: Request, env: Env, opts: { verified?: boolean } = {}): Promise<{ u: User; row: Row } | Response> {
+  const u = await user(req, env);
+  if (!u) return fail(401, 'Sign in again.');
+  const row = await env.DB.prepare('SELECT * FROM users WHERE uid=?').bind(u.uid).first<Row>();
+  if (!row?.human) return fail(403, 'Finish the bot check by signing in again.');
+  if (row.disabled) return fail(403, 'This account is paused.');
+  if (opts.verified && !u.verified) return fail(403, 'Verify your email first. The link is in your inbox.');
+  return { u, row };
+}
+
+/** Daily marking quota (writing grades and speaking upgrades share it). Returns an error Response or null after counting one use. */
+export async function consume(env: Env, row: Row): Promise<Response | null> {
+  const limits = await getLimits(env), day = today();
+  const cap = row.custom_limit ?? (row.plan === 'pro' ? limits.pro : limits.free);
+  const mine = (await env.DB.prepare('SELECT n FROM usage WHERE uid=? AND day=?').bind(row.uid, day).first<any>())?.n || 0;
+  if (mine >= cap) return fail(429, `You've used today's ${cap} markings. They reset at 07:00 Jakarta time.`);
+  const all = (await env.DB.prepare('SELECT SUM(n) s FROM usage WHERE day=?').bind(day).first<any>())?.s || 0;
+  if (all >= limits.global) return fail(429, 'The site has reached its marking limit for today. Try again tomorrow.');
+  await env.DB.prepare('INSERT INTO usage (uid,day,n) VALUES (?,?,1) ON CONFLICT(uid,day) DO UPDATE SET n=n+1').bind(row.uid, day).run();
+  return null;
+}
+export const refund = (env: Env, uid: string) => env.DB.prepare('UPDATE usage SET n=MAX(n-1,0) WHERE uid=? AND day=?').bind(uid, today()).run();
+export async function quota(env: Env, row: Row) {
+  const limits = await getLimits(env);
+  const used = (await env.DB.prepare('SELECT n FROM usage WHERE uid=? AND day=?').bind(row.uid, today()).first<any>())?.n || 0;
+  return { used, limit: row.custom_limit ?? (row.plan === 'pro' ? limits.pro : limits.free) };
+}
+
+// ---- Streak: one practice a day keeps it; one missed day a week is forgiven ----
+const dayOff = (d: string, n: number) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+export function isoWeek(d: string) {
+  const t = new Date(d + 'T00:00:00Z'); const day = (t.getUTCDay() + 6) % 7; t.setUTCDate(t.getUTCDate() - day + 3);
+  const y = t.getUTCFullYear(), w = 1 + Math.round((t.getTime() - Date.UTC(y, 0, 4)) / 6048e5 - (((new Date(Date.UTC(y, 0, 4)).getUTCDay() + 6) % 7) - 3) / 7);
+  return `${y}-W${String(w).padStart(2, '0')}`;
+}
+export async function bumpStreak(env: Env, uid: string) {
+  const r = await env.DB.prepare('SELECT streak_days,streak_last_day,streak_freeze_week FROM users WHERE uid=?').bind(uid).first<any>();
+  if (!r) return;
+  const d = today(), last = r.streak_last_day as string | null;
+  if (last === d) return;
+  let days = 1, freeze = r.streak_freeze_week;
+  if (last === dayOff(d, -1)) days = r.streak_days + 1;
+  else if (last === dayOff(d, -2) && freeze !== isoWeek(d)) { days = r.streak_days + 1; freeze = isoWeek(d); }
+  await env.DB.prepare('UPDATE users SET streak_days=?, streak_last_day=?, streak_freeze_week=? WHERE uid=?').bind(days, d, freeze, uid).run();
+}
+/** Streak as the user sees it today: broken streaks read 0 until the next practice. */
+export function liveStreak(row: Pick<Row, 'streak_days' | 'streak_last_day' | 'streak_freeze_week'>) {
+  const d = today(), last = row.streak_last_day;
+  if (!last) return 0;
+  if (last === d || last === dayOff(d, -1)) return row.streak_days;
+  if (last === dayOff(d, -2) && row.streak_freeze_week !== isoWeek(d)) return row.streak_days;
+  return 0;
+}
+
+// ---- Weak spots: a miss resets the clear streak; three drills at 90%+ retire the tag ----
+export async function touchWeak(env: Env, uid: string, skill: string, tallies: { tag: string; right: number; total: number }[], drill: boolean) {
+  const t = now();
+  for (const x of tallies.slice(0, 12)) {
+    if (!/^[\w-]{1,40}$/.test(x.tag) || !(x.total > 0)) continue;
+    const rate = x.right / x.total, miss = x.total - x.right;
+    const cleared = drill && rate >= 0.9;
+    await env.DB.prepare(`INSERT INTO weak_spots (uid,skill,tag,misses,clear_streak,retired,updated_at) VALUES (?,?,?,?,?,0,?)
+      ON CONFLICT(uid,skill,tag) DO UPDATE SET misses=misses+excluded.misses,
+        clear_streak=CASE WHEN ? THEN clear_streak+1 WHEN ? THEN 0 ELSE clear_streak END,
+        retired=CASE WHEN ? AND clear_streak+1>=3 THEN 1 WHEN ? THEN 0 ELSE retired END, updated_at=excluded.updated_at`)
+      .bind(uid, skill, x.tag, miss, cleared ? 1 : 0, t, cleared ? 1 : 0, rate < 0.9 ? 1 : 0, cleared ? 1 : 0, rate < 0.75 ? 1 : 0).run();
+  }
+}
+
+// ---- Non-streaming call through the grader chain (speaking upgrades, admin tests) ----
+export async function complete(env: Env, messages: { role: string; content: string }[], maxTokens = 3000): Promise<{ text: string; route: string } | null> {
+  const routes = (await getSetting<Route[]>(env, 'routes', DEFAULT_ROUTES)).filter(r => r.on);
+  const key = await loadKey(env).catch(() => null);
+  for (const r of routes) {
+    const t0 = now();
+    try {
+      let text = '';
+      if (r.id === WORKERS_AI) {
+        const res: any = await env.AI.run('@cf/openai/gpt-oss-120b' as any, { messages, max_tokens: maxTokens, temperature: 0.4 } as any);
+        text = res?.response ?? res?.choices?.[0]?.message?.content ?? res?.output?.flatMap?.((o: any) => o?.content || []).map((c: any) => c?.text || '').join('') ?? '';
+      } else {
+        if (!key) throw new Error('no NVIDIA key set in /admin');
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 45_000);
+        const up = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { method: 'POST', signal: ctl.signal,
+          headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ model: r.id, messages, temperature: 0.4, max_tokens: maxTokens }) });
+        clearTimeout(timer);
+        if (!up.ok) throw new Error(`HTTP ${up.status}`);
+        text = (await up.json<any>())?.choices?.[0]?.message?.content || '';
+      }
+      text = String(text).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      if (!text) throw new Error('empty answer');
+      await logRoute(env, 'system', r.id, true, undefined, now() - t0);
+      return { text, route: r.id };
+    } catch (e: any) {
+      await logRoute(env, 'system', r.id, false, String(e?.name === 'AbortError' ? 'timeout' : e?.message || e).slice(0, 200), now() - t0);
+    }
+  }
+  return null;
+}
+export const logRoute = (env: Env, uid: string, route: string, ok: boolean, error?: string, ms?: number) =>
+  env.DB.prepare('INSERT INTO grade_log (uid,route,ok,error,created_at,ms) VALUES (?,?,?,?,?,?)').bind(uid, route, ok ? 1 : 0, error || null, now(), ms ?? null).run();
+
+/** Pull the first JSON object out of a model reply. */
+export function firstJson(raw: string): any {
+  const a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(raw.slice(a, b + 1)); } catch { return null; }
+}

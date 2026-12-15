@@ -1,4 +1,4 @@
-import { fail, user, today, now, getSetting, loadKey, DEFAULT_ROUTES, DEFAULT_LIMITS, WORKERS_AI, type Env, type Route } from '../_lib';
+import { fail, account, consume, refund, now, getSetting, loadKey, DEFAULT_ROUTES, WORKERS_AI, type Env, type Route } from '../_lib';
 import { SYSTEM, buildUser, words } from '../../shared/grade';
 
 const NV = 'https://integrate.api.nvidia.com/v1/chat/completions';
@@ -8,12 +8,9 @@ const sse = { 'content-type': 'text/event-stream', 'cache-control': 'no-store' }
 // Streams the upstream SSE straight through (little CPU: the browser parses it),
 // falling over to the next route on an error or 25 s without a first byte.
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  const u = await user(request, env);
-  if (!u) return fail(401, 'Sign in again.');
-  const row = await env.DB.prepare('SELECT human, disabled FROM users WHERE uid=?').bind(u.uid).first<any>();
-  if (!row?.human) return fail(403, 'Finish the bot check by signing in again.');
-  if (row.disabled) return fail(403, 'This account is paused.');
-  if (!u.verified) return fail(403, 'Verify your email first. The link is in your inbox.');
+  const acc = await account(request, env, { verified: true });
+  if (acc instanceof Response) return acc;
+  const { u, row } = acc;
 
   const b = await request.json<any>().catch(() => ({}));
   const task = b.task === 'T1' ? 'T1' : 'T2', essay = String(b.essay || '');
@@ -21,20 +18,18 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const prompt = buildUser(task, String(b.promptId || ''), essay);
   if (!prompt) return fail(400, 'Unknown task prompt.');
 
-  const limits = await getSetting(env, 'limits', DEFAULT_LIMITS), day = today();
-  const mine = (await env.DB.prepare('SELECT n FROM usage WHERE uid=? AND day=?').bind(u.uid, day).first<any>())?.n || 0;
-  if (mine >= limits.perUser) return fail(429, `You've used today's ${limits.perUser} gradings. They reset at 07:00 Jakarta time.`);
-  const all = (await env.DB.prepare('SELECT SUM(n) s FROM usage WHERE day=?').bind(day).first<any>())?.s || 0;
-  if (all >= limits.global) return fail(429, 'The site has reached its grading limit for today. Try again tomorrow.');
-  await env.DB.prepare('INSERT INTO usage (uid,day,n) VALUES (?,?,1) ON CONFLICT(uid,day) DO UPDATE SET n=n+1').bind(u.uid, day).run();
+  const over = await consume(env, row);
+  if (over) return over;
 
   const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt }];
   const routes = (await getSetting<Route[]>(env, 'routes', DEFAULT_ROUTES)).filter(r => r.on);
   const key = await loadKey(env).catch(() => null);
+  let t0 = now();
   const log = (route: string, ok: boolean, error?: string) =>
-    env.DB.prepare('INSERT INTO grade_log (uid,route,ok,error,created_at) VALUES (?,?,?,?,?)').bind(u.uid, route, ok ? 1 : 0, error || null, now()).run();
+    env.DB.prepare('INSERT INTO grade_log (uid,route,ok,error,created_at,ms) VALUES (?,?,?,?,?,?)').bind(u.uid, route, ok ? 1 : 0, error || null, now(), now() - t0).run();
 
   for (const r of routes) {
+    t0 = now();
     try {
       if (r.id === WORKERS_AI) {
         const res: any = await env.AI.run('@cf/openai/gpt-oss-120b' as any, { messages, max_tokens: 6000, temperature: 0.3 } as any);
@@ -72,6 +67,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       await log(r.id, false, String(e?.name === 'AbortError' ? 'no first token in 25 s' : e?.message || e).slice(0, 200));
     }
   }
-  await env.DB.prepare('UPDATE usage SET n=MAX(n-1,0) WHERE uid=? AND day=?').bind(u.uid, day).run();
+  await refund(env, u.uid);
   return fail(503, 'Every grader is down right now. Your essay is saved on this device, so try again in a few minutes.');
 };

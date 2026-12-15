@@ -1,0 +1,757 @@
+{
+  "id": "r3",
+  "title": "Practice Test 3",
+  "blurb": "Engineered bamboo, the senses birds use to navigate, and whether the language you speak shapes the way you think.",
+  "passages": [
+    {
+      "id": "r3-p1",
+      "title": "Building with Bamboo",
+      "subtitle": "Once dismissed as a poor substitute for timber, bamboo is being re-engineered for modern construction",
+      "paragraphs": [
+        {
+          "text": "For most of the twentieth century, bamboo occupied an awkward place in the minds of engineers. It was admired as scaffolding in fast-growing Asian cities and dismissed almost everywhere else as a material for the poor. That reputation is now changing quickly. Bamboo is a grass, not a tree, and during the growing season some species add more than 70 centimetres of height in a single day. A plantation of a large, thick-walled species can be harvested on a cycle of four to six years, compared with the forty years or more needed by most of the softwoods used in construction. For architects worried about the carbon cost of concrete and steel, that speed is an obvious attraction."
+        },
+        {
+          "text": "Raw bamboo, however, has serious drawbacks as a building material. A culm, as the hollow, segmented stem is called, narrows from base to tip, so no two poles are quite alike, and its round profile makes it awkward to join to flat surfaces. Culms also split easily when nails or bolts are driven through them. Above all, the starch stored in freshly cut bamboo makes it a favourite food of the powder-post beetle, and untreated poles left exposed to the weather may last as little as two years."
+        },
+        {
+          "text": "Engineered bamboo tackles these weaknesses by taking the plant apart and putting it back together. In the most common process, culms are split into long strips, which are planed flat, dried and glued under pressure to form boards and beams of predictable size. A denser product, known as strand-woven bamboo, is made by crushing the strips into loose bundles of fibre, soaking them in resin and compressing them in a heated mould. The result can be heavier than oak, and in tests carried out at the Delmont Institute of Materials in 2019 it showed a tensile strength comparable, weight for weight, to that of mild steel."
+        },
+        {
+          "text": "Much of this strength lies in the anatomy of the culm. Seen in cross-section, its wall is far from uniform. The outermost layer, or skin, is thin and hard, and its surface contains silica, which makes it resistant to water but difficult to glue. Beneath it lies the main body of the wall, in which long vascular bundles run lengthwise through a softer, spongy tissue called parenchyma. The bundles, each wrapped in a sheath of tough fibres, are packed most tightly just under the skin and become steadily sparser towards the inner surface, which borders the central hollow, or lumen. At regular intervals along the stem, the lumen is sealed off by a solid partition called a diaphragm, which marks the position of each node. For engineered products, manufacturers usually remove both the skin and the innermost layer, keeping the fibre-rich middle of the wall."
+        },
+        {
+          "text": "Removing the starch matters as much as the engineering. Traditional methods, such as soaking cut culms in running water for several weeks, reduce the starch content but are slow. Most modern producers instead force a solution of borax and boric acid through the culms under pressure, which makes the material indigestible to insects and also slows the spread of fire. Heating the bamboo to around 200 degrees Celsius is an alternative that avoids chemicals altogether, although it darkens the material and can cut its strength by as much as a fifth. Even treated bamboo must be kept dry. The standard advice is to raise columns on stone or concrete bases and to shelter walls beneath wide roof overhangs."
+        },
+        {
+          "text": "Both the promise and the pitfalls of the material can be seen at Lereti Hill School, a secondary school for 420 pupils that opened in 2021 on a steep site in an earthquake-prone highland district. Its designers, the architectural cooperative Ondra Collective, chose bamboo partly for its flexibility: a bamboo frame bends under seismic loads instead of cracking, and its low weight means there is less mass to shake. The assembly hall is covered by a roof spanning 18 metres, carried on arched beams of laminated bamboo. All of the raw material came from farms within 40 kilometres of the site, and more than sixty local workers were trained in cutting, treating and joining the culms."
+        },
+        {
+          "text": "Not everything went to plan. During the first rainy season, several beams in an open-sided walkway began to separate along their glue lines, because the adhesive specified had only been tested in the cool, dry conditions of a European laboratory. The damaged beams were replaced with new ones bonded using a moisture-resistant resin, and the walkway roof was extended. The project's engineer, Hana Okoro, later wrote that the episode had taught her team to test glue 'in the climate where the building will live, not where the factory is'. She estimates that the school cost about 15 per cent less than a comparable concrete building, but cautions that the saving depends heavily on local wages."
+        },
+        {
+          "text": "Whether engineered bamboo can move beyond such showcase projects remains uncertain. Few countries have building codes that cover it, so each new structure must be individually tested and approved, a slow and expensive process. Supporters argue that once proper standards exist, bamboo could replace a substantial share of timber in low-rise construction. For now, it remains a material whose reputation is improving faster than the rules that govern it."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r3-g1",
+          "type": "diagram_label",
+          "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "title": "The structure of a bamboo culm",
+          "limit": {
+            "words": 2
+          },
+          "diagram": {
+            "viewBox": "0 0 640 380",
+            "svg": "<g stroke=\"currentColor\" fill=\"none\" stroke-width=\"1.5\"><circle cx=\"230\" cy=\"195\" r=\"135\"/><circle cx=\"230\" cy=\"195\" r=\"129\" stroke-width=\"1\"/><circle cx=\"230\" cy=\"195\" r=\"70\"/><g stroke-width=\"1\"><circle cx=\"109.5\" cy=\"176.1\" r=\"2.2\"/><circle cx=\"113.4\" cy=\"159.1\" r=\"2.2\"/><circle cx=\"119.7\" cy=\"142.9\" r=\"2.2\"/><circle cx=\"128.2\" cy=\"127.7\" r=\"2.2\"/><circle cx=\"138.8\" cy=\"113.9\" r=\"2.2\"/><circle cx=\"151.3\" cy=\"101.8\" r=\"2.2\"/><circle cx=\"165.4\" cy=\"91.5\" r=\"2.2\"/><circle cx=\"180.8\" cy=\"83.4\" r=\"2.2\"/><circle cx=\"197.1\" cy=\"77.5\" r=\"2.2\"/><circle cx=\"214.2\" cy=\"74.0\" r=\"2.2\"/><circle cx=\"231.6\" cy=\"73.0\" r=\"2.2\"/><circle cx=\"248.9\" cy=\"74.5\" r=\"2.2\"/><circle cx=\"265.9\" cy=\"78.4\" r=\"2.2\"/><circle cx=\"282.1\" cy=\"84.7\" r=\"2.2\"/><circle cx=\"297.3\" cy=\"93.2\" r=\"2.2\"/><circle cx=\"311.1\" cy=\"103.8\" r=\"2.2\"/><circle cx=\"323.2\" cy=\"116.3\" r=\"2.2\"/><circle cx=\"333.5\" cy=\"130.4\" r=\"2.2\"/><circle cx=\"341.6\" cy=\"145.8\" r=\"2.2\"/><circle cx=\"347.5\" cy=\"162.1\" r=\"2.2\"/><circle cx=\"351.0\" cy=\"179.2\" r=\"2.2\"/><circle cx=\"352.0\" cy=\"196.6\" r=\"2.2\"/><circle cx=\"350.5\" cy=\"213.9\" r=\"2.2\"/><circle cx=\"346.6\" cy=\"230.9\" r=\"2.2\"/><circle cx=\"340.3\" cy=\"247.1\" r=\"2.2\"/><circle cx=\"331.8\" cy=\"262.3\" r=\"2.2\"/><circle cx=\"321.2\" cy=\"276.1\" r=\"2.2\"/><circle cx=\"308.7\" cy=\"288.2\" r=\"2.2\"/><circle cx=\"294.6\" cy=\"298.5\" r=\"2.2\"/><circle cx=\"279.2\" cy=\"306.6\" r=\"2.2\"/><circle cx=\"262.9\" cy=\"312.5\" r=\"2.2\"/><circle cx=\"245.8\" cy=\"316.0\" r=\"2.2\"/><circle cx=\"228.4\" cy=\"317.0\" r=\"2.2\"/><circle cx=\"211.1\" cy=\"315.5\" r=\"2.2\"/><circle cx=\"194.1\" cy=\"311.6\" r=\"2.2\"/><circle cx=\"177.9\" cy=\"305.3\" r=\"2.2\"/><circle cx=\"162.7\" cy=\"296.8\" r=\"2.2\"/><circle cx=\"148.9\" cy=\"286.2\" r=\"2.2\"/><circle cx=\"136.8\" cy=\"273.7\" r=\"2.2\"/><circle cx=\"126.5\" cy=\"259.6\" r=\"2.2\"/><circle cx=\"118.4\" cy=\"244.2\" r=\"2.2\"/><circle cx=\"112.5\" cy=\"227.9\" r=\"2.2\"/><circle cx=\"109.0\" cy=\"210.8\" r=\"2.2\"/><circle cx=\"108.0\" cy=\"193.4\" r=\"2.2\"/><circle cx=\"118.7\" cy=\"207.8\" r=\"2.2\"/><circle cx=\"118.2\" cy=\"188.3\" r=\"2.2\"/><circle cx=\"121.1\" cy=\"169.0\" r=\"2.2\"/><circle cx=\"127.2\" cy=\"150.5\" r=\"2.2\"/><circle cx=\"136.5\" cy=\"133.3\" r=\"2.2\"/><circle cx=\"148.7\" cy=\"118.0\" r=\"2.2\"/><circle cx=\"163.3\" cy=\"105.0\" r=\"2.2\"/><circle cx=\"179.9\" cy=\"94.8\" r=\"2.2\"/><circle cx=\"198.1\" cy=\"87.6\" r=\"2.2\"/><circle cx=\"217.2\" cy=\"83.7\" r=\"2.2\"/><circle cx=\"236.7\" cy=\"83.2\" r=\"2.2\"/><circle cx=\"256.0\" cy=\"86.1\" r=\"2.2\"/><circle cx=\"274.5\" cy=\"92.2\" r=\"2.2\"/><circle cx=\"291.7\" cy=\"101.5\" r=\"2.2\"/><circle cx=\"307.0\" cy=\"113.7\" r=\"2.2\"/><circle cx=\"320.0\" cy=\"128.3\" r=\"2.2\"/><circle cx=\"330.2\" cy=\"144.9\" r=\"2.2\"/><circle cx=\"337.4\" cy=\"163.1\" r=\"2.2\"/><circle cx=\"341.3\" cy=\"182.2\" r=\"2.2\"/><circle cx=\"341.8\" cy=\"201.7\" r=\"2.2\"/><circle cx=\"338.9\" cy=\"221.0\" r=\"2.2\"/><circle cx=\"332.8\" cy=\"239.5\" r=\"2.2\"/><circle cx=\"323.5\" cy=\"256.7\" r=\"2.2\"/><circle cx=\"311.3\" cy=\"272.0\" r=\"2.2\"/><circle cx=\"296.7\" cy=\"285.0\" r=\"2.2\"/><circle cx=\"280.1\" cy=\"295.2\" r=\"2.2\"/><circle cx=\"261.9\" cy=\"302.4\" r=\"2.2\"/><circle cx=\"242.8\" cy=\"306.3\" r=\"2.2\"/><circle cx=\"223.3\" cy=\"306.8\" r=\"2.2\"/><circle cx=\"204.0\" cy=\"303.9\" r=\"2.2\"/><circle cx=\"185.5\" cy=\"297.8\" r=\"2.2\"/><circle cx=\"168.3\" cy=\"288.5\" r=\"2.2\"/><circle cx=\"153.0\" cy=\"276.3\" r=\"2.2\"/><circle cx=\"140.0\" cy=\"261.7\" r=\"2.2\"/><circle cx=\"129.8\" cy=\"245.1\" r=\"2.2\"/><circle cx=\"122.6\" cy=\"226.9\" r=\"2.2\"/><circle cx=\"137.4\" cy=\"235.4\" r=\"2.2\"/><circle cx=\"130.8\" cy=\"213.8\" r=\"2.2\"/><circle cx=\"129.1\" cy=\"191.3\" r=\"2.2\"/><circle cx=\"132.4\" cy=\"168.9\" r=\"2.2\"/><circle cx=\"140.7\" cy=\"147.8\" r=\"2.2\"/><circle cx=\"153.4\" cy=\"129.2\" r=\"2.2\"/><circle cx=\"170.0\" cy=\"113.8\" r=\"2.2\"/><circle cx=\"189.6\" cy=\"102.4\" r=\"2.2\"/><circle cx=\"211.2\" cy=\"95.8\" r=\"2.2\"/><circle cx=\"233.7\" cy=\"94.1\" r=\"2.2\"/><circle cx=\"256.1\" cy=\"97.4\" r=\"2.2\"/><circle cx=\"277.2\" cy=\"105.7\" r=\"2.2\"/><circle cx=\"295.8\" cy=\"118.4\" r=\"2.2\"/><circle cx=\"311.2\" cy=\"135.0\" r=\"2.2\"/><circle cx=\"322.6\" cy=\"154.6\" r=\"2.2\"/><circle cx=\"329.2\" cy=\"176.2\" r=\"2.2\"/><circle cx=\"330.9\" cy=\"198.7\" r=\"2.2\"/><circle cx=\"327.6\" cy=\"221.1\" r=\"2.2\"/><circle cx=\"319.3\" cy=\"242.2\" r=\"2.2\"/><circle cx=\"306.6\" cy=\"260.8\" r=\"2.2\"/><circle cx=\"290.0\" cy=\"276.2\" r=\"2.2\"/><circle cx=\"270.4\" cy=\"287.6\" r=\"2.2\"/><circle cx=\"248.8\" cy=\"294.2\" r=\"2.2\"/><circle cx=\"226.3\" cy=\"295.9\" r=\"2.2\"/><circle cx=\"203.9\" cy=\"292.6\" r=\"2.2\"/><circle cx=\"182.8\" cy=\"284.3\" r=\"2.2\"/><circle cx=\"164.2\" cy=\"271.6\" r=\"2.2\"/><circle cx=\"148.8\" cy=\"255.0\" r=\"2.2\"/><circle cx=\"161.7\" cy=\"253.6\" r=\"2.2\"/><circle cx=\"146.9\" cy=\"229.6\" r=\"2.2\"/><circle cx=\"140.3\" cy=\"202.3\" r=\"2.2\"/><circle cx=\"142.4\" cy=\"174.2\" r=\"2.2\"/><circle cx=\"153.2\" cy=\"148.2\" r=\"2.2\"/><circle cx=\"171.4\" cy=\"126.7\" r=\"2.2\"/><circle cx=\"195.4\" cy=\"111.9\" r=\"2.2\"/><circle cx=\"222.7\" cy=\"105.3\" r=\"2.2\"/><circle cx=\"250.8\" cy=\"107.4\" r=\"2.2\"/><circle cx=\"276.8\" cy=\"118.2\" r=\"2.2\"/><circle cx=\"298.3\" cy=\"136.4\" r=\"2.2\"/><circle cx=\"313.1\" cy=\"160.4\" r=\"2.2\"/><circle cx=\"319.7\" cy=\"187.7\" r=\"2.2\"/><circle cx=\"317.6\" cy=\"215.8\" r=\"2.2\"/><circle cx=\"306.8\" cy=\"241.8\" r=\"2.2\"/><circle cx=\"288.6\" cy=\"263.3\" r=\"2.2\"/><circle cx=\"264.6\" cy=\"278.1\" r=\"2.2\"/><circle cx=\"237.3\" cy=\"284.7\" r=\"2.2\"/><circle cx=\"209.2\" cy=\"282.6\" r=\"2.2\"/><circle cx=\"183.2\" cy=\"271.8\" r=\"2.2\"/><circle cx=\"185.4\" cy=\"261.4\" r=\"2.2\"/><circle cx=\"159.6\" cy=\"233.1\" r=\"2.2\"/><circle cx=\"150.0\" cy=\"196.0\" r=\"2.2\"/><circle cx=\"158.7\" cy=\"158.7\" r=\"2.2\"/><circle cx=\"183.7\" cy=\"129.7\" r=\"2.2\"/><circle cx=\"219.3\" cy=\"115.7\" r=\"2.2\"/><circle cx=\"257.4\" cy=\"119.8\" r=\"2.2\"/><circle cx=\"289.2\" cy=\"141.2\" r=\"2.2\"/><circle cx=\"307.4\" cy=\"174.9\" r=\"2.2\"/><circle cx=\"307.9\" cy=\"213.2\" r=\"2.2\"/><circle cx=\"290.6\" cy=\"247.3\" r=\"2.2\"/><circle cx=\"259.3\" cy=\"269.4\" r=\"2.2\"/><circle cx=\"221.4\" cy=\"274.5\" r=\"2.2\"/></g><line x1=\"134\" y1=\"99\" x2=\"80\" y2=\"52\"/><line x1=\"109.5\" y1=\"176.2\" x2=\"75\" y2=\"200\"/><line x1=\"169\" y1=\"268\" x2=\"92\" y2=\"322\"/><line x1=\"230\" y1=\"195\" x2=\"345\" y2=\"40\"/><rect x=\"450\" y=\"45\" width=\"20\" height=\"290\"/><rect x=\"550\" y=\"45\" width=\"20\" height=\"290\"/><rect x=\"470\" y=\"188\" width=\"80\" height=\"16\"/><line x1=\"440\" y1=\"188\" x2=\"450\" y2=\"188\"/><line x1=\"440\" y1=\"204\" x2=\"450\" y2=\"204\"/><line x1=\"570\" y1=\"188\" x2=\"580\" y2=\"188\"/><line x1=\"570\" y1=\"204\" x2=\"580\" y2=\"204\"/><line x1=\"510\" y1=\"196\" x2=\"595\" y2=\"262\"/></g><g fill=\"currentColor\" stroke=\"none\" font-size=\"13\" text-anchor=\"middle\"><text x=\"230\" y=\"368\">Cross-section of culm</text><text x=\"510\" y=\"368\">Lengthwise section</text><text x=\"420\" y=\"200\" text-anchor=\"end\">node</text></g>",
+            "labels": [
+              {
+                "n": 1,
+                "x": 70,
+                "y": 40
+              },
+              {
+                "n": 2,
+                "x": 55,
+                "y": 205
+              },
+              {
+                "n": 3,
+                "x": 75,
+                "y": 335
+              },
+              {
+                "n": 4,
+                "x": 360,
+                "y": 28
+              },
+              {
+                "n": 5,
+                "x": 600,
+                "y": 280
+              }
+            ],
+            "caption": "Left: the culm wall seen in cross-section. Right: the culm cut lengthwise at a node."
+          },
+          "items": [
+            {
+              "n": 1,
+              "prompt": "thin, hard outer layer that resists water",
+              "answer": [
+                "skin",
+                "outer skin"
+              ],
+              "evidenceQuote": "The outermost layer, or skin, is thin and hard",
+              "explanation": "The outer layer is called the skin. 'Silica' is the tempting trap: it is a substance in the skin's surface, not the name of the layer."
+            },
+            {
+              "n": 2,
+              "prompt": "lengthwise strands, densest just inside the outer layer",
+              "answer": [
+                "vascular bundles",
+                "bundles",
+                "vascular bundle"
+              ],
+              "evidenceQuote": "long vascular bundles run lengthwise through a softer, spongy tissue called parenchyma",
+              "explanation": "The dots packed most tightly under the skin are the vascular bundles. 'Fibres' is the trap: the fibres only form a sheath around each bundle."
+            },
+            {
+              "n": 3,
+              "prompt": "soft, spongy tissue between the strands",
+              "answer": [
+                "parenchyma"
+              ],
+              "evidenceQuote": "a softer, spongy tissue called parenchyma",
+              "explanation": "The softer tissue the bundles run through is the parenchyma. Do not write 'wall': the parenchyma is only one part of the wall."
+            },
+            {
+              "n": 4,
+              "prompt": "central hollow",
+              "answer": [
+                "lumen"
+              ],
+              "evidenceQuote": "which borders the central hollow, or lumen",
+              "explanation": "The central hollow is named as the lumen. 'Node' is the trap: a node is a position along the stem, not the empty space in the middle."
+            },
+            {
+              "n": 5,
+              "prompt": "solid partition at each node",
+              "answer": [
+                "diaphragm",
+                "diaphragms",
+                "solid partition"
+              ],
+              "evidenceQuote": "the lumen is sealed off by a solid partition called a diaphragm, which marks the position of each node",
+              "explanation": "The partition that seals the lumen at a node is a diaphragm. 'Node' is already labelled on the diagram, so it cannot be the answer."
+            }
+          ]
+        },
+        {
+          "id": "r3-g2",
+          "type": "tfng",
+          "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+          "items": [
+            {
+              "n": 6,
+              "prompt": "Bamboo can be harvested more often than most of the timber used in building.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "can be harvested on a cycle of four to six years, compared with the forty years or more needed by most of the softwoods used in construction",
+              "explanation": "A four-to-six-year cycle against forty years or more means bamboo is harvested more often. The figure of 70 centimetres a day is about growth, not harvesting, and is a distraction."
+            },
+            {
+              "n": 7,
+              "prompt": "Raw bamboo poles can be fixed together with bolts without any risk of splitting.",
+              "answer": [
+                "FALSE"
+              ],
+              "evidenceQuote": "Culms also split easily when nails or bolts are driven through them",
+              "explanation": "The passage says culms split easily when bolts are driven through them, which contradicts the statement. Engineered bamboo solves other problems, but the statement is about raw poles."
+            },
+            {
+              "n": 8,
+              "prompt": "Strand-woven bamboo is more expensive to manufacture than ordinary laminated bamboo.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "A denser product, known as strand-woven bamboo, is made by crushing the strips into loose bundles of fibre",
+              "explanation": "The passage compares the two products only for density and method, never for cost. The extra steps (resin, a heated mould) tempt candidates to infer a higher price, but no cost is stated."
+            },
+            {
+              "n": 9,
+              "prompt": "Engineered bamboo products do not normally use the innermost part of the culm wall.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "manufacturers usually remove both the skin and the innermost layer, keeping the fibre-rich middle of the wall",
+              "explanation": "Manufacturers usually remove the innermost layer, so it is not normally used. Candidates who think only the skin is removed (because of the glue problem) may wrongly answer FALSE."
+            },
+            {
+              "n": 10,
+              "prompt": "Heat treatment gives bamboo better protection against fire than chemical treatment does.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "Heating the bamboo to around 200 degrees Celsius is an alternative that avoids chemicals altogether",
+              "explanation": "Only the borax treatment is said to slow the spread of fire; nothing is said about how heat-treated bamboo behaves in a fire. The high temperature mentioned may tempt candidates to guess, but no comparison is made."
+            }
+          ]
+        },
+        {
+          "id": "r3-g3",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+          "limit": {
+            "words": 3,
+            "number": true
+          },
+          "items": [
+            {
+              "n": 11,
+              "prompt": "What distance does the roof of the assembly hall at Lereti Hill School span?",
+              "answer": [
+                "18 metres",
+                "18 m",
+                "18m",
+                "eighteen metres"
+              ],
+              "evidenceQuote": "is covered by a roof spanning 18 metres",
+              "explanation": "The roof spans 18 metres. '40 kilometres' is the trap: that is how far away the bamboo farms were."
+            },
+            {
+              "n": 12,
+              "prompt": "Where had the adhesive originally chosen for the walkway beams been tested?",
+              "answer": [
+                "European laboratory",
+                "a European laboratory"
+              ],
+              "evidenceQuote": "had only been tested in the cool, dry conditions of a European laboratory",
+              "explanation": "The glue had been tested only in a European laboratory. 'Cool, dry conditions' describes the conditions there, not the place, and does not answer 'where'."
+            },
+            {
+              "n": 13,
+              "prompt": "What was used to bond the beams that replaced the damaged ones?",
+              "answer": [
+                "moisture-resistant resin",
+                "a moisture-resistant resin",
+                "moisture resistant resin",
+                "moisture-resistant"
+              ],
+              "evidenceQuote": "bonded using a moisture-resistant resin",
+              "explanation": "The new beams were bonded with a moisture-resistant resin. 'Borax' is the trap: it is used to treat culms against insects, not to bond beams."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-p2",
+      "title": "The Compass Within: How Birds Navigate",
+      "subtitle": "Scientists have spent decades arguing over how migrating birds find their way",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Every autumn, a young reed warbler that has never left the marsh where it hatched sets off alone, at night, on a journey of some 6,000 kilometres to West Africa. It has no parent to follow and no map in the ordinary sense, yet most such birds arrive within a few hundred kilometres of the wintering grounds their species has used for generations. Explaining this feat means answering two quite different questions. The first is how a bird knows which way it is facing, a problem that can be solved with a compass. The second, and far harder, is how it knows where it is in relation to its goal, which requires something like a map. A compass alone is of little use to a bird blown off course by a storm: it shows which way is which, but not which way to go."
+        },
+        {
+          "label": "B",
+          "text": "The first avian compass to be studied in detail was the night sky. In the late 1960s, the ornithologist Ama Mensah raised young buntings in the planetarium of the Corran Observatory, where she could control exactly which stars they saw. Birds raised under an artificial sky that rotated around the Pole Star oriented correctly when the migration season arrived. Birds raised under a sky that turned instead around a different, arbitrarily chosen star behaved as if that star marked north. Mensah concluded that young birds do not inherit a picture of the constellations. Instead, they learn, while still in the nest, which part of the sky stays still while the rest wheels around it."
+        },
+        {
+          "label": "C",
+          "text": "A magnetic compass was harder to demonstrate, partly because many scientists doubted that an animal could detect a force so weak. The breakthrough came from experiments in which caged robins, restless at migration time, were surrounded by electric coils that could shift the direction of the Earth's magnetic field. When the field was turned, the birds turned with it. Further tests produced a surprise. Reversing the polarity of the field, so that magnetic north and south swapped places, had no effect at all; what the birds responded to was the angle at which the field lines dip towards the ground. Such an inclination compass cannot distinguish north from south, only 'towards the pole' from 'towards the equator', a limitation that turns out to matter little to a migrant."
+        },
+        {
+          "label": "D",
+          "text": "Where the magnetic sense resides has been the subject of a long and sometimes bruising debate. One proposal, championed in the early 2000s by the physiologist Dariusz Kowal, located it in the upper beak, where his team described clusters of cells containing iron oxide that might act like tiny compass needles. The idea was elegant and attracted wide attention. But when other laboratories examined thousands of these cells under higher magnification, they found that most were macrophages, a type of immune cell that collects iron as it clears away old red blood cells. Few researchers now believe that the beak holds the receptor."
+        },
+        {
+          "label": "E",
+          "text": "Attention has shifted instead to the eye. According to a hypothesis developed by the biophysicist Ingrid Halvorsen, light striking a protein in the retina creates short-lived pairs of molecules whose chemical behaviour depends on the orientation of the magnetic field, so that a bird might literally see the field as a faint pattern laid over its normal vision. The strongest support for the idea arrived by accident. Robins kept in wooden huts on a university campus repeatedly failed to orient, until Halvorsen's students lined the huts with earthed aluminium sheeting. Shielded from the weak electromagnetic noise produced by nearby electrical equipment, the birds immediately recovered their sense of direction. Only a mechanism as delicate as the one she had proposed, Halvorsen argued, could be upset by such faint interference."
+        },
+        {
+          "label": "F",
+          "text": "None of this explains the map. Here the most controversial proposal comes from Tobias Wren, who argues that birds build a picture of their position from the distribution of airborne chemicals, learning how the mixture of smells carried on the wind changes across the landscape. In his experiments, homing pigeons whose sense of smell had been temporarily blocked returned home normally from familiar release sites but frequently became lost when released somewhere new. Critics accept the results but dispute their meaning. A bird deprived of smell, they suggest, may simply be less motivated to fly, or may have been distressed by the procedure, so its poor performance need not show that smell is used for navigation at all."
+        },
+        {
+          "label": "G",
+          "text": "Increasingly, researchers suspect that the contest between rival cues is the wrong way to frame the problem. Migrating birds appear to use several systems, each with its own weaknesses, and to check one against another. Mensah, now in her eighties, points to evidence that birds recalibrate their magnetic compass every evening using the position of the setting sun, which offers a reliable reference just before nocturnal flights begin. 'We spent fifty years asking which sense was the real one,' she says. 'The birds were never asked to choose.'"
+        }
+      ],
+      "groups": [
+        {
+          "id": "r3-g4",
+          "type": "matching_headings",
+          "instructions": "The passage has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs.",
+          "options": [
+            {
+              "key": "i",
+              "text": "Learning which point of the night sky stays still"
+            },
+            {
+              "key": "ii",
+              "text": "Disagreement over what removing the sense of smell really proves"
+            },
+            {
+              "key": "iii",
+              "text": "Star patterns that young birds are born knowing"
+            },
+            {
+              "key": "iv",
+              "text": "The difference between finding a direction and fixing a position"
+            },
+            {
+              "key": "v",
+              "text": "Accidental support from electrical interference"
+            },
+            {
+              "key": "vi",
+              "text": "Magnetic particles confirmed as the key receptor"
+            },
+            {
+              "key": "vii",
+              "text": "A sensor that cannot tell north from south"
+            },
+            {
+              "key": "viii",
+              "text": "Cross-checking several senses against one another"
+            },
+            {
+              "key": "ix",
+              "text": "How urban noise is disrupting migration routes"
+            },
+            {
+              "key": "x",
+              "text": "A promising discovery that proved to be something else"
+            }
+          ],
+          "items": [
+            {
+              "n": 14,
+              "prompt": "Paragraph A",
+              "answer": [
+                "iv"
+              ],
+              "evidenceQuote": "Explaining this feat means answering two quite different questions",
+              "explanation": "Paragraph A separates knowing which way a bird is facing (compass) from knowing where it is (map). The 6,000-kilometre journey is only the opening example, not the main idea."
+            },
+            {
+              "n": 15,
+              "prompt": "Paragraph B",
+              "answer": [
+                "i"
+              ],
+              "evidenceQuote": "which part of the sky stays still while the rest wheels around it",
+              "explanation": "Mensah showed that birds learn the sky's still centre of rotation. Heading iii is the trap: it shares the star vocabulary but says the opposite, since birds do not inherit a picture of the constellations."
+            },
+            {
+              "n": 16,
+              "prompt": "Paragraph C",
+              "answer": [
+                "vii"
+              ],
+              "evidenceQuote": "Such an inclination compass cannot distinguish north from south",
+              "explanation": "The key finding is that the magnetic compass responds to the angle of the field lines and cannot tell north from south. Heading vi shares the word 'magnetic' but is about particles, which belong to paragraph D, and is wrong there too."
+            },
+            {
+              "n": 17,
+              "prompt": "Paragraph D",
+              "answer": [
+                "x"
+              ],
+              "evidenceQuote": "they found that most were macrophages, a type of immune cell",
+              "explanation": "Kowal's iron-containing beak cells turned out mostly to be immune cells, so the discovery proved to be something else. Heading vi is the trap: the particles were never confirmed as the receptor."
+            },
+            {
+              "n": 18,
+              "prompt": "Paragraph E",
+              "answer": [
+                "v"
+              ],
+              "evidenceQuote": "The strongest support for the idea arrived by accident",
+              "explanation": "The paragraph's main point is that electromagnetic noise on campus accidentally supported Halvorsen's eye hypothesis. Heading ix shares the idea of urban noise but nothing is said about migration routes being disrupted."
+            },
+            {
+              "n": 19,
+              "prompt": "Paragraph F",
+              "answer": [
+                "ii"
+              ],
+              "evidenceQuote": "Critics accept the results but dispute their meaning",
+              "explanation": "Wren's results are accepted, but critics argue over whether smell loss shows anything about navigation. Candidates who choose a 'map' heading miss that the focus is the dispute, not the smell map itself."
+            },
+            {
+              "n": 20,
+              "prompt": "Paragraph G",
+              "answer": [
+                "viii"
+              ],
+              "evidenceQuote": "Migrating birds appear to use several systems, each with its own weaknesses, and to check one against another",
+              "explanation": "The paragraph argues that birds combine and cross-check several systems. Heading i is a trap because the setting sun is mentioned, but here the sky is used to recalibrate another sense, not learned as a compass."
+            }
+          ]
+        },
+        {
+          "id": "r3-g5",
+          "type": "matching_features",
+          "instructions": "Look at the following statements and the list of researchers below. Match each statement with the correct researcher, A–D. You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Ama Mensah"
+            },
+            {
+              "key": "B",
+              "text": "Ingrid Halvorsen"
+            },
+            {
+              "key": "C",
+              "text": "Dariusz Kowal"
+            },
+            {
+              "key": "D",
+              "text": "Tobias Wren"
+            }
+          ],
+          "items": [
+            {
+              "n": 21,
+              "prompt": "proposed that birds may be able to see the magnetic field",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "a bird might literally see the field as a faint pattern laid over its normal vision",
+              "explanation": "Halvorsen's hypothesis places the magnetic sense in the eye, so birds might see the field. Kowal is the trap: he also studied the magnetic sense, but located it in the beak."
+            },
+            {
+              "n": 22,
+              "prompt": "found that losing a sense mattered mainly in unfamiliar places",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "returned home normally from familiar release sites but frequently became lost when released somewhere new",
+              "explanation": "Wren's pigeons without smell coped at familiar sites but got lost at new ones. Halvorsen's robins also lost their direction, but that was caused by interference, not by losing a sense in a new place."
+            },
+            {
+              "n": 23,
+              "prompt": "described structures that other scientists later identified differently",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "when other laboratories examined thousands of these cells under higher magnification, they found that most were macrophages",
+              "explanation": "Kowal's iron-containing cells were later identified by other laboratories as immune cells. Wren's work was also challenged, but critics disputed the meaning of his results, not the identity of what he described."
+            },
+            {
+              "n": 24,
+              "prompt": "pointed out that one orientation system may be corrected using another",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "birds recalibrate their magnetic compass every evening using the position of the setting sun",
+              "explanation": "In paragraph G Mensah describes birds recalibrating the magnetic compass against the setting sun. Halvorsen is the trap because her work concerns the magnetic compass, but she says nothing about calibrating it."
+            }
+          ]
+        },
+        {
+          "id": "r3-g6",
+          "type": "sentence_completion",
+          "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+          "limit": {
+            "words": 1
+          },
+          "items": [
+            {
+              "n": 25,
+              "prompt": "The robins kept on the university campus oriented correctly again once their huts had been lined with sheets of ________.",
+              "answer": [
+                "aluminium",
+                "aluminum"
+              ],
+              "evidenceQuote": "Halvorsen's students lined the huts with earthed aluminium sheeting",
+              "explanation": "The huts were lined with earthed aluminium sheeting. 'Wooden' describes the huts themselves, and 'earthed aluminium' is two words, which breaks the limit."
+            },
+            {
+              "n": 26,
+              "prompt": "Wren's critics suggest that pigeons unable to smell may perform badly because they are less ________ to fly.",
+              "answer": [
+                "motivated"
+              ],
+              "evidenceQuote": "may simply be less motivated to fly",
+              "explanation": "The critics say such a bird may be less motivated to fly. 'Distressed' is the trap: it is a second explanation in the same sentence but does not fit 'less ... to fly'."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-p3",
+      "title": "Does Language Shape Thought?",
+      "subtitle": "An old and much-mocked idea has returned to the laboratory. How far should we believe it?",
+      "paragraphs": [
+        {
+          "text": "For the past hundred years, the idea that the language we speak shapes the way we think has drifted in and out of fashion. In its strongest form, usually called linguistic determinism, it holds that people cannot conceive of what their language has no words for. A weaker version, linguistic relativity, claims only that the habits of a language make certain distinctions easier to notice, remember or reason about than others. The strong form enjoyed great popularity in the middle of the twentieth century, was then rejected almost completely, and has lately returned in a more modest guise. My own view is that this revival is justified, but that it has been oversold by enthusiasts who ought to know better."
+        },
+        {
+          "text": "Colour has long served as the test case. Languages differ widely in the number of basic colour terms they use: some divide the spectrum into only three or four categories, while others have a dozen. If language truly determined perception, speakers of a language with a single word covering both green and blue should be unable to see the difference between them. They can. In a 1984 study, the anthropologist Ruth Callander gave speakers of one such language a set of 120 painted cards and found that, when allowed as much time as they wished, they sorted them into groups just as finely as English speakers did. The strong claim fails at the first hurdle."
+        },
+        {
+          "text": "Subtler experiments, however, tell a more interesting story. In 2008 a team at the University of Halvern led by Pieter Stroud tested speakers of Marenni, a language that requires its speakers to use separate everyday words for light and dark blue. Participants saw two squares of colour on a screen and had to judge, as quickly as possible, whether they were identical. When the two shades fell on opposite sides of the Marenni boundary, Marenni speakers answered about a tenth faster than English speakers; when both shades fell on the same side, there was no difference. Most revealing of all, the advantage vanished when participants were asked to repeat a string of digits aloud during the task, an exercise that keeps verbal memory busy. Language, it seems, did not alter what these people saw so much as help them in the moment of judging it."
+        },
+        {
+          "text": "Space offers a second, and more dramatic, example. Many languages describe location in relative terms such as left and right, but some rely instead on fixed directions, so that a speaker might mention the cup to the north of the plate, even indoors. Fieldwork by the linguist Emeka Dauda among speakers of Oru, a language of a small coastal island, found that they keep track of the compass points with remarkable accuracy at all times. In one task, participants memorised a row of toy animals on a table, were turned through 180 degrees to face a second table, and were asked to lay the row out again. Oru speakers preserved the direction of the row in absolute terms, while university students from the capital preserved its left-to-right order. Dauda concluded that language had reorganised the way his participants stored spatial memories."
+        },
+        {
+          "text": "Critics were quick to point out that language and culture are difficult to separate. The Oru live in open country and spend much of their lives at sea, where knowing the direction of the wind and the shore is a practical necessity; it may be that their surroundings shape both their speech and their habits of mind. In a later study, the psychologist Lena Varga found that English-speaking children could be nudged towards an absolute strategy simply by placing the tables beside a window with a clear view of a familiar landmark. 'The language did not create the habit,' Varga wrote. 'It records it.'"
+        },
+        {
+          "text": "I find this criticism persuasive but not decisive. Varga's result shows that language is not necessary for an absolute strategy; it does not show that language contributes nothing. The most careful studies now point to effects that are real but small, often temporary, and easy to override when a task demands it. That is a far cry from headlines announcing that speakers of one language or another 'cannot think about the future', yet it is not trivial either. Language is not a prison for thought, but it is something like a well-worn path: walkers are free to leave it, and most of the time they do not."
+        },
+        {
+          "text": "If the debate is to move forward, the evidence base will have to widen. The great majority of participants in these experiments have been university students in a handful of wealthy countries, and fewer than two per cent of the world's roughly 7,000 languages have ever been examined experimentally. Many of those languages are disappearing faster than they can be studied. The useful question is no longer whether language shapes thought, but how much, in which areas, and for how long."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r3-g7",
+          "type": "ynng",
+          "instructions": "Do the following statements agree with the claims of the writer in the passage? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+          "items": [
+            {
+              "n": 27,
+              "prompt": "The recent return of interest in linguistic relativity is reasonable.",
+              "answer": [
+                "YES"
+              ],
+              "evidenceQuote": "My own view is that this revival is justified",
+              "explanation": "The writer says the revival is justified. The same sentence says it has been 'oversold', which tempts candidates to answer NO, but that criticises the enthusiasts, not the revival itself."
+            },
+            {
+              "n": 28,
+              "prompt": "Stroud's team expected Marenni speakers to respond more slowly than English speakers.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "Marenni speakers answered about a tenth faster than English speakers",
+              "explanation": "The passage reports what the team found, not what they expected beforehand. Candidates who read 'faster' as a surprise are adding a prediction that is never stated."
+            },
+            {
+              "n": 29,
+              "prompt": "Dauda was the first researcher to study the Oru language.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "Fieldwork by the linguist Emeka Dauda among speakers of Oru",
+              "explanation": "Dauda's fieldwork among Oru speakers is described, but nothing says whether anyone studied the language before him. The detail of a 'small coastal island' may suggest an unstudied language, but that is an assumption."
+            },
+            {
+              "n": 30,
+              "prompt": "Varga's findings demonstrate that language plays no part in how people think about space.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "it does not show that language contributes nothing",
+              "explanation": "The writer explicitly says Varga's result does not show that language contributes nothing. Varga's quotation ('It records it') may tempt a YES, but the question asks for the writer's view, not Varga's."
+            }
+          ]
+        },
+        {
+          "id": "r3-g8",
+          "type": "sentence_endings",
+          "instructions": "Complete each sentence with the correct ending, A–G, below.",
+          "options": [
+            {
+              "key": "A",
+              "text": "could distinguish the colours when given unlimited time."
+            },
+            {
+              "key": "B",
+              "text": "may permanently change the way colours are perceived."
+            },
+            {
+              "key": "C",
+              "text": "may depend on verbal processing at the moment of the task."
+            },
+            {
+              "key": "D",
+              "text": "had changed the way its speakers organise spatial memory."
+            },
+            {
+              "key": "E",
+              "text": "can prompt an absolute strategy even without help from language."
+            },
+            {
+              "key": "F",
+              "text": "could not sort colours for which they had no separate name."
+            },
+            {
+              "key": "G",
+              "text": "may matter more for children than for adults."
+            }
+          ],
+          "items": [
+            {
+              "n": 31,
+              "prompt": "Callander's study showed that people whose language uses one word for green and blue",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "when allowed as much time as they wished, they sorted them into groups just as finely as English speakers did",
+              "explanation": "With no time limit, these speakers sorted the cards as finely as English speakers, so they could tell the colours apart. Ending F states what strong determinism predicts, which is the opposite of the result."
+            },
+            {
+              "n": 32,
+              "prompt": "The digit-repetition condition in Stroud's experiment suggests that the influence of colour words",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "the advantage vanished when participants were asked to repeat a string of digits aloud during the task, an exercise that keeps verbal memory busy",
+              "explanation": "When verbal memory was kept busy, the advantage vanished, so the effect depends on language being used during the task. Ending B is the trap: the writer says language did not alter what people saw."
+            },
+            {
+              "n": 33,
+              "prompt": "Dauda took the results of the rotation task as evidence that language",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "Dauda concluded that language had reorganised the way his participants stored spatial memories",
+              "explanation": "Dauda concluded that language had reorganised how spatial memories were stored. Ending E is the trap: it also concerns an absolute strategy, but it describes Varga's finding that surroundings alone can prompt one."
+            },
+            {
+              "n": 34,
+              "prompt": "Varga's study suggests that a clearly visible feature of the surroundings",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "could be nudged towards an absolute strategy simply by placing the tables beside a window with a clear view of a familiar landmark",
+              "explanation": "A visible landmark was enough to push English-speaking children towards an absolute strategy. Ending G is the trap: Varga tested children, but the passage never compares children with adults."
+            }
+          ]
+        },
+        {
+          "id": "r3-g9",
+          "type": "mcq_multi",
+          "instructions": "Choose TWO letters, A–E. Which TWO things does the writer say about the effects found in the most careful recent studies?",
+          "pick": 2,
+          "options": [
+            {
+              "key": "A",
+              "text": "They are generally small in size."
+            },
+            {
+              "key": "B",
+              "text": "They tend to become stronger with age."
+            },
+            {
+              "key": "C",
+              "text": "They can be overcome when a task requires it."
+            },
+            {
+              "key": "D",
+              "text": "They are permanent once a language has been learned."
+            },
+            {
+              "key": "E",
+              "text": "They are largest in the perception of colour."
+            }
+          ],
+          "items": [
+            {
+              "n": 35,
+              "prompt": "Which TWO things does the writer say about the effects found in the most careful recent studies?",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "point to effects that are real but small",
+              "explanation": "The writer describes the effects as 'real but small'. Option D is the trap: the effects are described as 'often temporary', the opposite of permanent."
+            },
+            {
+              "n": 36,
+              "prompt": "Which TWO things does the writer say about the effects found in the most careful recent studies?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "easy to override when a task demands it",
+              "explanation": "'Easy to override when a task demands it' matches C. Option E is tempting because colour is the main test case, but the writer never says the effects are largest for colour."
+            }
+          ]
+        },
+        {
+          "id": "r3-g10",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B, C or D.",
+          "itemOptions": {
+            "37": [
+              {
+                "key": "A",
+                "text": "Their spatial skills come from formal training as sailors."
+              },
+              {
+                "key": "B",
+                "text": "Their environment could explain both their language and their thinking."
+              },
+              {
+                "key": "C",
+                "text": "Their results in Dauda's task were recorded inaccurately."
+              },
+              {
+                "key": "D",
+                "text": "Their language is gradually being replaced by English."
+              }
+            ],
+            "38": [
+              {
+                "key": "A",
+                "text": "Language sets firm limits on what its speakers can perceive."
+              },
+              {
+                "key": "B",
+                "text": "Language has no measurable influence on thought."
+              },
+              {
+                "key": "C",
+                "text": "Language influences thought in ways that are genuine but limited."
+              },
+              {
+                "key": "D",
+                "text": "Differences in thinking are caused by culture rather than by language."
+              }
+            ]
+          },
+          "items": [
+            {
+              "n": 37,
+              "prompt": "What do the critics in the fifth paragraph suggest about the Oru?",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "it may be that their surroundings shape both their speech and their habits of mind",
+              "explanation": "The critics suggest that the Oru's surroundings may shape both their speech and their thinking. Option A borrows 'sea' from the passage, but no formal training is mentioned."
+            },
+            {
+              "n": 38,
+              "prompt": "Which of the following best summarises the writer's overall position?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "Language is not a prison for thought, but it is something like a well-worn path",
+              "explanation": "The writer rejects the idea of language as a 'prison' but calls its effects real and 'not trivial'. Option D is the critics' position, which the writer finds 'persuasive but not decisive'."
+            }
+          ]
+        },
+        {
+          "id": "r3-g11",
+          "type": "summary_completion",
+          "instructions": "Complete the notes below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "title": "Widening the evidence base",
+          "limit": {
+            "words": 2
+          },
+          "template": "## Limitations of the research so far\n- Most participants: [[39]] from a small number of wealthy countries\n- Languages studied experimentally: under 2% of around 7,000\n- Added urgency: many languages are [[40]] before they can be studied",
+          "items": [
+            {
+              "n": 39,
+              "prompt": "",
+              "answer": [
+                "university students",
+                "students"
+              ],
+              "evidenceQuote": "have been university students in a handful of wealthy countries",
+              "explanation": "Most participants have been university students. 'Wealthy countries' is already in the note, so writing it again does not answer the gap."
+            },
+            {
+              "n": 40,
+              "prompt": "",
+              "answer": [
+                "disappearing"
+              ],
+              "evidenceQuote": "Many of those languages are disappearing faster than they can be studied",
+              "explanation": "The languages are disappearing faster than they can be studied. 'Examined' is the trap: it belongs to the previous point about how few languages have been tested."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

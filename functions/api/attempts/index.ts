@@ -1,4 +1,4 @@
-import { json, fail, user, now, type Env } from '../../_lib';
+import { json, fail, user, now, bumpStreak, touchWeak, type Env } from '../../_lib';
 import { check } from '../../../shared/grade';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
@@ -19,5 +19,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const id = crypto.randomUUID();
   await env.DB.prepare('INSERT INTO attempts (id,uid,task,prompt_id,essay,result,band,route,ms,parent_id,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
     .bind(id, u.uid, task, String(b.promptId || ''), essay, JSON.stringify(res), res.band, String(b.route || '?').slice(0, 120), Number(b.ms) || null, b.parentId || null, now()).run();
+  await bumpStreak(env, u.uid);
+  // The two weakest criteria count as misses for weak-spot tracking; criteria at 7+ count as clears.
+  const crit = Object.entries(res.bands).sort((x, y) => x[1] - y[1]);
+  await touchWeak(env, u.uid, 'writing', crit.map(([tag, b], i) => ({ tag, right: i < 2 && b < 7 ? 0 : 1, total: 1 })), false);
   return json({ id });
 };

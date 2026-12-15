@@ -1,0 +1,769 @@
+{
+  "id": "r1",
+  "title": "Practice Test 1",
+  "blurb": "Three original Academic Reading passages on city falcons, rescuing early sound recordings and the science of choice, with 40 questions across all the main question types.",
+  "passages": [
+    {
+      "id": "r1-p1",
+      "title": "The Return of the Urban Kestrel",
+      "subtitle": "How a falcon of the open countryside learned to live among tower blocks",
+      "paragraphs": [
+        {
+          "text": "For much of the twentieth century, the common kestrel was a bird of motorway verges and open farmland. Drivers knew it as the small falcon that hung motionless above the grass, tail fanned and head perfectly still, before dropping onto a vole. Towns and cities, by contrast, were thought to offer it little: too much noise, too few voles and nowhere suitable to raise a family. That assumption has been quietly overturned. Across northern Europe, kestrels are now breeding on office blocks, church towers and even the ledges of multi-storey car parks, and in a handful of cities they are more numerous than in the surrounding countryside."
+        },
+        {
+          "text": "The shift has been documented most thoroughly in the port city of Hallmere, where the ornithologist Dr Ingrid Solberg has followed the local population since 2009. When her survey began, volunteers could locate just eleven breeding pairs within the city boundary. By 2023 the figure had risen to forty-seven. \"People assume we must have released birds or fed them,\" Solberg says. \"We did neither. What we did was give them somewhere to live, and then we watched what they chose to eat.\""
+        },
+        {
+          "text": "Kestrels do not build nests of their own. In the wild they borrow the abandoned nests of crows, or lay their eggs in hollows in cliffs and old trees. Cities have plenty of cliff-like surfaces but few ready-made cavities, and modern buildings, with their sealed roofs and smooth glass, offer even fewer than older ones. In 2011 Solberg's team, working with the city's housing department, began fixing wooden nest boxes to the upper floors of tower blocks. The boxes were simple, little more than an open-fronted plywood tray lined with wood chips, but their position mattered. Boxes placed below the sixth floor were almost never used, apparently because the birds were disturbed by activity at street level, while those above the tenth floor were usually occupied within two seasons."
+        },
+        {
+          "text": "The more surprising discovery concerned diet. A rural kestrel in this part of Europe lives largely on small mammals, particularly field voles, whose populations rise and fall in a roughly three-year cycle. In poor vole years, rural breeding success can collapse. Solberg's team collected pellets, the compact balls of fur and bone that birds of prey cough up, from beneath forty nest sites, and found that city kestrels had broadened their menu considerably. House sparrows made up nearly a third of all prey items, followed by beetles and other insects, and by house mice caught around rubbish bins and railway embankments. Voles accounted for less than a fifth of the urban diet."
+        },
+        {
+          "text": "This change in diet has been accompanied by a change in hunting style. The hovering flight for which the species is famous is energetically expensive, and it works best over open grass, where a hunter can scan a wide area from above. In the city, Solberg's observers recorded kestrels hovering far less often. Instead, the birds typically perched on lamp posts, aerials and window ledges, waiting for prey to appear, and then dropped onto it in a short, steep glide. \"It is a sit-and-wait strategy,\" Solberg explains. \"It costs far less energy, and in a landscape full of high perches it is simply more efficient.\""
+        },
+        {
+          "text": "Whether city life is actually good for kestrels is a separate question. On one measure the urban birds clearly do well: because their diet is so varied, they are less exposed to the boom-and-bust cycle of the vole, and the number of chicks raised per nest in Hallmere has varied far less from year to year than in rural nests monitored by the same team. On average, however, urban broods are slightly smaller, and the chicks weigh less when they leave the nest. Solberg suspects that sparrows, which are harder to catch than voles, cost the parents more effort per meal."
+        },
+        {
+          "text": "Urban hazards add to the picture. Collisions with glass are the most frequently recorded cause of death among young birds in their first autumn, and a small number of adults found dead in the city have carried traces of the poisons used to control rats. The city council has responded by restricting the use of the most persistent rat poisons in parks near known nest sites, although Solberg points out that private pest-control contractors are not covered by the rule."
+        },
+        {
+          "text": "For conservationists, the Hallmere study carries a lesson that extends beyond a single species. The kestrel has declined sharply on farmland across much of its range, largely because modern agriculture leaves fewer rough grassy margins in which voles can thrive. Cities will not replace that lost habitat. But they can, Solberg argues, act as a reservoir: a place where a population can hold steady while conditions in the countryside are improved. She is now advising three other cities on nest-box schemes, on one condition: that each scheme is monitored for at least five years. \"A box that nobody checks,\" she says, \"tells you nothing at all.\""
+        }
+      ],
+      "groups": [
+        {
+          "id": "p1-tfng",
+          "type": "tfng",
+          "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+          "items": [
+            {
+              "n": 1,
+              "prompt": "Kestrels were once believed to be poorly suited to life in urban areas.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "Towns and cities, by contrast, were thought to offer it little",
+              "explanation": "The passage says cities \"were thought to offer it little\", which matches \"believed to be poorly suited\". The trap is the later sentence saying the assumption was overturned: the statement is about what people once believed, not what is true now."
+            },
+            {
+              "n": 2,
+              "prompt": "Solberg's survey of Hallmere's kestrels has been paid for by the city council.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "has followed the local population since 2009",
+              "explanation": "The passage gives the start date of the survey but never says who funds it. The council and the housing department appear later (installing boxes, restricting poisons), which tempts candidates into TRUE, but cooperation is not funding."
+            },
+            {
+              "n": 3,
+              "prompt": "The rise in the number of breeding pairs in Hallmere was partly due to birds being released into the city.",
+              "answer": [
+                "FALSE"
+              ],
+              "evidenceQuote": "People assume we must have released birds or fed them,\" Solberg says. \"We did neither.",
+              "explanation": "Solberg directly denies releasing birds (\"We did neither\"), so the statement contradicts the passage. The trap is that the passage does mention releasing birds, but only as a mistaken assumption."
+            },
+            {
+              "n": 4,
+              "prompt": "Kestrels collect materials to construct their own nests.",
+              "answer": [
+                "FALSE"
+              ],
+              "evidenceQuote": "Kestrels do not build nests of their own.",
+              "explanation": "The passage states that kestrels \"do not build nests of their own\" but borrow crows' nests or use hollows. Candidates who notice the wood chips in the nest boxes may wrongly think the birds supply materials; the chips are put there by people."
+            },
+            {
+              "n": 5,
+              "prompt": "Nest boxes fixed to the lower floors of buildings were seldom used by kestrels.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "Boxes placed below the sixth floor were almost never used",
+              "explanation": "\"Almost never used\" is a paraphrase of \"seldom used\", and \"below the sixth floor\" means the lower floors. Do not be distracted by \"apparently\": the uncertainty is about the reason, not about the fact of low use."
+            },
+            {
+              "n": 6,
+              "prompt": "Some of the nest boxes in Hallmere were taken over by other species of bird.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "those above the tenth floor were usually occupied within two seasons",
+              "explanation": "The passage says the higher boxes were \"occupied\" but never says by what other species, if any. \"Usually\" might suggest some boxes stayed empty or were used by other birds, but that is an inference the text does not support."
+            }
+          ]
+        },
+        {
+          "id": "p1-summary",
+          "type": "summary_completion",
+          "title": "What urban kestrels eat and how they hunt",
+          "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "limit": {
+            "words": 2
+          },
+          "template": "Solberg's team examined [[7]] found underneath forty nest sites and discovered that city kestrels take a far wider range of prey than rural birds. The commonest prey were [[8]], while insects and house mice were also eaten. Only a small share of the diet, under 20 per cent, consisted of [[9]]. City kestrels also hunt differently: instead of hovering, which uses a lot of energy, they mostly wait on [[10]] such as lamp posts and aerials before gliding down onto their prey.",
+          "items": [
+            {
+              "n": 7,
+              "prompt": "",
+              "answer": [
+                "pellets"
+              ],
+              "evidenceQuote": "Solberg's team collected pellets, the compact balls of fur and bone that birds of prey cough up, from beneath forty nest sites",
+              "explanation": "The team collected \"pellets\" from beneath forty nest sites (\"underneath\" in the summary). \"Fur and bone\" describes what pellets contain; it is not what the team examined as such, and is three words."
+            },
+            {
+              "n": 8,
+              "prompt": "",
+              "answer": [
+                "house sparrows",
+                "sparrows"
+              ],
+              "evidenceQuote": "House sparrows made up nearly a third of all prey items",
+              "explanation": "\"Nearly a third of all prey items\" makes house sparrows the commonest prey. \"House mice\" is the tempting wrong choice, but the summary already mentions mice as a less common item."
+            },
+            {
+              "n": 9,
+              "prompt": "",
+              "answer": [
+                "voles",
+                "field voles"
+              ],
+              "evidenceQuote": "Voles accounted for less than a fifth of the urban diet.",
+              "explanation": "\"Less than a fifth\" is the same as \"under 20 per cent\". Beetles or insects might tempt candidates, but the passage gives no percentage for them and the summary has already mentioned insects."
+            },
+            {
+              "n": 10,
+              "prompt": "",
+              "answer": [
+                "high perches",
+                "perches"
+              ],
+              "evidenceQuote": "in a landscape full of high perches it is simply more efficient",
+              "explanation": "Lamp posts and aerials are examples of the \"high perches\" that make the sit-and-wait strategy efficient. \"Window ledges\" is another example from the same list, not the general category the gap needs before \"such as\"."
+            }
+          ]
+        },
+        {
+          "id": "p1-short",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+          "limit": {
+            "words": 3,
+            "number": true
+          },
+          "items": [
+            {
+              "n": 11,
+              "prompt": "What is most often recorded as the cause of death of young kestrels in their first autumn?",
+              "answer": [
+                "collisions with glass",
+                "collision with glass",
+                "glass collisions",
+                "collisions",
+                "glass"
+              ],
+              "evidenceQuote": "Collisions with glass are the most frequently recorded cause of death among young birds in their first autumn",
+              "explanation": "The passage names \"collisions with glass\" as the most frequently recorded cause of death in the first autumn. Rat poison is the tempting wrong answer, but it is linked to \"a small number of adults\", not young birds."
+            },
+            {
+              "n": 12,
+              "prompt": "Who is not affected by the council's restriction on rat poisons?",
+              "answer": [
+                "private pest-control contractors",
+                "pest-control contractors",
+                "private contractors",
+                "pest control contractors",
+                "contractors"
+              ],
+              "evidenceQuote": "private pest-control contractors are not covered by the rule",
+              "explanation": "Solberg notes that \"private pest-control contractors are not covered by the rule\". Answers such as \"parks\" are wrong: parks near nest sites are exactly where the restriction does apply."
+            },
+            {
+              "n": 13,
+              "prompt": "For what minimum period must each new nest-box scheme be monitored, according to Solberg?",
+              "answer": [
+                "five years",
+                "5 years",
+                "at least 5 years"
+              ],
+              "evidenceQuote": "that each scheme is monitored for at least five years",
+              "explanation": "Her condition is monitoring \"for at least five years\". Note that \"at least five years\" written in words is four words and breaks the limit; write \"five years\" or \"at least 5 years\". Do not confuse this with the \"three other cities\" she advises or the three-year vole cycle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1-p2",
+      "title": "Saving the Sound of the Past",
+      "subtitle": "Archivists are racing to rescue recordings from the media that hold them",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "In a climate-controlled basement beneath the National Sound Collection in Vellstad sit some 14,000 wax cylinders, the earliest commercially successful medium for recorded sound. Most were made between 1895 and 1915, and they hold everything from music-hall songs to the voices of people born before the railway reached their villages. Many have not been played for a century, and for good reason: each time a stylus runs along a groove it removes a little of the material, and some of the cylinders are so fragile that a single playing could destroy them. The archive's head of preservation, Tomas Lindqvist, describes his collection as \"a library in which most of the books will crumble if you open them\"."
+        },
+        {
+          "label": "B",
+          "text": "The difficulty begins with the material itself. Early cylinders were cast from a metallic soap, a blend of waxes and fatty compounds soft enough to be engraved by a vibrating needle. Over time this material is vulnerable to mould, which feeds on its organic components and leaves the surface pitted, and to sudden changes in temperature, which can cause it to crack. Later cylinders, made from a harder celluloid plastic from around 1908, survive better, but even these can shrink as they age, so that they no longer fit the metal core of the machines built to play them."
+        },
+        {
+          "label": "C",
+          "text": "If wax was the first crisis for sound archives, magnetic tape is the second, and in some respects the more urgent. Tape dominated recording from the 1950s to the 1990s, so the quantity involved is vastly larger. Many tapes from the 1970s and 1980s suffer from what engineers call \"sticky-shed syndrome\": the binder that glues the magnetic particles to the plastic base absorbs moisture from the air and begins to break down, so that the tape leaves a gummy residue on the playback heads and may squeal or stop altogether. A temporary remedy exists, since tapes can be gently heated for several hours to drive out the moisture and allow them to be played once or twice, but the treatment buys days, not decades. Archivists speak of a \"digitisation deadline\", after which the working machines, the spare parts and the engineers who know how to use them will no longer exist."
+        },
+        {
+          "label": "D",
+          "text": "For the most fragile objects, the answer may be not to play them at all. In the early 2000s, physicists working on particle detectors realised that the imaging techniques they used to measure tiny surface features could also map the grooves of a recording. The method now used at Vellstad, developed with the engineering department of Korvik University, works as follows. The cylinder is mounted on a rotating stage. A light source illuminates the surface, and a microscope lens focuses the reflected light onto a camera sensor, which records the depth and shape of the groove at thousands of points per revolution. As the cylinder turns, the stage also shifts it slowly sideways, so that the whole spiral groove passes beneath the lens. Software then converts the resulting three-dimensional map into a sound file by calculating how a stylus would have moved had it been there."
+        },
+        {
+          "label": "E",
+          "text": "The advantages are considerable. Because nothing touches the surface, a cylinder too cracked to be played can be scanned without further harm, and even broken cylinders can be reassembled digitally, their fragments scanned separately and stitched together by software. Lindqvist's team recently recovered a fishermen's work song from a cylinder that had split into four pieces. Scanning also captures information that a stylus would miss: by imaging the whole width of the groove, it can pick out the clearest of several traces where a groove has been worn unevenly."
+        },
+        {
+          "label": "F",
+          "text": "Yet optical scanning is slow and expensive. A single cylinder takes between two and six hours to scan, depending on its condition, and the equipment costs roughly as much as a small house. At Vellstad's current rate, scanning the entire cylinder collection would take more than thirty years. This forces difficult choices. Should the archive scan its rarest items first, or those in the worst condition, or those that researchers most often request? Lindqvist's team has settled on a scoring system that weighs all three, but he admits that any such system is partly a matter of judgement. \"Every decision to save one recording,\" he says, \"is a decision to let another one wait, and some of them cannot wait.\""
+        },
+        {
+          "label": "G",
+          "text": "There is a further, subtler dilemma. Once a recording has been digitised, should the archive clean it up? Modern software can remove much of the hiss and crackle that characterise early recordings, producing a version that is far more pleasant to listen to. But noise reduction also removes some of the signal, and listeners a century from now may be able to extract more from the raw data than today's tools can. Vellstad's policy is therefore to keep an untouched \"preservation master\" of every transfer alongside any edited version made for the public. The principle, Lindqvist says, is that an archive should never do anything it cannot undo."
+        }
+      ],
+      "groups": [
+        {
+          "id": "p2-headings",
+          "type": "matching_headings",
+          "instructions": "The passage has seven paragraphs, A-G. Choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs, so you will not use them all.",
+          "options": [
+            {
+              "key": "i",
+              "text": "Why the oldest material breaks down"
+            },
+            {
+              "key": "ii",
+              "text": "Making old recordings sound better for modern listeners"
+            },
+            {
+              "key": "iii",
+              "text": "Choosing which recordings to rescue first"
+            },
+            {
+              "key": "iv",
+              "text": "A cheap and rapid alternative to playback"
+            },
+            {
+              "key": "v",
+              "text": "Treasures that may be destroyed by listening to them"
+            },
+            {
+              "key": "vi",
+              "text": "Why an untouched copy must always be kept"
+            },
+            {
+              "key": "vii",
+              "text": "A threat on a much larger scale, with a deadline"
+            },
+            {
+              "key": "viii",
+              "text": "Reviving the machines that played the first recordings"
+            },
+            {
+              "key": "ix",
+              "text": "How light can take the place of the needle"
+            },
+            {
+              "key": "x",
+              "text": "Getting more from damaged objects than a needle can"
+            }
+          ],
+          "items": [
+            {
+              "n": 14,
+              "prompt": "Paragraph A",
+              "answer": [
+                "v"
+              ],
+              "evidenceQuote": "some of the cylinders are so fragile that a single playing could destroy them",
+              "explanation": "Paragraph A presents a precious collection that playing could destroy (heading v). Heading i is tempting because A mentions wax cylinders, but the reasons the material decays are only explained in B."
+            },
+            {
+              "n": 15,
+              "prompt": "Paragraph B",
+              "answer": [
+                "i"
+              ],
+              "evidenceQuote": "The difficulty begins with the material itself.",
+              "explanation": "B explains why the cylinder material decays: mould, cracking and shrinkage (heading i). Heading viii shares the word \"machines\" with the end of B, but B only says shrunken cylinders no longer fit them; nothing is revived."
+            },
+            {
+              "n": 16,
+              "prompt": "Paragraph C",
+              "answer": [
+                "vii"
+              ],
+              "evidenceQuote": "so the quantity involved is vastly larger",
+              "explanation": "C presents tape as a second, larger crisis with a \"digitisation deadline\" (heading vii). Heading viii tempts again with \"machines\" and \"spare parts\", but C warns that these will disappear rather than describing their revival."
+            },
+            {
+              "n": 17,
+              "prompt": "Paragraph D",
+              "answer": [
+                "ix"
+              ],
+              "evidenceQuote": "A light source illuminates the surface, and a microscope lens focuses the reflected light onto a camera sensor",
+              "explanation": "D describes how light and a camera replace the stylus in reading the groove (heading ix). Heading iv also describes an alternative to playback, but the method is neither cheap nor rapid, as paragraph F makes clear."
+            },
+            {
+              "n": 18,
+              "prompt": "Paragraph E",
+              "answer": [
+                "x"
+              ],
+              "evidenceQuote": "Scanning also captures information that a stylus would miss",
+              "explanation": "E lists benefits: broken cylinders can be read and more information is captured than a stylus could get (heading x). Heading ix is the trap because E also contrasts scanning with the stylus, but E is about advantages, not how the method works."
+            },
+            {
+              "n": 19,
+              "prompt": "Paragraph F",
+              "answer": [
+                "iii"
+              ],
+              "evidenceQuote": "Should the archive scan its rarest items first, or those in the worst condition, or those that researchers most often request?",
+              "explanation": "F explains that slow scanning forces the archive to decide what to scan first (heading iii). Heading iv is the opposite of F, which stresses that scanning is \"slow and expensive\"."
+            },
+            {
+              "n": 20,
+              "prompt": "Paragraph G",
+              "answer": [
+                "vi"
+              ],
+              "evidenceQuote": "Vellstad's policy is therefore to keep an untouched \"preservation master\" of every transfer",
+              "explanation": "The main point of G is the policy of always keeping an unedited master (heading vi). Heading ii is a partial match: G mentions making recordings more pleasant to hear, but only to explain why the raw version must also be kept."
+            }
+          ]
+        },
+        {
+          "id": "p2-info",
+          "type": "matching_info",
+          "instructions": "Which paragraph, A-G, contains the following information? You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Paragraph A"
+            },
+            {
+              "key": "B",
+              "text": "Paragraph B"
+            },
+            {
+              "key": "C",
+              "text": "Paragraph C"
+            },
+            {
+              "key": "D",
+              "text": "Paragraph D"
+            },
+            {
+              "key": "E",
+              "text": "Paragraph E"
+            },
+            {
+              "key": "F",
+              "text": "Paragraph F"
+            },
+            {
+              "key": "G",
+              "text": "Paragraph G"
+            }
+          ],
+          "items": [
+            {
+              "n": 21,
+              "prompt": "a short-term fix for a common fault",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "A temporary remedy exists, since tapes can be gently heated for several hours",
+              "explanation": "Heating sticky tapes is a \"temporary remedy\" that \"buys days, not decades\". Paragraph B describes faults (mould, cracking) but offers no fix for them."
+            },
+            {
+              "n": 22,
+              "prompt": "a reference to the origin of a technique in a different branch of science",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "physicists working on particle detectors realised that the imaging techniques they used",
+              "explanation": "D says the scanning method came from physicists working on particle detectors. E also discusses scanning, but only its benefits, not where the idea came from."
+            },
+            {
+              "n": 23,
+              "prompt": "an estimate of how long it would take to deal with a whole collection",
+              "answer": [
+                "F"
+              ],
+              "evidenceQuote": "scanning the entire cylinder collection would take more than thirty years",
+              "explanation": "F estimates that scanning every cylinder would take \"more than thirty years\". C mentions a \"digitisation deadline\", which is tempting, but it gives no estimate of time for any collection."
+            }
+          ]
+        },
+        {
+          "id": "p2-diagram",
+          "type": "diagram_label",
+          "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "limit": {
+            "words": 2
+          },
+          "diagram": {
+            "viewBox": "0 0 640 360",
+            "svg": "<rect x=\"60\" y=\"70\" width=\"90\" height=\"44\" rx=\"4\"/><line x1=\"150\" y1=\"100\" x2=\"298\" y2=\"208\" stroke-dasharray=\"6 4\"/><line x1=\"300\" y1=\"208\" x2=\"310\" y2=\"160\" stroke-dasharray=\"6 4\"/><line x1=\"310\" y1=\"144\" x2=\"310\" y2=\"86\" stroke-dasharray=\"6 4\"/><path d=\"M282 152 Q310 134 338 152 Q310 170 282 152 Z\"/><text x=\"346\" y=\"157\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">microscope lens</text><rect x=\"270\" y=\"44\" width=\"80\" height=\"40\" rx=\"3\"/><line x1=\"290\" y1=\"84\" x2=\"330\" y2=\"84\"/><path d=\"M350 64 L560 64 L560 146\"/><path d=\"M554 138 L560 148 L566 138\"/><rect x=\"500\" y=\"150\" width=\"120\" height=\"56\" rx=\"4\"/><text x=\"560\" y=\"174\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">software</text><text x=\"560\" y=\"193\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">map to sound file</text><rect x=\"200\" y=\"210\" width=\"220\" height=\"60\"/><path d=\"M200 210 A12 30 0 0 0 200 270\"/><path d=\"M420 210 A12 30 0 0 1 420 270 A12 30 0 0 1 420 210\"/><path d=\"M222 210 L232 270 M250 210 L260 270 M278 210 L288 270 M306 210 L316 270 M334 210 L344 270 M362 210 L372 270 M390 210 L400 270\"/><text x=\"458\" y=\"245\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">wax cylinder</text><line x1=\"186\" y1=\"240\" x2=\"200\" y2=\"240\"/><line x1=\"432\" y1=\"240\" x2=\"446\" y2=\"240\" /><line x1=\"186\" y1=\"240\" x2=\"186\" y2=\"286\"/><line x1=\"440\" y1=\"240\" x2=\"440\" y2=\"286\"/><rect x=\"170\" y=\"286\" width=\"290\" height=\"18\" rx=\"3\"/><path d=\"M168 214 A22 14 0 1 1 190 230\"/><path d=\"M182 226 L191 231 L186 221\"/><path d=\"M230 316 L390 316 M380 310 L390 316 L380 322\"/>",
+            "labels": [
+              {
+                "n": 24,
+                "x": 105,
+                "y": 136
+              },
+              {
+                "n": 25,
+                "x": 310,
+                "y": 22
+              },
+              {
+                "n": 26,
+                "x": 315,
+                "y": 340
+              }
+            ],
+            "caption": "Optical groove scanner (simplified side view)"
+          },
+          "items": [
+            {
+              "n": 24,
+              "prompt": "Lights up the surface of the cylinder",
+              "answer": [
+                "light source",
+                "light"
+              ],
+              "evidenceQuote": "A light source illuminates the surface",
+              "explanation": "The component that \"illuminates the surface\" is the light source. \"Microscope lens\" is wrong: the lens only focuses the light that is reflected back."
+            },
+            {
+              "n": 25,
+              "prompt": "Records the depth and shape of the groove",
+              "answer": [
+                "camera sensor",
+                "sensor",
+                "camera"
+              ],
+              "evidenceQuote": "a camera sensor, which records the depth and shape of the groove",
+              "explanation": "Reflected light is focused onto the camera sensor, which records the groove. \"Software\" is a tempting choice, but software only converts the finished map into sound."
+            },
+            {
+              "n": 26,
+              "prompt": "Turns the cylinder and moves it sideways",
+              "answer": [
+                "rotating stage",
+                "stage"
+              ],
+              "evidenceQuote": "The cylinder is mounted on a rotating stage.",
+              "explanation": "The cylinder sits on a rotating stage, which also \"shifts it slowly sideways\". \"Metal core\" from paragraph B is a trap: it belongs to the old playback machines, not to the scanner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1-p3",
+      "title": "The Paradox of Choice Revisited",
+      "subtitle": "Is too much choice really bad for us? The answer is more interesting than either side admits",
+      "paragraphs": [
+        {
+          "text": "Few findings in behavioural science have travelled as far beyond the laboratory as the claim that too much choice is bad for us. The idea is usually traced to a study conducted in a garden centre in 1998 by psychologists from Daleford University, in which shoppers were invited to browse either six or thirty varieties of flower seed. The larger display attracted more visitors, but those who saw the smaller one were, by the researchers' account, roughly ten times more likely to buy a packet. The result was intuitive, counter-intuitive and quotable all at once, and within a decade it had been cited in business books, in advice to pension-fund managers and in speeches by politicians arguing that public services should offer fewer options. \"Choice overload\", as it came to be known, seemed to explain everything from abandoned online baskets to the misery of the modern dating app."
+        },
+        {
+          "text": "It is worth being clear about what the original work did and did not show. It demonstrated that, in one setting and with one kind of product, a larger assortment was associated with fewer purchases. It did not show that people are generally made unhappy by choice, nor that the effect would appear with goods of every kind. Those wider claims were added later, largely by commentators rather than by the researchers themselves, who were noticeably more cautious in their own writing."
+        },
+        {
+          "text": "The trouble began when other laboratories tried to reproduce the effect. In 2010 a team led by the economist Rafael Okonjo at the Halvorsen Institute pooled the results of fifty experiments on choice overload and found that the average effect was almost exactly zero. Some studies found that larger assortments discouraged people from choosing; a similar number found the reverse; most found no difference at all. A popular reaction to this analysis was to declare the whole idea a myth. That, in my view, was as hasty as the original enthusiasm. An average of zero does not mean that nothing is happening. It may instead mean that strong effects in opposite directions are cancelling each other out, depending on circumstances that the individual studies did not record."
+        },
+        {
+          "text": "A second wave of research, more modest in its ambitions, set out to identify those circumstances. A 2015 review by Mireille Castan and colleagues at the University of Tarrow identified four conditions that make overload more likely. The first is the difficulty of the decision itself: choosing among options that differ in many ways at once, such as mobile-phone contracts, is far more taxing than choosing among options that differ in only one way, such as flavours. The second is uncertainty about one's own preferences; people who already know what they like are barely affected by the size of an assortment. The third is time pressure. The fourth is the lack of an obvious way to compare the options, as when items are displayed in no particular order rather than sorted by price or quality. When none of these conditions is present, larger assortments tend to be welcomed rather than feared."
+        },
+        {
+          "text": "Individual differences matter too. Several studies have distinguished between \"maximisers\", who feel compelled to find the best possible option, and \"satisficers\", who are content with one that is good enough. Maximisers tend to examine more alternatives and, perhaps unsurprisingly, report less satisfaction with what they finally pick, even when it is objectively better than what a satisficer would have chosen. For satisficers, the size of an assortment appears to make little difference to how they feel afterwards. Whether maximising is a stable personality trait or a habit that can be unlearned remains disputed."
+        },
+        {
+          "text": "None of this means that the original insight was worthless. Where decisions are complex and consequential, such as the selection of a pension fund or a health-insurance plan, there is good evidence that people offered dozens of options are more likely to delay, to accept whatever default is offered, or to choose badly. The lesson for policymakers, though, is not simply to offer fewer options. Reducing choice removes alternatives that suit some people very well. A better strategy, supported by a growing number of field trials, is to keep the range but make it navigable: sensible defaults, options grouped into a small number of clearly labelled categories, and tools that let people filter by the features they care about."
+        },
+        {
+          "text": "The story of choice overload is sometimes told as a cautionary tale about a finding that failed. I think it is better understood as a tale about a finding that was asked to carry too much. The original experiment was sound; what went wrong was the rush to turn a result about seed packets into a law of human nature. The more useful question was never whether choice is good or bad, but when, and for whom, it becomes a burden. That question is harder to fit into a headline, but it has the considerable advantage of having an answer."
+        }
+      ],
+      "groups": [
+        {
+          "id": "p3-ynng",
+          "type": "ynng",
+          "instructions": "Do the following statements agree with the claims of the writer in the passage? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+          "items": [
+            {
+              "n": 27,
+              "prompt": "The garden-centre experiment was the first study ever to examine how the number of options affects buying.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "The idea is usually traced to a study conducted in a garden centre in 1998",
+              "explanation": "The writer says the idea is \"usually traced\" to this study, which describes how people credit it, not whether earlier studies existed. Reading \"traced to\" as \"was first\" is the trap."
+            },
+            {
+              "n": 28,
+              "prompt": "The researchers behind the original study were responsible for the broadest claims made about it.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "largely by commentators rather than by the researchers themselves, who were noticeably more cautious in their own writing",
+              "explanation": "The writer says the wider claims came \"largely\" from commentators and that the researchers were \"more cautious\", which contradicts the statement. Do not let \"largely\" push you to NOT GIVEN: the writer clearly places the broad claims with others."
+            },
+            {
+              "n": 29,
+              "prompt": "It was reasonable to conclude from Okonjo's analysis that choice overload does not exist.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "That, in my view, was as hasty as the original enthusiasm.",
+              "explanation": "The writer calls the \"myth\" reaction \"hasty\", so he or she rejects this conclusion. The trap is the reported fact that the average effect was \"almost exactly zero\", which seems to support the statement until you read the writer's comment."
+            },
+            {
+              "n": 30,
+              "prompt": "An effect that averages zero across many studies may hide real effects in individual cases.",
+              "answer": [
+                "YES"
+              ],
+              "evidenceQuote": "It may instead mean that strong effects in opposite directions are cancelling each other out",
+              "explanation": "The writer argues that a zero average can result from strong opposite effects cancelling out. The hedge \"may\" is in both the statement and the passage, so this is not a reason to choose NOT GIVEN."
+            },
+            {
+              "n": 31,
+              "prompt": "Most online retailers now group their products into a few clearly labelled categories.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "options grouped into a small number of clearly labelled categories",
+              "explanation": "The writer recommends grouping options into labelled categories but says nothing about what online retailers actually do. \"Online baskets\" in the first paragraph and the matching words here make YES tempting."
+            }
+          ]
+        },
+        {
+          "id": "p3-mcq",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B, C or D.",
+          "itemOptions": {
+            "32": [
+              {
+                "key": "A",
+                "text": "It was based on an unusually large number of shoppers."
+              },
+              {
+                "key": "B",
+                "text": "It appealed to people for several different reasons at once."
+              },
+              {
+                "key": "C",
+                "text": "Its authors promoted it directly to politicians."
+              },
+              {
+                "key": "D",
+                "text": "It was soon confirmed by other laboratories."
+              }
+            ],
+            "33": [
+              {
+                "key": "A",
+                "text": "a shopper who knows exactly which ice-cream flavour she likes, choosing from thirty flavours"
+              },
+              {
+                "key": "B",
+                "text": "a buyer comparing many laptops that are sorted by price, with plenty of time to decide"
+              },
+              {
+                "key": "C",
+                "text": "a customer with no fixed preferences who must quickly pick one of many phone contracts, shown in no particular order"
+              },
+              {
+                "key": "D",
+                "text": "a visitor choosing between two types of seed in a garden centre"
+              }
+            ],
+            "34": [
+              {
+                "key": "A",
+                "text": "They generally make worse decisions than satisficers."
+              },
+              {
+                "key": "B",
+                "text": "They tend to look at fewer options before deciding."
+              },
+              {
+                "key": "C",
+                "text": "They are often less happy with their choice even when it is a good one."
+              },
+              {
+                "key": "D",
+                "text": "They can easily be trained to behave like satisficers."
+              }
+            ]
+          },
+          "items": [
+            {
+              "n": 32,
+              "prompt": "According to the first paragraph, why did the original finding spread so widely?",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "The result was intuitive, counter-intuitive and quotable all at once",
+              "explanation": "Being \"intuitive, counter-intuitive and quotable all at once\" means it appealed for several reasons together (B). C is a trap: politicians cited it, but the next paragraph says the researchers themselves were cautious; D is contradicted by the failed replications."
+            },
+            {
+              "n": 33,
+              "prompt": "Which situation would Castan's review predict to be MOST likely to cause choice overload?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "identified four conditions that make overload more likely",
+              "explanation": "Option C combines a complex product, uncertain preferences, time pressure and no obvious way to compare: all four conditions. A has many options but the shopper knows her preferences and flavours differ in one way only, so size barely matters."
+            },
+            {
+              "n": 34,
+              "prompt": "What does the writer say about maximisers?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "report less satisfaction with what they finally pick, even when it is objectively better",
+              "explanation": "Maximisers are less satisfied even with objectively better choices (C). A reverses this (their choices may be better), B contradicts \"examine more alternatives\", and D is not supported because whether maximising can be unlearned \"remains disputed\"."
+            }
+          ]
+        },
+        {
+          "id": "p3-endings",
+          "type": "sentence_endings",
+          "instructions": "Complete each sentence with the correct ending, A-G, below. There are more endings than sentences.",
+          "options": [
+            {
+              "key": "A",
+              "text": "tend to consider a larger number of alternatives."
+            },
+            {
+              "key": "B",
+              "text": "were more cautious than the original researchers."
+            },
+            {
+              "key": "C",
+              "text": "may take away options that suit some people very well."
+            },
+            {
+              "key": "D",
+              "text": "report greater satisfaction with options that are objectively better."
+            },
+            {
+              "key": "E",
+              "text": "extended its conclusions further than the evidence allowed."
+            },
+            {
+              "key": "F",
+              "text": "is the most effective way to help people make complex decisions."
+            },
+            {
+              "key": "G",
+              "text": "are hardly influenced by the number of options on offer."
+            }
+          ],
+          "items": [
+            {
+              "n": 35,
+              "prompt": "People who wrote about the garden-centre study after its publication",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "Those wider claims were added later, largely by commentators",
+              "explanation": "Commentators added \"wider claims\" the study did not support (E). B reverses the passage: it was the researchers, not the commentators, who were more cautious."
+            },
+            {
+              "n": 36,
+              "prompt": "Shoppers who are already sure about what they like",
+              "answer": [
+                "G"
+              ],
+              "evidenceQuote": "people who already know what they like are barely affected by the size of an assortment",
+              "explanation": "\"Barely affected by the size of an assortment\" matches G. A is tempting because confident shoppers might seem to browse widely, but the passage links examining more options to maximisers."
+            },
+            {
+              "n": 37,
+              "prompt": "People who feel they must find the best possible option",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "Maximisers tend to examine more alternatives",
+              "explanation": "These are maximisers, who \"examine more alternatives\" (A). D is a reversal: maximisers report less, not greater, satisfaction even when their choice is objectively better."
+            },
+            {
+              "n": 38,
+              "prompt": "Simply cutting the number of choices available",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "Reducing choice removes alternatives that suit some people very well.",
+              "explanation": "The writer warns that reducing choice \"removes alternatives that suit some people very well\" (C). F is wrong: the writer calls keeping the range but making it navigable \"a better strategy\"."
+            }
+          ]
+        },
+        {
+          "id": "p3-multi",
+          "type": "mcq_multi",
+          "pick": 2,
+          "instructions": "Choose TWO letters, A-E. Which TWO opinions does the writer express in the final paragraph?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The design of the original experiment was seriously flawed."
+            },
+            {
+              "key": "B",
+              "text": "Too much was claimed on the basis of a limited result."
+            },
+            {
+              "key": "C",
+              "text": "The important issue is the conditions under which choice becomes a problem."
+            },
+            {
+              "key": "D",
+              "text": "The debate about choice has no clear answer."
+            },
+            {
+              "key": "E",
+              "text": "Newspaper headlines have generally reported the research accurately."
+            }
+          ],
+          "items": [
+            {
+              "n": 39,
+              "prompt": "Which TWO opinions does the writer express in the final paragraph?",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "a tale about a finding that was asked to carry too much",
+              "explanation": "A finding \"asked to carry too much\", turned into \"a law of human nature\", means too much was claimed from a limited result (B). A is the trap: the story is told as a \"finding that failed\", but the writer says the experiment \"was sound\"."
+            },
+            {
+              "n": 40,
+              "prompt": "Which TWO opinions does the writer express in the final paragraph?",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "but when, and for whom, it becomes a burden",
+              "explanation": "The writer says the useful question is \"when, and for whom\" choice becomes a burden (C). D reverses the last sentence, which says this question has \"the considerable advantage of having an answer\"."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
