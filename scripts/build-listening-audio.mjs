@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = n => { const i = process.argv.indexOf('--' + n); return i < 0 ? null : process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : true; };
@@ -30,7 +30,7 @@ async function eleven(text, voice) {
   if (!key) throw new Error('Set ELEVENLABS_API_KEY');
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${ELEVEN[voice]}?output_format=mp3_44100_64`, {
     method: 'POST', headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
-    body: JSON.stringify({ text, model_id: process.env.ELEVEN_MODEL || 'eleven_multilingual_v2', voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0.15 } }),
+    body: JSON.stringify({ text, model_id: process.env.ELEVEN_MODEL || 'eleven_v4', voice_settings: { stability: 0.5 } }),
   });
   if (!r.ok) throw new Error(`ElevenLabs ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return Buffer.from(await r.arrayBuffer());
@@ -49,19 +49,29 @@ async function aura(text, voice) {
 
 const dir = join(root, 'content', 'listening');
 const files = readdirSync(dir).filter(f => f.endsWith('.json') && (!only || f === `${only}.json`));
-let made = 0, skipped = 0;
+const jobs = [];
 for (const f of files) {
   const t = JSON.parse(readFileSync(join(dir, f), 'utf8'));
   for (const p of t.parts) for (const l of p.script) {
     const voice = p.speakers.find(s => s.id === l.speaker)?.voice || 'pandora';
-    const key = `listening/${t.id}/p${p.n}/${l.id}.mp3`, out = join(root, '.audio', key);
-    if (!existsSync(out) || force) {
-      mkdirSync(dirname(out), { recursive: true });
-      const buf = provider === 'aura' ? await aura(l.text, voice) : await eleven(l.text, voice);
-      writeFileSync(out, buf); made++;
-      process.stdout.write(`\r${key} (${made} rendered)        `);
-    } else skipped++;
-    if (upload) execFileSync('npx', ['wrangler', 'r2', 'object', 'put', `bandmate-audio/${key}`, '--file', out, '--content-type', 'audio/mpeg', '--remote'], { stdio: 'ignore', shell: process.platform === 'win32' });
+    const key = `listening/${t.id}/p${p.n}/${l.id}.mp3`;
+    jobs.push({ key, out: join(root, '.audio', key), text: l.text, voice });
   }
 }
-console.log(`\nDone. ${made} rendered, ${skipped} already on disk${upload ? ', all uploaded to R2' : ' (run again with --upload to push)'}.`);
+const CONC = Number(arg('concurrency')) || 8;
+let made = 0, skipped = 0, up = 0, i = 0;
+const retry = async (fn, n = 4) => { for (let a = 0; ; a++) try { return await fn(); } catch (e) { if (a >= n) throw e; await new Promise(r => setTimeout(r, 1500 * (a + 1))); } };
+const run = (cmd, args) => new Promise((res, rej) => execFile(cmd, args, { shell: process.platform === 'win32' }, e => e ? rej(e) : res()));
+async function worker() {
+  while (i < jobs.length) {
+    const j = jobs[i++];
+    if (!existsSync(j.out) || force) {
+      mkdirSync(dirname(j.out), { recursive: true });
+      writeFileSync(j.out, await retry(() => provider === 'aura' ? aura(j.text, j.voice) : eleven(j.text, j.voice))); made++;
+    } else skipped++;
+    if (upload) { await retry(() => run('npx', ['wrangler', 'r2', 'object', 'put', `bandmate-audio/${j.key}`, '--file', `"${j.out}"`, '--content-type', 'audio/mpeg', '--remote'])); up++; }
+    process.stdout.write(`\r${made} rendered, ${up} uploaded / ${jobs.length}   `);
+  }
+}
+await Promise.all(Array.from({ length: CONC }, worker));
+console.log(`\nDone. ${made} rendered, ${skipped} already on disk${upload ? `, ${up} uploaded to R2` : ' (run again with --upload to push)'}.`);
