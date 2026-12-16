@@ -62,10 +62,11 @@ body { transition: background-color .2s var(--ease), color .2s var(--ease); }
 .seg button { min-height: 36px; padding: 0 14px; border: 0; background: none; font: 500 .9rem var(--sans); color: var(--graphite); cursor: pointer;
   transition: background-color .15s var(--ease), color .15s var(--ease); }
 .seg button + button { border-left: 1px solid var(--rule); }
-.seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.seg button[aria-pressed=true], .seg button[aria-selected=true], .seg button[aria-checked=true] { background: var(--ink); color: var(--paper); }
+.card .seg { margin: 4px 0 12px; }
 .meter { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform .5s var(--ease-out); }
-.meter.pen > i { background: var(--pen); } .meter.ok > i { background: var(--ok); }
+.meter.pen > i { background: linear-gradient(90deg, var(--accent), var(--pen)); } .meter.ok > i { background: var(--ok); }
 .empty { border: 1px dashed var(--rule-strong); border-radius: var(--radius); padding: 28px; color: var(--graphite); }
 .btn.sm { min-height: 36px; padding: 0 12px; font-size: .9rem; }
 .btn.ghost.pen { color: var(--pen); border-color: var(--pen); background: transparent; }

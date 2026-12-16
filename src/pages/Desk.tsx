@@ -6,6 +6,49 @@ import { Icon } from '../components/Icon';
 import { Meter, useTitle } from '../components/ui';
 import { rung } from '../../shared/bands';
 import { QTYPE_NAMES, type QType } from '../../shared/exam';
+import { game } from '../../shared/game';
+import { BandChart } from '../components/BandChart';
+import { useEffect, useState } from 'preact/hooks';
+
+const BADGE_ICON: Record<string, string> = { first: 'flag', books: 'book', ears: 'listening', pen: 'writing', clean: 'star', target: 'target', hunter: 'radar', fire: 'flame', mock: 'trophy' };
+/** Counts up to n once on mount (skipped under reduced motion). */
+function useCount(n: number, ms = 900) {
+  const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [v, setV] = useState(still ? n : 0);
+  useEffect(() => {
+    if (still) { setV(n); return; }
+    let raf = 0; const t0 = performance.now();
+    const tick = (t: number) => { const k = Math.min(1, (t - t0) / ms); setV(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, [n]);
+  return v;
+}
+const plural = (n: number, w: string) => `${w}${n === 1 ? '' : 's'}`;
+
+function GameRow({ p }: { p: Profile }) {
+  const top = p.weak.find(w => !w.retired);
+  const g = game({ ...(p.counts ?? { reading: 0, listening: 0, drills: 0, essays: 0, speaking: 0, mocks: 0, atTarget: 0, bestRaw: 0, retired: 0, daysWeek: 0, t2Week: 0 }),
+    streak: p.streak.days, topWeak: top ? { tag: top.tag, label: tagName(top), clear: top.clear_streak } : null });
+  const xp = useCount(g.xp), pct = Math.min(1, (g.xp - g.floor) / (g.next - g.floor)), got = g.badges.filter(b => b.got).length;
+  return <section class="gamerow" aria-label="Progress and rewards">
+    <div class="lvl">
+      <div class="lvl-badge" aria-hidden="true"><Icon name="atom" size={22} /><b>{g.level}</b></div>
+      <div style="min-width:0;flex:1">
+        <p class="eyebrow">Level {g.level} · {g.title}</p>
+        <p class="xp"><span class="mono">{xp.toLocaleString()}</span> XP <span class="small muted">· {(g.next - g.xp).toLocaleString()} to level {g.level + 1}</span></p>
+        <div class="xpbar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct * 100)} aria-label="Progress to next level"><i style={{ '--p': pct } as any} /></div>
+      </div>
+    </div>
+    <div class="quests"><p class="eyebrow"><Icon name="quest" size={14} />Weekly quests</p>
+      <ul>{g.quests.map(q => <li key={q.id} class={q.have >= q.need ? 'done' : ''}>
+        <span class="qn">{q.have >= q.need && <Icon name="check" size={14} />}{q.name}</span>
+        <span class="qbar"><i style={{ '--p': q.have / q.need } as any} /></span>
+        <span class="mono small muted">{q.have}/{q.need} · +{q.xp}</span></li>)}</ul></div>
+    <div class="badges"><p class="eyebrow"><Icon name="trophy" size={14} />Badges <span class="mono">{got}/{g.badges.length}</span></p>
+      <ul>{g.badges.map(b => <li key={b.id} class={b.got ? 'got' : ''} title={`${b.name}: ${b.hint}`}>
+        <Icon name={b.got ? BADGE_ICON[b.id] : 'lock'} size={18} /><span class="sr-only">{b.name}{b.got ? '' : ' (locked)'}: {b.hint}</span></li>)}</ul></div>
+  </section>;
+}
 
 const SKILL: Record<string, { label: string; icon: string; href: string; cta: string }> = {
   reading: { label: 'Reading', icon: 'reading', href: '/reading', cta: 'Take a test' },
@@ -39,7 +82,7 @@ function todaysSet(p: Profile) {
   if (untried.length && out.length < 3) { const s = untried[0]; out.push({ label: s === 'writing' ? 'Your first Task 2 essay' : s === 'speaking' ? 'Your first cue card' : `Your first ${s} test`, href: s === 'reading' ? '/reading/r1' : s === 'listening' ? '/listening/l1' : SKILL[s].href, mins: s === 'reading' ? 60 : s === 'listening' ? 30 : s === 'writing' ? 40 : 5 }); }
   if (out.length < 3) out.push(lowest === 'writing' ? { label: 'Task 2 essay', href: '/write/2', mins: 40 } : lowest === 'speaking' ? { label: 'Cue card, 2 minutes', href: '/speaking?tab=cue&card=random', mins: 5 } : lowest === 'listening' ? { label: 'Listening Part 3 drill', href: '/listening/drill/3', mins: 8 } : { label: 'True / False / Not Given drill', href: '/reading/drill/tfng', mins: 10 });
   if (out.length < 3) out.push({ label: 'Pronunciation lab, 5 minutes', href: '/speaking?tab=lab', mins: 5 });
-  return out.slice(0, 3);
+  return out.filter((x, i) => out.findIndex(y => y.href === x.href) === i).slice(0, 3);
 }
 
 export function Desk() {
@@ -57,13 +100,13 @@ export function Desk() {
     <header class="pagehead">
       <div><p class="eyebrow">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>{hello}.</h1>
-        <p class="muted">Target band <b class="mono" style="color:var(--ink)">{p.target_band.toFixed(1)}</b>{cd && cd.days >= 0 ? <> · exam in <b class="mono" style="color:var(--ink)">{cd.days}</b> days</> : ''}. <a href="/settings">Change</a></p></div>
+        <p class="muted">Target band <b class="mono" style="color:var(--ink)">{p.target_band.toFixed(1)}</b>{cd && cd.days >= 0 ? <> · exam in <b class="mono" style="color:var(--ink)">{cd.days}</b> {plural(cd.days, 'day')}</> : ''}. <a href="/settings">Change</a></p></div>
     </header>
     {!p.verified && <div class="note-box">Verify your email to get essays and speaking answers marked. The link is in your inbox. <button class="link" onClick={() => reloadUser().then(() => location.reload())}>I've verified it</button></div>}
 
     <section class="deskstrip" aria-label="Today">
       <div><p class="eyebrow">Exam countdown</p>
-        {cd ? <><span class="big">{Math.max(0, cd.days)}</span><span class="unit">days</span><p class="sub"><span class={`badge ${cd.phase === 'Mock sprint' ? 'pen' : cd.phase === 'Drill' ? 'link' : ''}`}>{cd.phase}</span></p></>
+        {cd ? <><span class="big">{Math.max(0, cd.days)}</span><span class="unit">{plural(Math.max(0, cd.days), 'day')}</span><p class="sub"><span class={`badge ${cd.phase === 'Mock sprint' ? 'pen' : cd.phase === 'Drill' ? 'link' : ''}`}>{cd.phase}</span></p></>
           : <><span class="big" style="color:var(--rule-strong)">–</span><p class="sub"><a href="/settings">Add your exam date</a> to get a phased plan.</p></>}
       </div>
       <div><p class="eyebrow">{p.overall.label}</p><span class="big pen">{fmtBand(p.overall.band)}</span>
@@ -73,6 +116,13 @@ export function Desk() {
         <p class="sub">{p.streak.today ? 'Done for today.' : 'Practise anything to keep it.'} {p.streak.freezeUsed ? 'Weekly freeze used.' : '1 freeze left this week.'}</p></div>
       <div><p class="eyebrow">Today's set</p>
         <ul class="todo">{set.map(x => <li key={x.href}><a href={x.href}><Icon name="arrow" size={14} /><span>{x.label}</span><span class="mono small muted" style="margin-left:auto">{x.mins}m</span></a></li>)}</ul></div>
+    </section>
+
+    <GameRow p={p} />
+
+    <section class="chartsec" aria-labelledby="hist">
+      <h2 class="h-sec" id="hist"><Icon name="chart" size={18} />Band history <span class="small muted">every marked test and essay, against your target</span></h2>
+      <BandChart pts={p.history ?? []} target={p.target_band} />
     </section>
 
     <div class="cols-2">

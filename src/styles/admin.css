@@ -1,15 +1,15 @@
-.diag { border: 1px solid var(--pen); border-left-width: 4px; border-radius: var(--radius); background: var(--card); padding: 18px 20px; display: grid; gap: 8px; }
+.diag { border: 1px solid var(--bad); border-left-width: 4px; border-radius: var(--radius); background: var(--card); padding: 18px 20px; display: grid; gap: 8px; }
 .diag p { margin: 0; }
 .health { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 2fr); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); margin-bottom: 24px; }
 .hc { display: flex; gap: 10px; align-items: start; padding: 12px 14px; min-width: 0; }
 .hc + .hc { border-left: 1px solid var(--rule); }
 .hc i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none; }
-.hc.ok i { background: var(--ok); } .hc.bad i { background: var(--pen); }
+.hc.ok i { background: var(--ok); } .hc.bad i { background: var(--bad); }
 .hc b { display: block; font: 500 .72rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--graphite); }
-.hc span { font-size: .88rem; } .hc.bad span { color: var(--pen); }
+.hc span { font-size: .88rem; } .hc.bad span { color: var(--bad); }
 .hc.rows span { font-size: .75rem; color: var(--graphite); }
 .admingrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-.admingrid .card:nth-child(2), .admingrid .card:nth-child(4) { grid-column: 1 / -1; }
+.admingrid .card:nth-child(n+3) { grid-column: 1 / -1; }
 .admingrid h2 { font-size: 1.2rem; }
 .rstat { display: block; font-size: .72rem; color: var(--graphite); margin-top: 2px; }
 .limgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

@@ -89,3 +89,8 @@ export function check(raw: string, task: 'T1' | 'T2', essay: string): Result | n
 
 export const writingBand = (t1?: number, t2?: number) =>
   t1 != null && t2 != null ? roundHalf((t1 + 2 * t2) / 3) : null;
+
+/** Feedback register by prompt difficulty. Bands always follow the descriptors; only the advice changes. */
+export const levelNote = (lv: 1 | 2 | 3) => lv === 1
+  ? '\n\nThis is an easier, familiar-topic prompt. Mark it on exactly the same descriptors. Keep feedback plain and concrete, and pick upgrades a Band 5-6 writer can use straight away.'
+  : lv === 3 ? '\n\nThis is a demanding prompt on an abstract issue or dense data. Mark it on exactly the same descriptors; do not reward or excuse difficulty. Aim upgrades at Band 7-8 precision: nuance, hedging, exact data comparison.' : '';

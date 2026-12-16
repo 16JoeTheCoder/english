@@ -1,0 +1,545 @@
+{
+  "id": "r5",
+  "title": "Practice Test 5",
+  "blurb": "Mangrove forests as coastal defences, the coming of railway time and time zones, and a writer's case on the fifteen-minute city, with table, headings, people-matching and writer's-view questions.",
+  "passages": [
+    {
+      "id": "r5-p1",
+      "title": "Forests at the Edge of the Sea",
+      "subtitle": "How mangroves shield tropical coastlines from waves, storms and erosion",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Along the muddy shores of the tropics, where rivers meet the sea, grows a forest that spends half of every day partly under water. Mangroves are not a single species but a group of roughly seventy kinds of trees and shrubs that have each, independently, solved the problem of living in salt water. Some exclude salt at their roots; others absorb it and then excrete it through glands on their leaves, which can sometimes be seen glittering with crystals in the afternoon sun. For centuries, fishing communities have valued these forests for timber, firewood and the crabs and fish that shelter among their roots. Only recently, however, have engineers begun to take seriously a role that villagers had long described: mangroves are among the most effective coastal defences in the natural world."
+        },
+        {
+          "label": "B",
+          "text": "Much of that protection comes from the roots. Red mangroves, which usually occupy the seaward edge of a forest, send down arching prop roots from their trunks and lower branches, creating a tangled frame that stands above the mud like the legs of a table. Black mangroves, found further inland, take a different approach: from their shallow underground roots rise thousands of pencil-shaped shoots called pneumatophores, which poke up through the mud and allow the tree to breathe when the soil is waterlogged. To an approaching wave, both structures act as an obstacle course. Each root, trunk and branch removes a little of the water's energy through friction, and the effect accumulates rapidly. Field measurements in Vietnam and Australia have found that a band of forest a hundred metres wide can reduce the height of ordinary wind-driven waves by between a half and two-thirds, and the denser the roots near the ground, the greater the reduction."
+        },
+        {
+          "label": "C",
+          "text": "Waves, however, are not the only threat. During a tropical cyclone, strong winds and low air pressure combine to push a great dome of water towards the shore, a phenomenon known as a storm surge. Because a surge is a slow rise in sea level rather than a series of breaking waves, it is far harder to stop. Mangroves can still help, but only on a much larger scale. Computer models suggest that a surge loses somewhere between five and fifty centimetres of height for every kilometre of forest it passes through, depending on the density of the trees and the speed of the storm. A narrow fringe of trees, of the kind often left standing between farmland and the sea, may therefore do little to reduce flooding, even though it would greatly weaken everyday waves."
+        },
+        {
+          "label": "D",
+          "text": "Perhaps the most remarkable feature of mangroves is that they can build their own foundations. When the tide flows in among the roots, the water slows and drops the fine sediment it carries; when it flows out again, much of that sediment stays behind, trapped in the tangle. At the same time, fallen leaves and dead roots accumulate in the waterlogged soil, where the lack of oxygen means they decay very slowly. Together these processes can raise the forest floor by several millimetres a year, enough in many places to keep pace with rising sea levels. A concrete sea wall, by contrast, is built to a fixed height and must be raised at great expense as the ocean climbs. The mangrove's ability to grow upwards depends, though, on a steady supply of mud, and where dams upstream hold back river sediment, the forest floor may stop rising altogether."
+        },
+        {
+          "label": "E",
+          "text": "Despite these benefits, between a fifth and a third of the world's mangroves are thought to have been lost since the middle of the twentieth century. The single largest cause has been conversion to aquaculture ponds, particularly for farming shrimp, followed by rice fields, oil palm plantations and the expansion of coastal cities. The consequences can be swift. On parts of the north coast of Java, in Indonesia, the removal of mangroves for fish and shrimp ponds was followed by severe erosion; in places the shoreline has retreated by more than a kilometre, and some villages have been abandoned to the sea. Once the roots that held the mud together are gone, waves can strip away in a few years soil that took centuries to accumulate."
+        },
+        {
+          "label": "F",
+          "text": "Replanting might seem the obvious solution, and governments and charities have planted many millions of seedlings. Yet a large share of these efforts has failed. Seedlings are often pushed into open mudflats simply because that land is unclaimed, although such sites are flooded for too long each day for young trees to survive. Others are planted as a single species in neat rows, which makes for impressive photographs but a fragile forest. Many ecologists now favour a different strategy: rather than planting, they restore the conditions in which mangroves grow naturally, for instance by reopening blocked tidal channels so that seawater can flow freely. On eroding coasts, lines of permeable fences made of brushwood are sometimes built offshore to calm the waves and trap mud. Once the ground has risen high enough, floating seeds carried in by the tide settle and take root on their own. The approach is slower than planting, but the forests it produces tend to last."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r5-g1",
+          "type": "matching_info",
+          "instructions": "The passage has six paragraphs, A-F. Which paragraph contains the following information? Write the correct letter, A-F.",
+          "options": [
+            { "key": "A", "text": "Paragraph A" },
+            { "key": "B", "text": "Paragraph B" },
+            { "key": "C", "text": "Paragraph C" },
+            { "key": "D", "text": "Paragraph D" },
+            { "key": "E", "text": "Paragraph E" },
+            { "key": "F", "text": "Paragraph F" }
+          ],
+          "items": [
+            {
+              "n": 1,
+              "prompt": "an explanation of why salt can sometimes be seen on mangrove leaves",
+              "answer": ["A"],
+              "evidenceQuote": "excrete it through glands on their leaves, which can sometimes be seen glittering with crystals",
+              "explanation": "Paragraph A says some mangroves absorb salt and excrete it through glands on their leaves, which is why crystals glitter there. Paragraph B is the trap because it describes other parts of the trees, but it is about roots and waves, not salt."
+            },
+            {
+              "n": 2,
+              "prompt": "a human activity far from the coast that can stop a mangrove forest floor from rising",
+              "answer": ["D"],
+              "evidenceQuote": "where dams upstream hold back river sediment, the forest floor may stop rising altogether",
+              "explanation": "Paragraph D explains that dams upstream hold back the sediment the forest needs, so its floor may stop rising. Paragraph E also describes human damage, but that is clearance on the coast itself, not an activity far inland."
+            },
+            {
+              "n": 3,
+              "prompt": "examples of ways in which land once covered by mangroves is now used",
+              "answer": ["E"],
+              "evidenceQuote": "conversion to aquaculture ponds, particularly for farming shrimp, followed by rice fields, oil palm plantations",
+              "explanation": "Paragraph E lists shrimp ponds, rice fields, oil palm plantations and cities as what replaced mangroves. Paragraph C mentions farmland, but only as land behind a narrow fringe of trees, not as a list of replacement uses."
+            }
+          ]
+        },
+        {
+          "id": "r5-g2",
+          "type": "tfng",
+          "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+          "items": [
+            {
+              "n": 4,
+              "prompt": "Red mangroves are normally found on the side of a forest nearest the sea.",
+              "answer": ["TRUE"],
+              "evidenceQuote": "Red mangroves, which usually occupy the seaward edge of a forest",
+              "explanation": "'Usually occupy the seaward edge' means they are normally nearest the sea. Black mangroves are described as 'further inland', which might make a careless reader mix the two species up."
+            },
+            {
+              "n": 5,
+              "prompt": "Pneumatophores grow downwards from the branches of black mangroves.",
+              "answer": ["FALSE"],
+              "evidenceQuote": "from their shallow underground roots rise thousands of pencil-shaped shoots called pneumatophores",
+              "explanation": "Pneumatophores rise upwards from underground roots. Roots growing down from trunks and branches are the prop roots of red mangroves, which is the detail the statement wrongly borrows."
+            },
+            {
+              "n": 6,
+              "prompt": "Mangroves were found to reduce waves more effectively in Vietnam than in Australia.",
+              "answer": ["NOT GIVEN"],
+              "evidenceQuote": "Field measurements in Vietnam and Australia have found",
+              "explanation": "The passage reports one combined finding from measurements in both countries and never compares them. Because both countries are named, readers may assume a comparison exists, but none is given."
+            },
+            {
+              "n": 7,
+              "prompt": "A narrow strip of mangroves gives strong protection against flooding from a storm surge.",
+              "answer": ["FALSE"],
+              "evidenceQuote": "may therefore do little to reduce flooding",
+              "explanation": "A narrow fringe 'may do little to reduce flooding' from a surge. The same sentence says such a fringe greatly weakens everyday waves, which is the tempting but different point."
+            },
+            {
+              "n": 8,
+              "prompt": "Charities have generally been more successful at replanting mangroves than governments.",
+              "answer": ["NOT GIVEN"],
+              "evidenceQuote": "governments and charities have planted many millions of seedlings",
+              "explanation": "Governments and charities are mentioned together, and the passage says many efforts failed, but it never compares the success of the two groups."
+            }
+          ]
+        },
+        {
+          "id": "r5-g3",
+          "type": "summary_completion",
+          "instructions": "Complete the table below. Choose ONE WORD ONLY from the passage for each answer.",
+          "title": "How mangroves protect the coast",
+          "limit": { "words": 1 },
+          "table": {
+            "head": ["Process", "How it works", "Limitation"],
+            "rows": [
+              ["Reducing waves", "Roots, trunks and branches remove wave energy through [[9]]", "Works best where roots are dense near the ground"],
+              ["Reducing storm surge", "A surge loses 5-50 cm of height per kilometre of forest", "A narrow [[10]] of trees does little to stop flooding"],
+              ["Raising the forest floor", "Sediment is trapped, and dead leaves and roots decay slowly because of the lack of [[11]]", "Needs a steady supply of mud"]
+            ]
+          },
+          "items": [
+            {
+              "n": 9,
+              "prompt": "",
+              "answer": ["friction"],
+              "evidenceQuote": "removes a little of the water's energy through friction",
+              "explanation": "Each root, trunk and branch removes energy through friction. 'Obstacle' is tempting from 'obstacle course', but that is a comparison, not the means by which energy is removed."
+            },
+            {
+              "n": 10,
+              "prompt": "",
+              "answer": ["fringe"],
+              "evidenceQuote": "A narrow fringe of trees, of the kind often left standing between farmland and the sea",
+              "explanation": "The passage calls a thin line of trees a 'narrow fringe'. 'Band' appears in paragraph B, but there it describes a hundred-metre belt that does reduce waves, not a strip that fails against surges."
+            },
+            {
+              "n": 11,
+              "prompt": "",
+              "answer": ["oxygen"],
+              "evidenceQuote": "where the lack of oxygen means they decay very slowly",
+              "explanation": "Leaves and roots decay slowly because of the lack of oxygen in waterlogged soil. 'Sediment' is the trap: it is the other material that raises the floor, not the reason decay is slow."
+            }
+          ]
+        },
+        {
+          "id": "r5-g4",
+          "type": "sentence_completion",
+          "instructions": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "limit": { "words": 2 },
+          "items": [
+            {
+              "n": 12,
+              "prompt": "On eroding coasts, permeable fences made of ______ may be built offshore to calm waves and trap mud.",
+              "answer": ["brushwood"],
+              "evidenceQuote": "lines of permeable fences made of brushwood are sometimes built offshore",
+              "explanation": "The fences are made of brushwood. 'Concrete' is the trap: it is mentioned in paragraph D as the material of a sea wall, not of these fences."
+            },
+            {
+              "n": 13,
+              "prompt": "Rather than planting seedlings, some ecologists reopen blocked ______ so that seawater can move freely.",
+              "answer": ["tidal channels", "channels"],
+              "evidenceQuote": "by reopening blocked tidal channels so that seawater can flow freely",
+              "explanation": "Ecologists reopen blocked tidal channels to let seawater flow. 'Mudflats' is tempting because it appears in the same paragraph, but mudflats are where seedlings are wrongly planted, not what is reopened."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-p2",
+      "title": "Railway Time",
+      "subtitle": "How the trains taught the world to set its clocks by agreement rather than by the sun",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Until the middle of the nineteenth century, time was a local affair. Each town set its clocks by the sun, declaring noon at the moment the sun stood highest in the sky over that particular place. Because the Earth turns from west to east, noon arrives later the further west one travels: in Britain, Bristol's clocks ran about ten minutes behind London's, and Plymouth's about twenty. For most people this hardly mattered. A journey between the two cities by stagecoach took the better part of two days, and the few travellers who noticed the difference could simply adjust their watches on arrival."
+        },
+        {
+          "label": "B",
+          "text": "The railways made this arrangement unworkable. A train could now cover in a few hours a distance that had taken days, and timetables that listed departures in a dozen different local times confused passengers and staff alike. Worse, on single-track lines, two drivers working to clocks that disagreed by several minutes could find themselves heading towards each other on the same rails. In 1840 the Great Western Railway became the first company to run all its services on London time, and in 1847 the Railway Clearing House, the body that settled accounts between the different companies, recommended that its members do the same. Within a year or so most of them had. Towns found themselves living with two times at once, and some public clocks were fitted with a second minute hand, one showing local time and the other 'railway time'."
+        },
+        {
+          "label": "C",
+          "text": "Keeping railway time accurate required a means of distributing it. In 1852 George Airy, the Astronomer Royal, installed a master clock at the Royal Observatory in Greenwich that sent electrical pulses along the new telegraph lines, allowing stations and post offices across the country to check their clocks against Greenwich automatically. Not everyone had access to a telegraph, however, and an older trade survived alongside the new technology. For more than a century, the Belville family made a living by visiting the observatory each week, setting a pocket chronometer to the correct time and then travelling around London to sell that time to the watchmakers and businesses who subscribed. Ruth Belville, who inherited the round from her mother, continued it until 1940, long after electrical time signals had become widespread."
+        },
+        {
+          "label": "D",
+          "text": "The change did not go unopposed. Some towns objected to having London's time imposed on them, and in Exeter the cathedral clock is said to have kept local time for several years after the railway arrived. There was also a legal muddle. Because Parliament had never defined the time of day, the law continued to recognise local solar time even after almost every station and post office had abandoned it. In 1858 a court in Dorset was reportedly asked to decide whether a hearing listed for ten o'clock meant ten by the local clock or ten by the railway clock, and ruled in favour of local time. It was not until 1880 that an Act of Parliament made Greenwich Mean Time the legal standard throughout Great Britain."
+        },
+        {
+          "label": "E",
+          "text": "In North America the problem was on a far larger scale. A continent several thousand kilometres wide contained hundreds of local times, and each railway company tended to run on the time of its headquarters city or of a major station on its line. By one account, a traveller passing through Pittsburgh could choose between six different times displayed at its stations. In 1870 a school principal named Charles Dowd proposed dividing the country into zones one hour apart, measured from a meridian passing through Washington. The railways showed little interest. The scheme that was eventually adopted came from William Allen, secretary of an association of railway managers, who based the zones on meridians measured from Greenwich and drew the boundaries not as straight lines but through the towns where trains already changed crews. At noon on 18 November 1883, railway clocks across the continent were reset, an event newspapers called 'the day of two noons' because in many places the clock struck twelve twice. Remarkably, the system had no legal force: standard time was not written into federal law until 1918."
+        },
+        {
+          "label": "F",
+          "text": "Meanwhile, a Canadian railway engineer, Sandford Fleming, had begun to think in global terms. According to a story Fleming often told, the idea came after missing a train in Ireland in 1876 because a printed timetable had confused morning with evening. Fleming went on to propose dividing the world into twenty-four zones, each fifteen degrees of longitude wide, linked by a single 'cosmic time' that would be the same everywhere. In 1884, delegates from twenty-five nations met in Washington for the International Meridian Conference. They agreed that the meridian passing through Greenwich should serve as the zero line of longitude, largely because most of the world's shipping already used charts based on it. France abstained and continued to use the Paris meridian until 1911. Yet the conference stopped short of creating time zones: it recommended a 'universal day' for scientific purposes but left each nation free to set its own civil time."
+        },
+        {
+          "label": "G",
+          "text": "Adoption around the world was therefore gradual and uneven, spreading country by country over the following decades. The pattern that resulted is less tidy than Fleming imagined. India uses a single time set five and a half hours ahead of Greenwich, and China, which spans roughly five zones of longitude, has used one national time since 1949. Political borders, not meridians, now decide where most zone boundaries fall. Still, the underlying change has been profound. For most of history, people took their time from the sky above them; today almost everyone takes it from an agreed convention, and few would think of checking their watch against the sun."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r5-g5",
+          "type": "matching_headings",
+          "instructions": "The passage has seven paragraphs, A-G. Choose the correct heading for paragraphs B-F from the list of headings below. There are more headings than paragraphs.",
+          "options": [
+            { "key": "i", "text": "A continent of competing clocks" },
+            { "key": "ii", "text": "Why travellers preferred to keep solar time" },
+            { "key": "iii", "text": "One company's decision becomes the national norm" },
+            { "key": "iv", "text": "Resistance in towns and confusion in the courts" },
+            { "key": "v", "text": "Delivering the correct time by wire and by hand" },
+            { "key": "vi", "text": "A global vision that was only partly realised" },
+            { "key": "vii", "text": "The engineering of the first electric clocks" },
+            { "key": "viii", "text": "How a single world time was finally agreed" },
+            { "key": "ix", "text": "Political borders replace lines of longitude" }
+          ],
+          "items": [
+            {
+              "n": 14,
+              "prompt": "Paragraph B",
+              "answer": ["iii"],
+              "evidenceQuote": "In 1840 the Great Western Railway became the first company to run all its services on London time",
+              "explanation": "Paragraph B shows one railway adopting London time and the rest following through the Railway Clearing House. Heading ii is the trap: the paragraph mentions local time, but it is about abandoning it, not preferring it."
+            },
+            {
+              "n": 15,
+              "prompt": "Paragraph C",
+              "answer": ["v"],
+              "evidenceQuote": "sent electrical pulses along the new telegraph lines",
+              "explanation": "Paragraph C covers two ways time was distributed: telegraph signals and the Belvilles carrying a chronometer around London. Heading vii is tempting because of the master clock, but the paragraph is about sending the time, not how electric clocks were engineered."
+            },
+            {
+              "n": 16,
+              "prompt": "Paragraph D",
+              "answer": ["iv"],
+              "evidenceQuote": "The change did not go unopposed.",
+              "explanation": "Paragraph D describes towns such as Exeter resisting and a court ruling in favour of local time. Heading iii is the trap because the 1880 Act made Greenwich time standard, but that is the end of the legal muddle, not the main idea."
+            },
+            {
+              "n": 17,
+              "prompt": "Paragraph E",
+              "answer": ["i"],
+              "evidenceQuote": "A continent several thousand kilometres wide contained hundreds of local times",
+              "explanation": "Paragraph E is about North America's hundreds of local and railway times and how zones were introduced there. Heading viii is wrong because the zones were continental, not a single world time."
+            },
+            {
+              "n": 18,
+              "prompt": "Paragraph F",
+              "answer": ["vi"],
+              "evidenceQuote": "Yet the conference stopped short of creating time zones",
+              "explanation": "Fleming's worldwide zones and cosmic time were only partly adopted: the conference fixed a prime meridian but did not create zones. Heading viii is the trap, since the paragraph says nations stayed free to set their own civil time."
+            }
+          ]
+        },
+        {
+          "id": "r5-g6",
+          "type": "matching_features",
+          "instructions": "Look at the following statements and the list of people below. Match each statement with the correct person, A-E. NB There is one person you will not use.",
+          "options": [
+            { "key": "A", "text": "Charles Dowd" },
+            { "key": "B", "text": "William Allen" },
+            { "key": "C", "text": "Sandford Fleming" },
+            { "key": "D", "text": "George Airy" },
+            { "key": "E", "text": "Ruth Belville" }
+          ],
+          "items": [
+            {
+              "n": 19,
+              "prompt": "made it possible for distant clocks to be checked automatically",
+              "answer": ["D"],
+              "evidenceQuote": "allowing stations and post offices across the country to check their clocks against Greenwich automatically",
+              "explanation": "Airy's master clock sent pulses down telegraph lines so clocks could be checked automatically. Belville also supplied the time, but by hand with a chronometer, which is not automatic."
+            },
+            {
+              "n": 20,
+              "prompt": "suggested a scheme measured from a line of longitude through the nation's capital",
+              "answer": ["A"],
+              "evidenceQuote": "measured from a meridian passing through Washington",
+              "explanation": "Dowd's zones were measured from a meridian through Washington. Allen is the trap: Allen's scheme was the one adopted, but it was measured from Greenwich."
+            },
+            {
+              "n": 21,
+              "prompt": "fitted zone boundaries to the way railways already operated",
+              "answer": ["B"],
+              "evidenceQuote": "drew the boundaries not as straight lines but through the towns where trains already changed crews",
+              "explanation": "Allen drew boundaries through towns where trains already changed crews. Fleming also proposed zones, but these were defined by fifteen degrees of longitude, not by railway practice."
+            },
+            {
+              "n": 22,
+              "prompt": "kept a service running long after a newer method had become common",
+              "answer": ["E"],
+              "evidenceQuote": "continued it until 1940, long after electrical time signals had become widespread",
+              "explanation": "Ruth Belville sold the time by hand until 1940, long after electrical signals were widespread. Airy introduced the newer method, so Airy is the opposite of what the statement describes."
+            }
+          ]
+        },
+        {
+          "id": "r5-g7",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+          "limit": { "words": 3, "number": true },
+          "items": [
+            {
+              "n": 23,
+              "prompt": "What did the Belville family set to the correct time at the observatory each week?",
+              "answer": ["pocket chronometer", "a pocket chronometer", "chronometer", "a chronometer"],
+              "evidenceQuote": "setting a pocket chronometer to the correct time",
+              "explanation": "The Belvilles set a pocket chronometer at the observatory. 'Master clock' is the trap: that was Airy's clock at Greenwich, not the instrument the Belvilles carried."
+            },
+            {
+              "n": 24,
+              "prompt": "In which year did Greenwich Mean Time become the legal standard throughout Great Britain?",
+              "answer": ["1880"],
+              "evidenceQuote": "It was not until 1880 that an Act of Parliament made Greenwich Mean Time the legal standard",
+              "explanation": "The 1880 Act made Greenwich Mean Time legal. 1847 is tempting because railways were then advised to use London time, but that was a recommendation, not law."
+            },
+            {
+              "n": 25,
+              "prompt": "On what date in 1883 were railway clocks across North America reset?",
+              "answer": ["18 November", "November 18", "18th November", "November 18th"],
+              "evidenceQuote": "At noon on 18 November 1883, railway clocks across the continent were reset",
+              "explanation": "The clocks were reset at noon on 18 November 1883. 'The day of two noons' is the newspapers' name for the event, not its date, and it is too long for the limit."
+            },
+            {
+              "n": 26,
+              "prompt": "How many degrees of longitude wide was each zone in Fleming's proposal?",
+              "answer": ["15", "fifteen"],
+              "evidenceQuote": "each fifteen degrees of longitude wide",
+              "explanation": "Each of Fleming's zones was fifteen degrees wide. Twenty-four is the trap: that is the number of zones, not the width of each one."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-p3",
+      "title": "The Fifteen-Minute Question",
+      "subtitle": "Should cities be redesigned so that daily needs lie a short walk or cycle ride from home?",
+      "paragraphs": [
+        {
+          "text": "Few ideas in urban planning have travelled as fast as the 'fifteen-minute city'. The phrase, popularised by the Paris-based scientist Carlos Moreno in the mid-2010s, describes a city in which most residents can reach their daily necessities (food shops, schools, doctors, parks and, ideally, work) within a quarter of an hour on foot or by bicycle. When the mayor of Paris placed it at the centre of her re-election campaign in 2020, the idea was taken up by city governments from Melbourne to Bogota. Within a few years it had also become the target of fierce criticism, some of it thoughtful and some of it wildly misinformed. Having followed the debate closely, I have come to believe that the idea is broadly right, but that its supporters too often misunderstand where its value lies."
+        },
+        {
+          "text": "It is worth saying first that there is little genuinely new here. In 1929 the American planner Clarence Perry proposed the 'neighbourhood unit', a district built around an elementary school that every child could walk to, with shops at its corners and through-traffic diverted around its edges. And long before planners gave it a name, most of the world's cities functioned this way simply because most people had no alternative to walking. What is new is the context: a century of building around the private car has produced districts where even a loaf of bread requires a drive. The fifteen-minute city is best understood not as an invention but as an attempt to repair that damage."
+        },
+        {
+          "text": "Some critics have claimed that the concept is a scheme to confine residents to their neighbourhoods, perhaps by fining them for leaving. This fear rests on a misreading. Nothing in the proposal restricts anyone's movement; its purpose is to add options close to home, not to remove options further away. A resident who can buy groceries around the corner remains free to drive across town to a favourite market. It is true that some cities have combined neighbourhood planning with traffic controls, such as filters that stop cars cutting through residential streets, and these deserve open debate. But a measure that makes driving slightly less convenient is not the same as a ban, and conflating the two does the critics' case no favours."
+        },
+        {
+          "text": "More serious objections concern density. A grocery store, a clinic or a secondary school needs a certain number of people within reach in order to survive, and in the low-density suburbs where a large proportion of people in North America and Australia live, those numbers simply do not exist within fifteen minutes' walk. Supporters sometimes respond with optimistic maps showing new shops and services sprinkled across the suburbs, but shops do not open because a planning document says they should. Unless more homes are built, which usually means allowing apartments or terraced houses on land currently reserved for detached houses, the fifteen-minute suburb will remain a drawing rather than a place. Advocates who are unwilling to argue for greater density are, in my view, promising something they cannot deliver."
+        },
+        {
+          "text": "Work presents an even harder problem. Specialised jobs tend to cluster, because employers benefit from being near suppliers, competitors and a large pool of skilled workers. A hospital surgeon, a software engineer and a port crane operator cannot all expect to find suitable work within a quarter of an hour of the same front door, and a household with two working adults faces the problem twice over. Remote working has eased this somewhat for office employees, but it has done little for the nurses, cleaners and builders whose work cannot be done from home. To be honest about the fifteen-minute city is therefore to admit that it will reduce, but never eliminate, the need for longer journeys, which is why investment in fast public transport between neighbourhoods must accompany it."
+        },
+        {
+          "text": "There is also the question of who benefits. When a neighbourhood gains a park, a good school and a lively high street, it becomes more desirable, and rents and house prices tend to rise accordingly. The risk is that the residents who most need local services, those without cars, are pushed out to the edges of the city just as those services arrive. Several studies of new parks and tram lines have found exactly this pattern, although others have found the effect to be modest. Cities pursuing the idea should therefore pair it with protections for existing tenants, and with a commitment to begin in the neighbourhoods that are currently worst served rather than in those where improvements are easiest to deliver."
+        },
+        {
+          "text": "Finally, I would urge planners to abandon the number itself. Fifteen minutes is a fine slogan but a poor standard. Fifteen minutes for whom: a fit cyclist or a parent pushing a pram? Walking at what speed, and on which streets? A rigid target invites cities to draw circles on maps and declare success when a shop falls inside the line, regardless of whether anyone can afford to use it. A better approach would be to survey each district for what is missing and to treat the gaps as a list of priorities. Measured this way, a neighbourhood that moves from forty minutes to twenty has achieved something important, even though it has failed the test."
+        },
+        {
+          "text": "None of this amounts to a rejection of the idea. Cities that put daily life within easy reach of home are, on almost every measure we have, healthier, cleaner and more sociable than those that do not. But the fifteen-minute city should be treated as a direction of travel, not a destination, and its advocates would win more support if they spoke plainly about the costs as well as the benefits."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r5-g8",
+          "type": "ynng",
+          "instructions": "Do the following statements agree with the claims of the writer? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+          "items": [
+            {
+              "n": 27,
+              "prompt": "The fifteen-minute city is essentially a new idea in urban planning.",
+              "answer": ["NO"],
+              "evidenceQuote": "It is worth saying first that there is little genuinely new here.",
+              "explanation": "The writer says there is little genuinely new in the idea and traces it back to Perry in 1929. The writer does say the context is new, which may tempt YES, but that is about circumstances, not the idea."
+            },
+            {
+              "n": 28,
+              "prompt": "Traffic filters introduced by some cities should be accepted without discussion.",
+              "answer": ["NO"],
+              "evidenceQuote": "and these deserve open debate",
+              "explanation": "The writer says such traffic controls 'deserve open debate', the opposite of accepting them without discussion. The writer also defends the concept against critics, which might wrongly suggest approval of every measure."
+            },
+            {
+              "n": 29,
+              "prompt": "Carlos Moreno disapproves of the way Paris has put the idea into practice.",
+              "answer": ["NOT GIVEN"],
+              "evidenceQuote": "popularised by the Paris-based scientist Carlos Moreno in the mid-2010s",
+              "explanation": "Moreno is named only as the person who popularised the phrase. The writer reports the Paris campaign but says nothing about Moreno's opinion of how it was carried out."
+            },
+            {
+              "n": 30,
+              "prompt": "Supporters who avoid arguing for higher housing density are making promises that cannot be kept.",
+              "answer": ["YES"],
+              "evidenceQuote": "promising something they cannot deliver",
+              "explanation": "The writer says advocates unwilling to argue for greater density are 'promising something they cannot deliver'. The optimistic maps are mentioned too, but they illustrate the problem rather than contradict it."
+            },
+            {
+              "n": 31,
+              "prompt": "Remote working will become more common among office employees in the coming years.",
+              "answer": ["NOT GIVEN"],
+              "evidenceQuote": "Remote working has eased this somewhat for office employees",
+              "explanation": "The writer comments on what remote working has already done, not on whether it will grow. Readers may infer a trend, but no prediction is made."
+            }
+          ]
+        },
+        {
+          "id": "r5-g9",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B, C or D.",
+          "itemOptions": {
+            "32": [
+              { "key": "A", "text": "to show that the main features of the idea existed long ago." },
+              { "key": "B", "text": "to argue that schools should be at the centre of every district." },
+              { "key": "C", "text": "to criticise early planners for ignoring the private car." },
+              { "key": "D", "text": "to suggest that American cities led the way in planning." }
+            ],
+            "33": [
+              { "key": "A", "text": "It is partly justified by the use of traffic filters." },
+              { "key": "B", "text": "It is based on a misunderstanding of what the idea involves." },
+              { "key": "C", "text": "It has been supported by evidence from several cities." },
+              { "key": "D", "text": "It is the most thoughtful objection to the idea." }
+            ]
+          },
+          "items": [
+            {
+              "n": 32,
+              "prompt": "The writer mentions Clarence Perry's 'neighbourhood unit' in order",
+              "answer": ["A"],
+              "evidenceQuote": "It is worth saying first that there is little genuinely new here. In 1929 the American planner Clarence Perry proposed",
+              "explanation": "Perry's 1929 plan is given as evidence that there is little new in the idea. Option D is tempting because Perry was American, but the writer makes no claim that America led the way."
+            },
+            {
+              "n": 33,
+              "prompt": "What does the writer say about the claim that the concept aims to confine residents?",
+              "answer": ["B"],
+              "evidenceQuote": "This fear rests on a misreading.",
+              "explanation": "The writer says the fear 'rests on a misreading'. Option A is the trap: filters are mentioned, but the writer insists that making driving less convenient is not the same as a ban."
+            }
+          ]
+        },
+        {
+          "id": "r5-g10",
+          "type": "sentence_endings",
+          "instructions": "Complete each sentence with the correct ending, A-F, below.",
+          "options": [
+            { "key": "A", "text": "cannot survive without enough people living nearby." },
+            { "key": "B", "text": "gain from being located close to one another." },
+            { "key": "C", "text": "can make an area more expensive to live in." },
+            { "key": "D", "text": "should first be made in the wealthiest districts." },
+            { "key": "E", "text": "have been unaffected by remote working." },
+            { "key": "F", "text": "appear wherever planning documents say they should." }
+          ],
+          "items": [
+            {
+              "n": 34,
+              "prompt": "Grocery stores, clinics and secondary schools",
+              "answer": ["A"],
+              "evidenceQuote": "needs a certain number of people within reach in order to survive",
+              "explanation": "These services need enough people within reach to survive. Ending F is the trap: the writer says the opposite, that shops do not open because a planning document says they should."
+            },
+            {
+              "n": 35,
+              "prompt": "Employers offering specialised jobs",
+              "answer": ["B"],
+              "evidenceQuote": "employers benefit from being near suppliers, competitors and a large pool of skilled workers",
+              "explanation": "Specialised employers cluster because they benefit from being near suppliers, competitors and skilled workers. Ending E is tempting, but the passage says remote working has eased the problem for office employees."
+            },
+            {
+              "n": 36,
+              "prompt": "Improvements such as new parks and good schools",
+              "answer": ["C"],
+              "evidenceQuote": "rents and house prices tend to rise accordingly",
+              "explanation": "A neighbourhood gaining such improvements becomes more desirable, so rents and prices rise. Ending D reverses the writer's advice, which is to begin in the worst-served neighbourhoods."
+            }
+          ]
+        },
+        {
+          "id": "r5-g11",
+          "type": "mcq_multi",
+          "instructions": "Choose TWO letters, A-E. Which TWO recommendations does the writer make to cities adopting the idea?",
+          "pick": 2,
+          "options": [
+            { "key": "A", "text": "Start in the neighbourhoods where change is easiest to achieve." },
+            { "key": "B", "text": "Combine local planning with fast public transport between districts." },
+            { "key": "C", "text": "Replace a fixed time target with a survey of what each district lacks." },
+            { "key": "D", "text": "Ban cars from residential streets." },
+            { "key": "E", "text": "Offer incentives for employers to move to the suburbs." }
+          ],
+          "items": [
+            {
+              "n": 37,
+              "prompt": "Which TWO recommendations does the writer make to cities adopting the idea?",
+              "answer": ["B"],
+              "evidenceQuote": "investment in fast public transport between neighbourhoods must accompany it",
+              "explanation": "The writer says fast public transport between neighbourhoods must accompany the idea. Option A is the trap: the writer recommends starting in the worst-served areas, not the easiest ones."
+            },
+            {
+              "n": 38,
+              "prompt": "Which TWO recommendations does the writer make to cities adopting the idea?",
+              "answer": ["C"],
+              "evidenceQuote": "A better approach would be to survey each district for what is missing",
+              "explanation": "The writer urges planners to abandon the number and survey each district for what is missing. Option D is wrong because the writer stresses that the idea involves no bans."
+            }
+          ]
+        },
+        {
+          "id": "r5-g12",
+          "type": "summary_completion",
+          "instructions": "Complete the summary below. Choose NO MORE THAN THREE WORDS from the passage for each answer.",
+          "title": "The writer's conclusion",
+          "limit": { "words": 3 },
+          "template": "The writer believes that fifteen minutes works well as a [[39]] but is a poor standard, because a rigid target encourages cities to draw circles on maps and claim success. A district that cuts travel times from forty minutes to twenty has achieved something worthwhile even if it fails the test. Overall, the idea should be seen as a [[40]] rather than a final destination.",
+          "items": [
+            {
+              "n": 39,
+              "prompt": "",
+              "answer": ["slogan", "fine slogan"],
+              "evidenceQuote": "Fifteen minutes is a fine slogan but a poor standard.",
+              "explanation": "The writer calls fifteen minutes 'a fine slogan but a poor standard'. 'Target' is tempting, but the writer uses 'rigid target' critically, as the thing to avoid."
+            },
+            {
+              "n": 40,
+              "prompt": "",
+              "answer": ["direction of travel", "direction"],
+              "evidenceQuote": "should be treated as a direction of travel, not a destination",
+              "explanation": "The idea should be treated as a direction of travel, not a destination. 'Destination' itself is the trap, because the summary already contrasts the answer with a final destination."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

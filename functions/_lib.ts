@@ -110,13 +110,14 @@ const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u));
 const unb64 = (s: string) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const masterKey = (env: Env) => crypto.subtle.importKey('raw', unb64(env.MASTER_KEY), 'AES-GCM', false, ['encrypt', 'decrypt']);
 
-export async function saveKey(env: Env, key: string) {
+export type KeyName = 'nvidia_key' | 'opencode_key';
+export async function saveKey(env: Env, key: string, name: KeyName = 'nvidia_key') {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await masterKey(env), new TextEncoder().encode(key)));
-  await setSetting(env, 'nvidia_key', { iv: b64(iv), ct: b64(ct), last4: key.slice(-4), at: now() });
+  await setSetting(env, name, { iv: b64(iv), ct: b64(ct), last4: key.slice(-4), at: now() });
 }
-export async function loadKey(env: Env): Promise<string | null> {
-  const s = await getSetting<{ iv: string; ct: string } | null>(env, 'nvidia_key', null);
+export async function loadKey(env: Env, name: KeyName = 'nvidia_key'): Promise<string | null> {
+  const s = await getSetting<{ iv: string; ct: string } | null>(env, name, null);
   if (!s) return null;
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(s.iv) }, await masterKey(env), unb64(s.ct));
   return new TextDecoder().decode(pt);
@@ -129,6 +130,18 @@ export const DEFAULT_ROUTES: Route[] = [
   { id: 'thinkingmachines/inkling-2-small', on: true },
   { id: WORKERS_AI, on: true },
 ];
+// ---- Upstream providers: route ids starting "opencode/" go to OpenCode Zen, everything else (except Workers AI) to NVIDIA ----
+export const NVIDIA_BASE = 'https://integrate.api.nvidia.com/v1';
+export const OPENCODE_BASE = 'https://opencode.ai/inference/openai/v1';
+export const OPENCODE_MODELS = 'https://opencode.ai/inference/v1/models';
+export const isOpenCode = (id: string) => id.startsWith('opencode/');
+/** Resolve a route to its chat endpoint, key and model name. Keys are cached per call site via the passed map. */
+export async function upstream(env: Env, id: string, cache: Map<string, string | null> = new Map()) {
+  const oc = isOpenCode(id), name: KeyName = oc ? 'opencode_key' : 'nvidia_key';
+  if (!cache.has(name)) cache.set(name, await loadKey(env, name).catch(() => null));
+  const base = oc ? await getSetting<string>(env, 'opencode_base', OPENCODE_BASE) : NVIDIA_BASE;
+  return { url: `${base.replace(/\/$/, '')}/chat/completions`, key: cache.get(name)!, model: oc ? id.slice(9) : id, label: oc ? 'OpenCode' : 'NVIDIA' };
+}
 export type Limits = { free: number; pro: number; global: number; tts: number };
 export const DEFAULT_LIMITS: Limits = { free: 5, pro: 25, global: 150, tts: 400 };
 /** Older settings stored { perUser, global }; read either shape. */
@@ -213,7 +226,7 @@ export async function touchWeak(env: Env, uid: string, skill: string, tallies: {
 // ---- Non-streaming call through the grader chain (speaking upgrades, admin tests) ----
 export async function complete(env: Env, messages: { role: string; content: string }[], maxTokens = 3000): Promise<{ text: string; route: string } | null> {
   const routes = (await getSetting<Route[]>(env, 'routes', DEFAULT_ROUTES)).filter(r => r.on);
-  const key = await loadKey(env).catch(() => null);
+  const keys = new Map<string, string | null>();
   for (const r of routes) {
     const t0 = now();
     try {
@@ -222,11 +235,12 @@ export async function complete(env: Env, messages: { role: string; content: stri
         const res: any = await env.AI.run('@cf/openai/gpt-oss-120b' as any, { messages, max_tokens: maxTokens, temperature: 0.4 } as any);
         text = res?.response ?? res?.choices?.[0]?.message?.content ?? res?.output?.flatMap?.((o: any) => o?.content || []).map((c: any) => c?.text || '').join('') ?? '';
       } else {
-        if (!key) throw new Error('no NVIDIA key set in /admin');
+        const u = await upstream(env, r.id, keys);
+        if (!u.key) throw new Error(`no ${u.label} key set in /admin`);
         const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 45_000);
-        const up = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', { method: 'POST', signal: ctl.signal,
-          headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ model: r.id, messages, temperature: 0.4, max_tokens: maxTokens }) });
+        const up = await fetch(u.url, { method: 'POST', signal: ctl.signal,
+          headers: { authorization: `Bearer ${u.key}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ model: u.model, messages, temperature: 0.4, max_tokens: maxTokens }) });
         clearTimeout(timer);
         if (!up.ok) throw new Error(`HTTP ${up.status}`);
         text = (await up.json<any>())?.choices?.[0]?.message?.content || '';

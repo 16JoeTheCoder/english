@@ -1,28 +1,31 @@
-# Bandmate design
+# Bandmate design (v3: highlighter)
 
-Idea: a marked script on an examiner's desk. Paper, ink, one red pen. Nothing glows.
+Idea: a study desk under warm light. Paper and ink, with one yellow highlighter for what matters.
 
-Colour: paper #F4F1EA, card #FBFAF6, ink #17181B, graphite #5B5E66, rule #DAD5C8.
-Red pen #B3261E is for marks, bands and the one thing to look at. Green #2E6B4E for fixes.
-Criteria each own a colour, used only on underlines and tabs: TR red, CC amber #B7791F, LR green, GRA navy #1F3A5F.
-No gradients, no glass, no purple, no shadows deeper than a 1px rule.
+Palette: paper #F4F1EA, card #FBFAF6, ink #17181B, graphite #5B5E66, rule #DAD5C8.
+Accent: highlighter #FFCF33 as a fill (buttons, meters, streak), gold ink #8A6200 for accent text on paper.
+Night Desk: paper #121316, accent #FFD43B for fills and text.
+Wrong answers and errors use red #B3261E (--bad), never the accent. Fixes use green #2E6B4E.
+Criteria: TR burnt orange #C2410C, CC amber, LR green, GRA navy. Only on underlines, tabs and chart lines.
+Background: soft radial glows (yellow top right, mint bottom left) and a faint dot grid. No purple or blue gradients.
 
-Type: Fraunces (headings, band numbers), Source Serif 4 (essays and prompts, reading text),
-IBM Plex Sans (interface), IBM Plex Mono (timers, counts, bands in tables, labels in caps).
-Essays are always set in the serif at 1.05rem+ with 1.8 line height on ruled paper.
+Type: Fraunces (display, band numbers), Source Serif 4 (essays, passages),
+IBM Plex Sans (interface), IBM Plex Mono (timers, counts, labels in caps).
 
-Layout: left-aligned, asymmetric grids (7/5). No centred hero, no three-card rows.
-Max width 1200px. Cards are flat paper with a 1px rule and 6px radius.
+Grid: content width min(1180px, 100% - 2 x gutter), gutter clamp(18px, 4.5vw, 72px), so pages never touch the rail or the edge.
+Landing is wider (1320px), 12 columns, left-aligned, asymmetric (7/5 and 5/7). No centred hero with three icon cards.
 
-Motion: GSAP + Lenis only on the home scroll scene (underlines draw, the band is stamped).
-Everywhere else, 150-250ms on transform/opacity/colour with ease cubic-bezier(.2,.7,.2,1).
-View Transitions between pages. Never transition: all. Reduced motion turns it all off.
+Motion: Lenis smooth scroll and GSAP ScrollTrigger on the landing only (loaded on demand).
+Desk: count-ups, chart line draw-in and XP bar fill on first paint (GSAP, under 900ms).
+Elsewhere 150-250ms on transform, opacity and colour. Never transition: all. Reduced motion turns it all off.
+Pinned scenes must fit inside 100svh at 1440x900 and 390x844.
 
-Feedback: notes are underlines in the criterion colour with a superscript number,
-never highlights or pop-ups that cover text. Click or Enter opens the note beside it.
+Landing section map: 1 hero (marked essay sheet + live band stamp) / 2 marquee of task types /
+3 four skills / 4 pinned marking scene / 5 science of the band (lab bench diagrams) /
+6 the desk preview (chart, XP, quests) / 7 install as an app / 8 price / 9 FAQ / 10 footer.
 
-Copy: plain, second person, examiner's tone. No "AI", no "magic", no emoji, no lorem.
-Errors say what happened and what to do next.
+Mobile (860px and below): single column; signed-in pages get a bottom bar with four tabs and Search;
+44px touch targets; safe-area padding. Installable PWA (manifest, icons, lean service worker, no API caching).
 
-Mobile (860px and below): single column, write/prompt tabs, criteria 2x2, 44px touch targets.
+Copy: plain, second person, examiner's tone. No "AI magic", no emoji, no lorem. Keep "IELTS" out of the name and logo.
 Audit at 1440x900 and 390x844 before shipping.

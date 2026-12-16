@@ -1,0 +1,731 @@
+{
+  "id": "r4",
+  "title": "Practice Test 4",
+  "blurb": "Three original Academic Reading passages on floating solar farms, the lenses that transformed lighthouses and whether boredom helps creativity, with 40 questions across all the main question types.",
+  "passages": [
+    {
+      "id": "r4-p1",
+      "title": "Power on the Water",
+      "subtitle": "Why solar panels are moving from fields onto reservoirs",
+      "paragraphs": [
+        {
+          "text": "When engineers first proposed covering the surface of a drinking-water reservoir with solar panels, the idea was greeted with suspicion by water companies. Reservoirs are carefully protected sites, and the thought of placing thousands of electrical components on top of the public water supply seemed, to many managers, an unnecessary risk. Two decades later, floating solar, sometimes known by the shorter name 'floatovoltaics', has become one of the fastest-growing branches of the renewable energy industry. Installations now operate on reservoirs, flooded quarries and irrigation ponds on every inhabited continent, and the largest single arrays cover several hundred hectares."
+        },
+        {
+          "text": "The basic appeal is easy to understand. A conventional solar farm needs a great deal of flat land, and in densely populated regions that land is expensive and often more valuable for farming or housing. Water bodies created by people, by contrast, already exist and are rarely used for anything other than storage. Placing panels on them avoids the competition for land altogether. In some countries, where suitable ground near cities has almost entirely been built on, a reservoir may be the only large open surface within reach of the grid."
+        },
+        {
+          "text": "There is also a technical advantage that surprised early investors. Solar cells become less efficient as they heat up, losing roughly half a percentage point of output for every degree above 25 degrees Celsius. Water keeps the panels cooler than they would be on dry ground, particularly on still summer afternoons when land-based arrays can become hot enough to burn the skin. Measurements at test sites have suggested gains in annual output of between 5 and 10 per cent compared with identical panels on nearby land, although the size of the benefit depends heavily on climate and on how closely the panels sit to the water's surface."
+        },
+        {
+          "text": "The structure itself is fairly simple. Panels are mounted on rows of hollow floats, usually made from high-density polyethylene, a plastic chosen because it resists ultraviolet light and does not release harmful substances into the water. The floats are linked together into large rafts, which are held in place by cables attached either to anchors on the reservoir bed or to the banks. This mooring system is the most demanding part of the design, because it must cope with changes in water level that can exceed ten metres between a wet winter and a dry summer, as well as with wind pushing against the tilted panels. Electricity is carried to shore through cables that float on the surface or run along the bottom."
+        },
+        {
+          "text": "The benefits extend to the water itself. By shading part of the surface, the panels reduce evaporation, an important consideration in hot, dry regions where reservoirs can lose a significant share of their stored water to the air each year. Shade also limits the growth of algae, which thrive in warm, sunlit water and can block filters and give drinking water an unpleasant taste. Several water companies now describe reduced treatment costs as a welcome side effect of their arrays."
+        },
+        {
+          "text": "Not everyone is convinced that the environmental picture is entirely positive. Ecologists point out that reservoirs, although artificial, often become important habitats for fish, insects and waterbirds, and that covering large areas of them changes the amount of light and oxygen reaching the water below. Lower light levels can reduce the growth of the tiny plants at the base of the food chain, and some researchers fear that heavily covered reservoirs could see oxygen fall to levels harmful to fish. Most current guidance therefore recommends that panels cover no more than about half of any water body, and many operators choose a much smaller fraction. Long-term studies are still few, and the effects appear to vary from one site to another."
+        },
+        {
+          "text": "Cost has been another obstacle. The floats and the anchoring equipment make floating systems more expensive to build than ground-mounted farms of the same size, and maintenance workers need boats rather than vans to reach damaged panels. However, the gap has narrowed steadily as manufacturers have increased production, and the cheaper land and higher output can make up for the extra spending over the life of a project."
+        },
+        {
+          "text": "A newer idea is to pair floating panels with hydroelectric dams. Because a dam already has a connection to the electricity grid, panels on its reservoir can share the same transmission lines, saving one of the largest costs of a new solar project. The two sources also complement each other: on sunny days, solar power can meet demand while water is held back behind the dam, and that stored water can then be released to generate electricity at night or during cloudy weather. Supporters argue that if even a small proportion of the world's hydropower reservoirs were partly covered, the result would be a significant addition to global solar capacity. Whether that potential is realised will depend as much on regulators and water managers as on engineers."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r4-p1-tfng",
+          "type": "tfng",
+          "instructions": "Do the following statements agree with the information given in the passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+          "items": [
+            {
+              "n": 1,
+              "prompt": "Water companies were initially doubtful about placing solar panels on reservoirs.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "the idea was greeted with suspicion by water companies",
+              "explanation": "The idea was 'greeted with suspicion by water companies', which matches 'initially doubtful'. Do not be misled by the later growth of the industry: the statement is about the first reaction, not the present."
+            },
+            {
+              "n": 2,
+              "prompt": "The largest floating solar installations are located in Asia.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "the largest single arrays cover several hundred hectares",
+              "explanation": "The passage gives the size of the largest arrays but never says where they are. 'Every inhabited continent' tempts a guess, but no continent is named as home to the biggest ones."
+            },
+            {
+              "n": 3,
+              "prompt": "Solar panels produce less electricity as their temperature rises.",
+              "answer": [
+                "TRUE"
+              ],
+              "evidenceQuote": "Solar cells become less efficient as they heat up",
+              "explanation": "Cells 'become less efficient as they heat up', losing output for every degree above 25 degrees Celsius. The 5 to 10 per cent gain on water may tempt you to think heat helps, but that gain comes from water keeping panels cooler."
+            },
+            {
+              "n": 4,
+              "prompt": "Placing panels on water increases their output by the same amount wherever they are installed.",
+              "answer": [
+                "FALSE"
+              ],
+              "evidenceQuote": "the size of the benefit depends heavily on climate",
+              "explanation": "The benefit 'depends heavily on climate' and on how close panels sit to the water, so it is not the same everywhere. The 5 to 10 per cent range is tempting, but a range itself shows the gain varies."
+            },
+            {
+              "n": 5,
+              "prompt": "The plastic used for the floats was originally developed for the water industry.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "a plastic chosen because it resists ultraviolet light",
+              "explanation": "The passage explains why polyethylene was chosen (it resists ultraviolet light and is safe in water) but says nothing about who first developed it or for what purpose."
+            },
+            {
+              "n": 6,
+              "prompt": "Experts generally advise that panels should cover most of a reservoir's surface.",
+              "answer": [
+                "FALSE"
+              ],
+              "evidenceQuote": "recommends that panels cover no more than about half of any water body",
+              "explanation": "Guidance recommends 'no more than about half', and many operators cover much less, which contradicts 'most'. The benefits to evaporation and algae might suggest more cover is better, but the guidance limits it."
+            }
+          ]
+        },
+        {
+          "id": "r4-p1-summary",
+          "type": "summary_completion",
+          "title": "How floating arrays are built and what they do for the water",
+          "instructions": "Complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "limit": {
+            "words": 2
+          },
+          "template": "The panels are mounted on [[7]] made from a long-lasting plastic, and these are joined to form large rafts. The rafts are kept in position by a [[8]], which is the hardest part of the design to get right because it must allow for big seasonal changes in [[9]] as well as the force of the wind. Once in place, the panels shade the water, which reduces evaporation and slows the growth of [[10]] that could otherwise block filters and spoil the taste of drinking water.",
+          "items": [
+            {
+              "n": 7,
+              "prompt": "",
+              "answer": [
+                "hollow floats",
+                "floats"
+              ],
+              "evidenceQuote": "Panels are mounted on rows of hollow floats",
+              "explanation": "Panels sit on 'hollow floats' made of polyethylene. 'Rafts' is the trap: the floats are linked together into rafts, so rafts are what the floats form, not what the panels are mounted on."
+            },
+            {
+              "n": 8,
+              "prompt": "",
+              "answer": [
+                "mooring system"
+              ],
+              "evidenceQuote": "This mooring system is the most demanding part of the design",
+              "explanation": "The 'mooring system' is described as 'the most demanding part of the design' (the summary's 'hardest part'). 'Anchors' and 'cables' are parts of it, but neither is called the most demanding element."
+            },
+            {
+              "n": 9,
+              "prompt": "",
+              "answer": [
+                "water level",
+                "water levels"
+              ],
+              "evidenceQuote": "it must cope with changes in water level",
+              "explanation": "The mooring must cope with 'changes in water level' of up to ten metres between seasons. 'Wind' is mentioned in the same sentence but is already covered by the summary's 'force of the wind'."
+            },
+            {
+              "n": 10,
+              "prompt": "",
+              "answer": [
+                "algae"
+              ],
+              "evidenceQuote": "Shade also limits the growth of algae",
+              "explanation": "Shade 'limits the growth of algae', which block filters and spoil the taste of water. 'Tiny plants' appears later in a different context (light reaching the food chain) and is not what causes taste problems."
+            }
+          ]
+        },
+        {
+          "id": "r4-p1-short",
+          "type": "short_answer",
+          "instructions": "Answer the questions below. Choose NO MORE THAN THREE WORDS AND/OR A NUMBER from the passage for each answer.",
+          "limit": {
+            "words": 3,
+            "number": true
+          },
+          "items": [
+            {
+              "n": 11,
+              "prompt": "What do some researchers fear could fall to dangerous levels in reservoirs with heavy panel cover?",
+              "answer": [
+                "oxygen",
+                "oxygen levels"
+              ],
+              "evidenceQuote": "some researchers fear that heavily covered reservoirs could see oxygen fall to levels harmful to fish",
+              "explanation": "Researchers fear oxygen could fall to levels harmful to fish. 'Light' is the trap: lower light is mentioned, but as a known effect on tiny plants, not as the fear about harmful levels."
+            },
+            {
+              "n": 12,
+              "prompt": "What do maintenance workers need to reach damaged panels on a floating array?",
+              "answer": [
+                "boats"
+              ],
+              "evidenceQuote": "maintenance workers need boats rather than vans",
+              "explanation": "Workers 'need boats rather than vans'. Vans are what land-based farms use, so 'vans' is the opposite of the answer."
+            },
+            {
+              "n": 13,
+              "prompt": "What existing equipment can floating panels on a hydroelectric reservoir share with the dam?",
+              "answer": [
+                "transmission lines",
+                "the transmission lines"
+              ],
+              "evidenceQuote": "panels on its reservoir can share the same transmission lines",
+              "explanation": "Panels can 'share the same transmission lines', saving a major cost. 'Stored water' is linked to the dam too, but it is used to generate power at night, not shared with the panels."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-p2",
+      "title": "The Glass That Lit the Coast",
+      "subtitle": "How a road engineer's lens transformed lighthouses, and the keepers who tended it",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "For most of history, a lighthouse was little more than a fire on a hill. Wood or coal burned in open braziers on top of towers, and the light they produced was weak, smoky and, on wet nights, often invisible from the sea. By the late eighteenth century, oil lamps had replaced open flames in many places, and engineers had begun to place curved metal mirrors behind them to throw the light outward. These reflectors were an improvement, but they had serious limitations. The silvered surfaces tarnished quickly, demanded constant polishing, and even when perfectly clean absorbed a large share of the light that struck them. Much of the remainder escaped upward into the sky or downward into the tower, where it was of no use to a ship's navigator."
+        },
+        {
+          "label": "B",
+          "text": "The solution came from an unexpected direction. Augustin Fresnel, a French engineer who spent his working days building roads, had become absorbed in the study of light in his spare time, and his experiments convinced him that light behaved as a wave. In 1822 he presented a design for a lighthouse lens that rested on this understanding. A conventional lens large enough to gather the light of a lamp would have been impossibly thick and heavy, and the glass would have absorbed much of the light passing through it. Fresnel's insight was that only the curved surface of a lens actually bends light; the glass behind it merely adds weight. He therefore divided the lens into a series of thin concentric rings, each shaped to bend light by the right amount, so that the whole arrangement acted like a single enormous lens while using a fraction of the glass."
+        },
+        {
+          "label": "C",
+          "text": "The finished apparatus was a beehive-shaped structure of glass prisms set in a brass frame, with the lamp at its centre. In the middle sat a convex panel known as the bull's-eye, surrounded by rings of refracting prisms that bent the light into a horizontal beam. Above and below these, Fresnel added rings of reflecting prisms, which caught light that would otherwise have been lost to the sky and the floor and turned it outward as well. The result was startling. A lens installed at the Cordouan lighthouse at the mouth of the Gironde in 1823 could be seen far beyond the range of any mirror, while burning less oil than the old system."
+        },
+        {
+          "label": "D",
+          "text": "Lenses were soon manufactured in standard sizes known as 'orders'. A first-order lens, the largest in common use, stood taller than a person and was reserved for major coastal lights, while the smaller sixth-order lenses served harbours and rivers. Making them required glass of exceptional purity and grinding of great precision, and for decades only a handful of workshops, most of them in France, could produce them. Each lens was effectively a handmade object, and its prisms were often numbered so that they could be reassembled correctly if the lens had to be moved. Fresnel himself did not live to see the spread of his invention; he died of tuberculosis in 1827, aged only thirty-nine."
+        },
+        {
+          "label": "E",
+          "text": "A lens alone could not tell sailors which lighthouse they were looking at. To make each light recognisable, engineers mounted lenses on rotating bases so that the beam swept across the sea, appearing to an observer as a flash. By varying the number of panels and the speed of rotation, each station could be given its own pattern of flashes, its 'characteristic', which was printed on charts. The rotation was driven by a clockwork mechanism powered by a falling weight, which had to be wound by hand every few hours through the night. Later in the century, many heavy lenses were floated on a bath of mercury, which reduced friction so much that a lens weighing several tonnes could be turned by the push of a finger."
+        },
+        {
+          "label": "F",
+          "text": "Keeping these lights working was the job of the lighthouse keeper, and it was more demanding than the romantic image of a solitary figure gazing out to sea suggests. The wick of the lamp had to be trimmed regularly to prevent smoke, which would blacken the glass. Each morning the lens was cleaned with soft cloths, and curtains were drawn around the lantern during the day, because sunlight passing through the lens could be concentrated strongly enough to start a fire or damage the lamp. Logbooks recorded the hours of lighting, the weather and the consumption of oil, and inspectors could arrive without warning to check that standards were kept."
+        },
+        {
+          "label": "G",
+          "text": "Over the twentieth century, electric lamps replaced oil, and automatic equipment gradually made resident keepers unnecessary. Modern lighthouses often rely on small optics made of plastic and lit by LEDs, which are cheap to run and need little maintenance. Many of the old glass lenses were removed; some were broken up or sold, while others found their way into museums. Opinions differ about what should happen to those that remain. The maritime historian Clara Voss argues that a lens belongs in the tower it was made for, since 'separated from its lighthouse it becomes a beautiful ornament rather than a working instrument'. The conservator Martin Ebdon takes a more practical view, noting that towers are often damp and difficult to reach, and that museum conditions are far kinder to fragile brass and glass. Dougal Reid, who served as a keeper for twenty-two years, is less concerned with location than with understanding: what matters, he says, is that visitors learn how much human labour once lay behind every beam."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r4-p2-headings",
+          "type": "matching_headings",
+          "instructions": "The passage has seven paragraphs, A-G. Choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs, so you will not use them all.",
+          "options": [
+            {
+              "key": "i",
+              "text": "Giving each light a pattern of its own"
+            },
+            {
+              "key": "ii",
+              "text": "Rival inventors and their competing designs"
+            },
+            {
+              "key": "iii",
+              "text": "Why mirrors were never good enough"
+            },
+            {
+              "key": "iv",
+              "text": "The unseen work of tending the light"
+            },
+            {
+              "key": "v",
+              "text": "A new technology and a debate about the old one"
+            },
+            {
+              "key": "vi",
+              "text": "The shipwrecks that forced governments to act"
+            },
+            {
+              "key": "vii",
+              "text": "Removing the glass that does no work"
+            },
+            {
+              "key": "viii",
+              "text": "Inside the finished lens"
+            },
+            {
+              "key": "ix",
+              "text": "Precision craftsmanship in standard sizes"
+            },
+            {
+              "key": "x",
+              "text": "The rising cost of lighthouse fuel"
+            }
+          ],
+          "items": [
+            {
+              "n": 14,
+              "prompt": "Paragraph A",
+              "answer": [
+                "iii"
+              ],
+              "evidenceQuote": "These reflectors were an improvement, but they had serious limitations",
+              "explanation": "Paragraph A explains how earlier lamps and mirrors wasted light. Heading x is tempting because oil is mentioned, but the paragraph is about the mirrors' weaknesses, not fuel prices."
+            },
+            {
+              "n": 15,
+              "prompt": "Paragraph B",
+              "answer": [
+                "vii"
+              ],
+              "evidenceQuote": "only the curved surface of a lens actually bends light; the glass behind it merely adds weight",
+              "explanation": "Fresnel cut away the glass that only added weight, leaving thin rings (vii). Heading viii is tempting, but B describes the principle; the finished apparatus is described in C."
+            },
+            {
+              "n": 16,
+              "prompt": "Paragraph C",
+              "answer": [
+                "viii"
+              ],
+              "evidenceQuote": "The finished apparatus was a beehive-shaped structure of glass prisms set in a brass frame",
+              "explanation": "C describes the parts of the finished lens and how they work together (viii). Heading vii fits B, which gives the idea behind the design rather than its layout."
+            },
+            {
+              "n": 17,
+              "prompt": "Paragraph D",
+              "answer": [
+                "ix"
+              ],
+              "evidenceQuote": "Making them required glass of exceptional purity and grinding of great precision",
+              "explanation": "D covers the standard 'orders' and the precise handwork needed to make lenses (ix). Fresnel's death is mentioned at the end, but no rival inventors appear, so heading ii does not fit."
+            },
+            {
+              "n": 18,
+              "prompt": "Paragraph E",
+              "answer": [
+                "i"
+              ],
+              "evidenceQuote": "each station could be given its own pattern of flashes",
+              "explanation": "E explains how rotation gave every lighthouse its own 'characteristic' (i). The keeper winding the clockwork is mentioned, but the paragraph's focus is identifying lights, not keepers' duties (iv)."
+            },
+            {
+              "n": 19,
+              "prompt": "Paragraph F",
+              "answer": [
+                "iv"
+              ],
+              "evidenceQuote": "it was more demanding than the romantic image of a solitary figure gazing out to sea suggests",
+              "explanation": "F lists the keeper's daily tasks behind the light (iv). Heading i is the trap because E also mentions winding by hand, but F is wholly about routine care."
+            },
+            {
+              "n": 20,
+              "prompt": "Paragraph G",
+              "answer": [
+                "v"
+              ],
+              "evidenceQuote": "Opinions differ about what should happen to those that remain",
+              "explanation": "G covers modern LED optics and the disagreement about old lenses (v). Heading iv is tempting because a former keeper speaks, but he is part of the debate, not a description of the job."
+            }
+          ]
+        },
+        {
+          "id": "r4-p2-features",
+          "type": "matching_features",
+          "instructions": "Look at the following statements and the list of people below. Match each statement with the correct person, A-C. NB You may use any letter more than once.",
+          "options": [
+            {
+              "key": "A",
+              "text": "Clara Voss"
+            },
+            {
+              "key": "B",
+              "text": "Martin Ebdon"
+            },
+            {
+              "key": "C",
+              "text": "Dougal Reid"
+            }
+          ],
+          "items": [
+            {
+              "n": 21,
+              "prompt": "Taking a lens out of its tower changes what kind of object it is.",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "separated from its lighthouse it becomes a beautiful ornament rather than a working instrument",
+              "explanation": "Voss says a removed lens becomes an ornament rather than an instrument. Ebdon also discusses where lenses should be, but he argues about their physical safety, not what they become."
+            },
+            {
+              "n": 22,
+              "prompt": "The original setting of an old lens may put it at risk of damage.",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "towers are often damp and difficult to reach",
+              "explanation": "Ebdon notes that towers are damp and hard to reach and that museums are kinder to brass and glass. Voss is the trap: she also mentions the tower, but she wants the lens to stay there."
+            },
+            {
+              "n": 23,
+              "prompt": "The public should be made aware of the effort that once kept lighthouses running.",
+              "answer": [
+                "C"
+              ],
+              "evidenceQuote": "visitors learn how much human labour once lay behind every beam",
+              "explanation": "Reid wants visitors to learn about the 'human labour' behind every beam. He says he is less concerned with location, which rules out matching him to the debate between Voss and Ebdon."
+            }
+          ]
+        },
+        {
+          "id": "r4-p2-diagram",
+          "type": "diagram_label",
+          "instructions": "Label the diagram below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+          "limit": {
+            "words": 2
+          },
+          "diagram": {
+            "viewBox": "0 0 640 360",
+            "svg": "<circle cx=\"200\" cy=\"180\" r=\"14\"/><text x=\"200\" y=\"214\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">lamp</text><line x1=\"374\" y1=\"36\" x2=\"374\" y2=\"324\"/><polygon points=\"380,42 426,86 380,98\"/><polygon points=\"380,110 406,148 380,148\"/><path d=\"M380 152 Q414 180 380 208 Z\"/><polygon points=\"380,212 406,212 380,250\"/><polygon points=\"380,262 426,274 380,318\"/><line x1=\"212\" y1=\"174\" x2=\"384\" y2=\"78\" stroke-dasharray=\"6 4\"/><line x1=\"426\" y1=\"72\" x2=\"540\" y2=\"72\"/><path d=\"M532 66 L542 72 L532 78\"/><line x1=\"213\" y1=\"177\" x2=\"384\" y2=\"132\" stroke-dasharray=\"6 4\"/><line x1=\"404\" y1=\"132\" x2=\"540\" y2=\"132\"/><path d=\"M532 126 L542 132 L532 138\"/><line x1=\"214\" y1=\"180\" x2=\"384\" y2=\"180\" stroke-dasharray=\"6 4\"/><line x1=\"412\" y1=\"180\" x2=\"540\" y2=\"180\"/><path d=\"M532 174 L542 180 L532 186\"/><text x=\"470\" y=\"58\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">beam out to sea</text><line x1=\"400\" y1=\"196\" x2=\"540\" y2=\"212\" stroke-dasharray=\"2 3\"/><line x1=\"398\" y1=\"224\" x2=\"540\" y2=\"248\" stroke-dasharray=\"2 3\"/><line x1=\"412\" y1=\"286\" x2=\"540\" y2=\"304\" stroke-dasharray=\"2 3\"/>",
+            "labels": [
+              {
+                "n": 24,
+                "x": 566,
+                "y": 214
+              },
+              {
+                "n": 25,
+                "x": 566,
+                "y": 250
+              },
+              {
+                "n": 26,
+                "x": 566,
+                "y": 306
+              }
+            ],
+            "caption": "Cross-section of a Fresnel lighthouse lens (simplified, one side shown)"
+          },
+          "items": [
+            {
+              "n": 24,
+              "prompt": "Convex central panel",
+              "answer": [
+                "bull's-eye",
+                "bulls-eye",
+                "bull's eye",
+                "bullseye"
+              ],
+              "evidenceQuote": "In the middle sat a convex panel known as the bull's-eye",
+              "explanation": "The convex central panel is 'the bull's-eye'. 'Lens' alone is wrong, because the whole apparatus is the lens and the bull's-eye is just its centre."
+            },
+            {
+              "n": 25,
+              "prompt": "Rings that bend light into a horizontal beam",
+              "answer": [
+                "refracting prisms"
+              ],
+              "evidenceQuote": "surrounded by rings of refracting prisms that bent the light into a horizontal beam",
+              "explanation": "The rings next to the centre are 'refracting prisms', which bend light into a horizontal beam. 'Reflecting prisms' is the trap: those are the outer rings above and below."
+            },
+            {
+              "n": 26,
+              "prompt": "Rings that catch light heading for the sky or floor",
+              "answer": [
+                "reflecting prisms"
+              ],
+              "evidenceQuote": "Fresnel added rings of reflecting prisms, which caught light that would otherwise have been lost to the sky and the floor",
+              "explanation": "The top and bottom rings are 'reflecting prisms' that turn escaping light outward. 'Mirrors' is wrong: metal mirrors belong to the older reflector system in paragraph A."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-p3",
+      "title": "In Praise of Doing Nothing?",
+      "subtitle": "Is boredom the hidden engine of creativity, or an unpleasant feeling we have learned to romanticise?",
+      "paragraphs": [
+        {
+          "text": "Boredom has acquired an unlikely reputation. For most of the twentieth century it was treated as a minor nuisance at best and, at worst, as a sign of weak character; restless children were told that only boring people get bored. In recent years, however, a stream of books, articles and talks has recast it as something close to a virtue. Boredom, we are now told, is the mind's way of clearing space for original thought, and our habit of reaching for a phone at every idle moment is quietly starving us of ideas. It is an attractive story, and like most attractive stories it deserves closer inspection than it usually receives."
+        },
+        {
+          "text": "The case for boredom rests largely on a handful of laboratory studies. In the best known of these, volunteers were first given a deliberately tedious task, such as copying numbers from a telephone directory for fifteen minutes, and were then asked to think of as many uses as possible for an ordinary object like a plastic cup. Those who had endured the dull task produced more ideas, and more unusual ones, than a group who had gone straight to the creative exercise. The researchers suggested that boredom had allowed the volunteers' minds to wander, and that daydreaming had in turn opened the door to inventive associations. Later experiments have reported broadly similar effects, and the finding has been repeated so often in popular articles that it is now treated as settled."
+        },
+        {
+          "text": "I am not persuaded that it deserves that status. The tasks used to measure creativity in these studies are, by necessity, small and artificial. Listing unusual uses for a cup is a pleasant parlour game, but it bears only a distant resemblance to writing a novel, designing a bridge or developing a scientific theory, all of which demand sustained effort over months or years. Moreover, the improvements reported are typically modest, and several later attempts to reproduce them have found smaller effects or none at all. A finding of this kind may well be real, but it is a slender basis for the sweeping claims that have been built upon it."
+        },
+        {
+          "text": "Part of the problem is that 'boredom' covers a range of quite different experiences. Psychologists who study the emotion distinguish between the mild, drifting boredom of a quiet afternoon and the agitated, trapped feeling of being stuck in a meeting with no means of escape. The first may indeed encourage the mind to roam; the second is more likely to produce irritation than inspiration. There is also chronic boredom, a persistent sense that life lacks meaning, which researchers have linked to depression, overeating and risk-taking. Nobody who has experienced it would describe it as a creative resource. To praise boredom without specifying which kind is meant is rather like praising weather."
+        },
+        {
+          "text": "The defenders of boredom have a reasonable reply. What matters, they argue, is not the unpleasant feeling itself but what it pushes us to do. Boredom is a signal that our current activity is not satisfying us, and it motivates us to look for something more engaging. In that sense it is less a source of ideas than a kind of alarm that prompts us to search for them. This account seems to me considerably more convincing than the romantic version, because it explains why boredom sometimes leads to creativity and sometimes to nothing more than an hour of scrolling through social media. A signal can be answered well or badly; it does not guarantee a good response."
+        },
+        {
+          "text": "If that is right, then the real concern about smartphones is not that they abolish boredom but that they answer it too quickly. Every idle moment can now be filled instantly with something mildly interesting, so the signal never builds to the point at which it drives us towards a more demanding activity. Whether this is actually reducing people's creativity is difficult to establish, and I know of no convincing long-term evidence either way. Still, it seems plausible that a mind which is never left alone with itself loses some practice in the kind of undirected thinking that often comes before a new idea."
+        },
+        {
+          "text": "What, then, should we conclude? Certainly not that boredom should be deliberately imposed on children or employees in the hope of making them more inventive; there is no evidence that this works, and considerable reason to think it would merely make them unhappy. A more modest lesson is that unstructured time, free of both obligations and distractions, has value, and that we need not rush to fill it. The point is not to seek out boredom but to tolerate it long enough to discover what it is telling us. That is a less exciting message than the one currently in fashion, but it has the merit of being supported by the evidence."
+        }
+      ],
+      "groups": [
+        {
+          "id": "r4-p3-ynng",
+          "type": "ynng",
+          "instructions": "Do the following statements agree with the claims of the writer in the passage? Write YES if the statement agrees with the claims of the writer, NO if the statement contradicts the claims of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+          "items": [
+            {
+              "n": 27,
+              "prompt": "Boredom is now regarded more positively than it was for most of the twentieth century.",
+              "answer": [
+                "YES"
+              ],
+              "evidenceQuote": "a stream of books, articles and talks has recast it as something close to a virtue",
+              "explanation": "It was once 'a minor nuisance at best' but has now been 'recast' as 'close to a virtue'. The writer doubts the new view, but still reports that attitudes have become more positive, so the statement agrees."
+            },
+            {
+              "n": 28,
+              "prompt": "The tasks used in boredom experiments closely resemble real creative work.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "it bears only a distant resemblance to writing a novel",
+              "explanation": "The writer says listing uses for a cup 'bears only a distant resemblance' to real creative work. Calling it a 'pleasant parlour game' is not praise of its realism."
+            },
+            {
+              "n": 29,
+              "prompt": "Mild boredom and agitated boredom are likely to affect creative thinking in the same way.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "the second is more likely to produce irritation than inspiration",
+              "explanation": "The writer separates mild boredom, which 'may' help the mind roam, from agitated boredom, which produces 'irritation than inspiration', so their effects differ."
+            },
+            {
+              "n": 30,
+              "prompt": "People today feel bored more often than earlier generations did.",
+              "answer": [
+                "NOT GIVEN"
+              ],
+              "evidenceQuote": "the real concern about smartphones is not that they abolish boredom",
+              "explanation": "The writer discusses smartphones answering boredom quickly but never compares how often people feel bored now and in the past. Do not infer a trend from the smartphone discussion."
+            },
+            {
+              "n": 31,
+              "prompt": "Employers should create periods of boredom at work to encourage new ideas.",
+              "answer": [
+                "NO"
+              ],
+              "evidenceQuote": "Certainly not that boredom should be deliberately imposed on children or employees",
+              "explanation": "The writer rejects deliberately imposing boredom on employees. Valuing 'unstructured time' is a different, more modest point and does not mean creating boredom on purpose."
+            }
+          ]
+        },
+        {
+          "id": "r4-p3-mcq",
+          "type": "mcq",
+          "instructions": "Choose the correct letter, A, B, C or D.",
+          "itemOptions": {
+            "32": [
+              {
+                "key": "A",
+                "text": "The volunteers in the studies were not chosen carefully enough."
+              },
+              {
+                "key": "B",
+                "text": "The results are too limited to support the broad conclusions drawn from them."
+              },
+              {
+                "key": "C",
+                "text": "Creativity is impossible to measure in a scientific way."
+              },
+              {
+                "key": "D",
+                "text": "Later researchers misunderstood the original experiment."
+              }
+            ],
+            "33": [
+              {
+                "key": "A",
+                "text": "to suggest that boredom is impossible to predict"
+              },
+              {
+                "key": "B",
+                "text": "to show that the word refers to many different conditions"
+              },
+              {
+                "key": "C",
+                "text": "to point out that both are common topics of conversation"
+              },
+              {
+                "key": "D",
+                "text": "to argue that boredom is beyond our control"
+              }
+            ]
+          },
+          "items": [
+            {
+              "n": 32,
+              "prompt": "What is the writer's main point in the third paragraph?",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "it is a slender basis for the sweeping claims that have been built upon it",
+              "explanation": "The writer accepts the finding 'may well be real' but calls it a 'slender basis' for 'sweeping claims' (B). C goes too far: the writer criticises these particular tasks, not the idea of measuring creativity at all."
+            },
+            {
+              "n": 33,
+              "prompt": "Why does the writer compare praising boredom to praising weather?",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "To praise boredom without specifying which kind is meant is rather like praising weather",
+              "explanation": "The comparison follows the list of mild, agitated and chronic boredom: like weather, 'boredom' covers very different conditions (B). A is tempting because weather is changeable, but the paragraph is about types, not unpredictability."
+            }
+          ]
+        },
+        {
+          "id": "r4-p3-endings",
+          "type": "sentence_endings",
+          "instructions": "Complete each sentence with the correct ending, A-F, below. There are more endings than sentences.",
+          "options": [
+            {
+              "key": "A",
+              "text": "produced a larger number of original responses."
+            },
+            {
+              "key": "B",
+              "text": "has been associated with harmful forms of behaviour."
+            },
+            {
+              "key": "C",
+              "text": "is the direct source of most new ideas."
+            },
+            {
+              "key": "D",
+              "text": "were less likely to let their minds wander."
+            },
+            {
+              "key": "E",
+              "text": "pushes people to look for more satisfying activities."
+            },
+            {
+              "key": "F",
+              "text": "has been confirmed by every later experiment."
+            }
+          ],
+          "items": [
+            {
+              "n": 34,
+              "prompt": "In the best-known study, volunteers who had first done a dull copying task",
+              "answer": [
+                "A"
+              ],
+              "evidenceQuote": "Those who had endured the dull task produced more ideas, and more unusual ones",
+              "explanation": "The bored group 'produced more ideas, and more unusual ones' (A). D reverses the researchers' explanation, which was that boredom let their minds wander more, not less."
+            },
+            {
+              "n": 35,
+              "prompt": "Chronic boredom",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "which researchers have linked to depression, overeating and risk-taking",
+              "explanation": "Chronic boredom has been linked to depression, overeating and risk-taking (B). C is wrong because the writer says nobody would call chronic boredom a creative resource."
+            },
+            {
+              "n": 36,
+              "prompt": "According to those who defend it, boredom",
+              "answer": [
+                "E"
+              ],
+              "evidenceQuote": "it motivates us to look for something more engaging",
+              "explanation": "Defenders say boredom 'motivates us to look for something more engaging' (E). C is the trap: the passage explicitly says boredom is 'less a source of ideas' than an alarm."
+            }
+          ]
+        },
+        {
+          "id": "r4-p3-sentences",
+          "type": "sentence_completion",
+          "instructions": "Complete the sentences below. Choose ONE WORD ONLY from the passage for each answer.",
+          "limit": {
+            "words": 1
+          },
+          "items": [
+            {
+              "n": 37,
+              "prompt": "In the view the writer prefers, boredom works less as a source of ideas than as a kind of ________ telling us to look for them.",
+              "answer": [
+                "alarm"
+              ],
+              "evidenceQuote": "it is less a source of ideas than a kind of alarm that prompts us to search for them",
+              "explanation": "Boredom is 'a kind of alarm that prompts us to search' for ideas. 'Signal' is close in meaning and also used in the paragraph, but the phrase 'a kind of ...' in the sentence matches 'alarm'."
+            },
+            {
+              "n": 38,
+              "prompt": "The writer suspects that a mind never left alone may lose practice in the ________ thinking that often comes before a new idea.",
+              "answer": [
+                "undirected"
+              ],
+              "evidenceQuote": "loses some practice in the kind of undirected thinking that often comes before a new idea",
+              "explanation": "The mind may lose practice in 'undirected thinking'. 'Original' is the trap: 'original thought' appears in the first paragraph as part of the popular claim, not the writer's own suggestion."
+            }
+          ]
+        },
+        {
+          "id": "r4-p3-multi",
+          "type": "mcq_multi",
+          "pick": 2,
+          "instructions": "Choose TWO letters, A-E. Which TWO recommendations does the writer make in the final paragraph?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Parents should strictly limit the time children spend on phones."
+            },
+            {
+              "key": "B",
+              "text": "Time free of duties and distractions is worth keeping."
+            },
+            {
+              "key": "C",
+              "text": "People should actively look for situations that bore them."
+            },
+            {
+              "key": "D",
+              "text": "We should put up with boredom instead of escaping it at once."
+            },
+            {
+              "key": "E",
+              "text": "Schools should teach creative thinking as a separate subject."
+            }
+          ],
+          "items": [
+            {
+              "n": 39,
+              "prompt": "Which TWO recommendations does the writer make in the final paragraph?",
+              "answer": [
+                "B"
+              ],
+              "evidenceQuote": "unstructured time, free of both obligations and distractions, has value",
+              "explanation": "Unstructured time 'free of both obligations and distractions, has value' (B). A is tempting given the earlier discussion of smartphones, but the writer never recommends limits on children's phone use."
+            },
+            {
+              "n": 40,
+              "prompt": "Which TWO recommendations does the writer make in the final paragraph?",
+              "answer": [
+                "D"
+              ],
+              "evidenceQuote": "The point is not to seek out boredom but to tolerate it long enough to discover what it is telling us",
+              "explanation": "The writer advises tolerating boredom rather than rushing to fill the time (D). C is the opposite trap: the same sentence says the point is 'not to seek out boredom'."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

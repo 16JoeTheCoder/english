@@ -4,7 +4,7 @@
 .exambar .title { font: 600 1rem var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 40ch; }
 .exambar .grow { flex: 1; }
 .clock { font: 600 1.15rem var(--mono); font-variant-numeric: tabular-nums; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
-.clock.low { color: var(--pen); border-color: var(--pen); }
+.clock.low { color: var(--bad); border-color: var(--bad); }
 .split { display: grid; grid-template-columns: var(--split, 50%) 8px minmax(0, 1fr); min-height: 0; }
 .split > .pane { overflow-y: auto; min-height: 0; overscroll-behavior: contain; }
 .gutter { cursor: col-resize; background: var(--rule); position: relative; border: 0; padding: 0; width: 8px; touch-action: none; }
@@ -49,7 +49,7 @@
 .q.cur { background: var(--card); border-color: var(--rule); }
 .qn { font: 600 .9rem var(--mono); color: var(--graphite); padding-top: 2px; text-align: right; }
 .q.done .qn { color: var(--ink); }
-.q.right .qn { color: var(--ok); } .q.wrong .qn { color: var(--pen); }
+.q.right .qn { color: var(--ok); } .q.wrong .qn { color: var(--bad); }
 .q.multi .qn { font-size: .78rem; }
 .qp { margin: 0 0 8px; }
 .qbody { min-width: 0; }
@@ -64,14 +64,14 @@
 .choices.compact label { grid-template-columns: auto 1fr; padding: 6px 12px; font: 500 .82rem var(--mono); letter-spacing: .02em; align-items: center; }
 .choices.compact input { margin: 0; }
 .choices label.keyed { border-color: var(--ok); box-shadow: inset 3px 0 var(--ok); }
-.choices label.miss { border-color: var(--pen); box-shadow: inset 3px 0 var(--pen); }
+.choices label.miss { border-color: var(--bad); box-shadow: inset 3px 0 var(--bad); }
 .qsel { max-width: 100%; width: auto; min-width: 180px; }
 input.gap { min-height: 40px; padding: 6px 10px; font: 1rem var(--serif); border: 1.5px solid var(--rule); border-radius: 4px; background: var(--sheet); color: var(--ink); width: min(100%, 280px); }
 input.gap:focus { border-color: var(--link); outline: none; box-shadow: 0 0 0 3px var(--link-wash); }
 input.gap.inline { width: 9.5em; min-height: 34px; padding: 3px 8px; margin: 0 2px; vertical-align: baseline; font-size: .98rem; }
 input.gap.inline::placeholder { color: var(--graphite); font: 600 .78rem var(--mono); text-align: center; opacity: .8; }
 input.gap.right { border-color: var(--ok); background: var(--ok-wash); }
-input.gap.wrong { border-color: var(--pen); background: var(--pen-wash); text-decoration: line-through; text-decoration-color: var(--pen); }
+input.gap.wrong { border-color: var(--bad); background: var(--bad-wash); text-decoration: line-through; text-decoration-color: var(--bad); }
 .gapkey { font: 500 .85rem var(--mono); color: var(--ok); margin-left: 4px; }
 .gapwrap { white-space: nowrap; }
 .tmpl { font: 1rem/2.1 var(--serif); padding: 16px 20px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
@@ -87,7 +87,7 @@ input.gap.wrong { border-color: var(--pen); background: var(--pen-wash); text-de
 .flagbtn:hover, .q:focus-within .flagbtn { opacity: 1; border-color: var(--rule); }
 .flagbtn.on { opacity: 1; color: var(--amber); border-color: color-mix(in srgb, var(--amber) 50%, var(--rule)); }
 .verdict { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
-.verdict.ok { color: var(--ok); background: var(--ok-wash); } .verdict.no { color: var(--pen); background: var(--pen-wash); }
+.verdict.ok { color: var(--ok); background: var(--ok-wash); } .verdict.no { color: var(--bad); background: var(--bad-wash); }
 .explain { margin-top: 12px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); padding: 10px 14px; }
 .explain summary { cursor: pointer; font-weight: 500; }
 .explain ol { margin: 10px 0 0; padding-left: 26px; display: grid; gap: 12px; }
@@ -110,7 +110,7 @@ input.gap.wrong { border-color: var(--pen); background: var(--pen-wash); text-de
 .qs-nums button:hover { border-color: var(--ink); color: var(--ink); }
 .qs-nums button.done { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .qs-nums button.right { background: var(--ok); border-color: var(--ok); color: #fff; }
-.qs-nums button.wrong { background: var(--pen); border-color: var(--pen); color: #fff; }
+.qs-nums button.wrong { background: var(--bad); border-color: var(--bad); color: #fff; }
 .qs-nums button.flag::after { content: ''; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); border: 1.5px solid var(--paper); }
 .qs-nums button.cur { outline: 2px solid var(--link); outline-offset: 1px; }
 .qs-count { margin-left: auto; font-size: .85rem; color: var(--graphite); padding-left: 8px; flex: none; }

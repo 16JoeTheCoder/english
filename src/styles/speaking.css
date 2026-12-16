@@ -30,7 +30,7 @@
 .quad.ro > div { border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; background: var(--card); } .quad.ro p { margin: 0; }
 .timerbox { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); padding: 20px; display: grid; gap: 12px; position: sticky; top: calc(var(--top-h) + 16px); }
 .bigclock { font: 600 3.6rem/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.recdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pen); margin-right: 6px; animation: blink 1.2s ease-in-out infinite; }
+.recdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--bad); margin-right: 6px; animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 .pace { position: relative; height: 12px; border-radius: 6px; background: var(--rule); margin-bottom: 18px; }
 .pace .zone { position: absolute; left: 75%; right: 0; top: 0; bottom: 0; background: var(--ok-wash); border: 1px solid var(--ok); border-radius: 0 6px 6px 0; }
@@ -56,13 +56,13 @@
 .syls button { min-width: 64px; min-height: 56px; padding: 0 16px; font: 500 1.4rem var(--serif); border: 1.5px solid var(--rule-strong); border-radius: 6px; background: var(--sheet); color: var(--ink); cursor: pointer; }
 .syls button:hover:not([disabled]) { border-color: var(--ink); }
 .syls button.right { border-color: var(--ok); background: var(--ok-wash); color: var(--ok); text-transform: uppercase; font-weight: 700; }
-.syls button.wrong { border-color: var(--pen); background: var(--pen-wash); }
+.syls button.wrong { border-color: var(--bad); background: var(--bad-wash); }
 .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin: 16px 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .pair button { min-height: 52px; border: 0; background: var(--card); font: 500 1.1rem var(--serif); color: var(--ink); cursor: pointer; }
 .pair button + button { border-left: 1px solid var(--rule); }
 .pair button:hover { background: var(--sheet); }
-.pair button.right { background: var(--ok-wash); color: var(--ok); } .pair button.wrong { background: var(--pen-wash); color: var(--pen); }
+.pair button.right { background: var(--ok-wash); color: var(--ok); } .pair button.wrong { background: var(--bad-wash); color: var(--bad); }
 .shadowline { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--sheet); padding: 20px 24px; margin: 12px 0 16px; }
 .shadowline .sent { font: 1.25rem/1.7 var(--serif); margin: 0; }
 
@@ -77,7 +77,7 @@
 .phr li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .phr li .small { grid-column: 1 / 4; }
 .phr li .btn { grid-row: 1; grid-column: 4; }
-.phr .orig { font-family: var(--serif); color: var(--graphite); text-decoration: line-through; text-decoration-color: var(--pen); }
+.phr .orig { font-family: var(--serif); color: var(--graphite); text-decoration: line-through; text-decoration-color: var(--bad); }
 .phr .up { font-family: var(--serif); color: var(--ok); font-weight: 500; }
 .phr svg { color: var(--graphite); }
 .slider { display: grid; grid-template-columns: 1fr 120px 36px; gap: 10px; align-items: center; font-size: .9rem; min-height: 40px; }

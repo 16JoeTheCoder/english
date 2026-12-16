@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { task1, task2, t1Prompt, T2_TAIL } from '../../shared/content';
+import { task1, task2, t1Prompt, T2_TAIL, LEVEL, poolFor } from '../../shared/content';
+import { profile } from '../lib/profile';
 import { words } from '../../shared/grade';
 import { Chart } from '../components/Chart';
 import { api, apiPut, apiDelete } from '../lib/api';
@@ -15,7 +16,8 @@ const STEPS: Record<'T1' | 'T2', string[]> = {
 export function Write({ task }: { task: 'T1' | 'T2' }) {
   const q = query(), parent = q.get('parent');
   const pool = task === 'T1' ? task1 : task2;
-  const [pid] = useState(() => q.get('p') && pool.some(x => x.id === q.get('p')) ? q.get('p')! : pool[Math.floor(Math.random() * pool.length)].id);
+  // A random prompt at the level the admin set (or the writer's band picks, on 'auto').
+  const [pid] = useState(() => { if (q.get('p') && pool.some(x => x.id === q.get('p'))) return q.get('p')!; const l = poolFor<{ id: string }>(pool, profile.value?.writing_level ?? 2); return l[Math.floor(Math.random() * l.length)].id; });
   const key = `draft:${task}:${pid}`;
   const [essay, setEssay] = useState(() => localStorage.getItem(key) || '');
   const [tab, setTab] = useState<'prompt' | 'write'>('prompt');
@@ -70,7 +72,7 @@ export function Write({ task }: { task: 'T1' | 'T2' }) {
       </div>
       <div class="panes">
         <div class={`prompt ${tab === 'write' ? 'hide-m' : ''}`}>
-          <p class="kind">{task === 'T1' ? 'Writing Task 1' : `Writing Task 2 · ${d2!.kind}`}</p>
+          <p class="kind">{task === 'T1' ? 'Writing Task 1' : `Writing Task 2 · ${d2!.kind}`} · {['', 'Easier', 'Standard', 'Harder'][LEVEL[pid] ?? 2]}</p>
           {d1 ? <><p>{t1Prompt(d1)}</p><Chart d={d1} /></> : <><p><b>{d2!.text}</b></p><p>{T2_TAIL}</p></>}
           {parent && <p class="note-box small">Revising an earlier attempt. Your new mark will show the change.</p>}
           <p class="small muted">Your draft saves as you type and follows you to other devices. <a href={`/write/${task === 'T1' ? 1 : 2}?n=${Date.now()}`} onClick={() => { localStorage.removeItem(key); sessionStorage.removeItem(key + ':t'); apiDelete(`/api/drafts?task=${task}&promptId=${pid}`).catch(() => {}); }}>Try a different question</a> · <a href="/write/mock">Full 60-minute mock</a></p>

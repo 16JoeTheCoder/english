@@ -1,7 +1,6 @@
-import { fail, account, consume, refund, now, getSetting, loadKey, DEFAULT_ROUTES, WORKERS_AI, type Env, type Route } from '../_lib';
-import { SYSTEM, buildUser, words } from '../../shared/grade';
-
-const NV = 'https://integrate.api.nvidia.com/v1/chat/completions';
+import { fail, account, consume, refund, now, getSetting, upstream, DEFAULT_ROUTES, WORKERS_AI, type Env, type Route } from '../_lib';
+import { SYSTEM, buildUser, words, levelNote } from '../../shared/grade';
+import { LEVEL } from '../../shared/content';
 const FIRST_TOKEN_MS = 25_000;
 const sse = { 'content-type': 'text/event-stream', 'cache-control': 'no-store' };
 
@@ -21,9 +20,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   const over = await consume(env, row);
   if (over) return over;
 
-  const messages = [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt }];
+  const messages = [{ role: 'system', content: SYSTEM + levelNote(LEVEL[String(b.promptId || '')] ?? 2) }, { role: 'user', content: prompt }];
   const routes = (await getSetting<Route[]>(env, 'routes', DEFAULT_ROUTES)).filter(r => r.on);
-  const key = await loadKey(env).catch(() => null);
+  const keys = new Map<string, string | null>();
   let t0 = now();
   const log = (route: string, ok: boolean, error?: string) =>
     env.DB.prepare('INSERT INTO grade_log (uid,route,ok,error,created_at,ms) VALUES (?,?,?,?,?,?)').bind(u.uid, route, ok ? 1 : 0, error || null, now(), now() - t0).run();
@@ -40,15 +39,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         const body = `data: ${JSON.stringify({ choices: [{ delta: { content: text } }] })}\n\ndata: [DONE]\n\n`;
         return new Response(body, { headers: { ...sse, 'x-route': r.id } });
       }
-      if (!key) throw new Error('no NVIDIA key set in /admin');
+      const ep = await upstream(env, r.id, keys);
+      if (!ep.key) throw new Error(`no ${ep.label} key set in /admin`);
       const ctl = new AbortController();
       const timer = setTimeout(() => ctl.abort(), FIRST_TOKEN_MS);
-      const up = await fetch(NV, {
+      const up = await fetch(ep.url, {
         method: 'POST', signal: ctl.signal,
-        headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', accept: 'text/event-stream' },
+        headers: { authorization: `Bearer ${ep.key}`, 'content-type': 'application/json', accept: 'text/event-stream' },
         body: JSON.stringify({
-          model: r.id, messages, stream: true, temperature: 0.3, max_tokens: 8192,
-          ...(r.id.includes('nemotron') ? { chat_template_kwargs: { enable_thinking: true } } : {}),
+          model: ep.model, messages, stream: true, temperature: 0.3, max_tokens: 8192,
+          ...(ep.label === 'NVIDIA' && r.id.includes('nemotron') ? { chat_template_kwargs: { enable_thinking: true } } : {}),
         }),
       });
       if (!up.ok || !up.body) { clearTimeout(timer); throw new Error(`HTTP ${up.status}`); }
