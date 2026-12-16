@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { task1, task2, t1Prompt, T2_TAIL } from '../../shared/content';
+import { task1, task2, t1Prompt, T2_TAIL, poolFor } from '../../shared/content';
+import { profile } from '../lib/profile';
 import { words, writingBand } from '../../shared/grade';
 import { Chart } from '../components/Chart';
 import { Icon } from '../components/Icon';
@@ -16,7 +17,7 @@ const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 /** Task 1 and Task 2 under one 60-minute clock; marked together; combined (T1 + 2×T2) / 3. */
 export function WriteMock() {
   useTitle('Writing mock');
-  const [s, setS] = useState<S>(() => { try { return JSON.parse(localStorage.getItem(KEY) || ''); } catch { return { t1: pick(task1).id, t2: pick(task2).id, e1: '', e2: '' }; } });
+  const [s, setS] = useState<S>(() => { try { return JSON.parse(localStorage.getItem(KEY) || ''); } catch { return { t1: pick(poolFor(task1, profile.value?.writing_level ?? 2)).id, t2: pick(poolFor(task2, profile.value?.writing_level ?? 2)).id, e1: '', e2: '' }; } });
   const save = (x: S) => { setS(x); localStorage.setItem(KEY, JSON.stringify(x)); };
   const done = !!s.bands?.t1 && !!s.bands?.t2;
   const { left, reset } = useCountdown(KEY + ':t', 3600, !done);

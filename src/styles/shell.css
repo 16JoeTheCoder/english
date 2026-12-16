@@ -62,10 +62,11 @@ body { transition: background-color .2s var(--ease), color .2s var(--ease); }
 .seg button { min-height: 36px; padding: 0 14px; border: 0; background: none; font: 500 .9rem var(--sans); color: var(--graphite); cursor: pointer;
   transition: background-color .15s var(--ease), color .15s var(--ease); }
 .seg button + button { border-left: 1px solid var(--rule); }
-.seg button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.seg button[aria-pressed=true], .seg button[aria-selected=true], .seg button[aria-checked=true] { background: var(--ink); color: var(--paper); }
+.card .seg { margin: 4px 0 12px; }
 .meter { height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform .5s var(--ease-out); }
-.meter.pen > i { background: var(--pen); } .meter.ok > i { background: var(--ok); }
+.meter.pen > i { background: linear-gradient(90deg, var(--accent), var(--pen)); } .meter.ok > i { background: var(--ok); }
 .empty { border: 1px dashed var(--rule-strong); border-radius: var(--radius); padding: 28px; color: var(--graphite); }
 .btn.sm { min-height: 36px; padding: 0 12px; font-size: .9rem; }
 .btn.ghost.pen { color: var(--pen); border-color: var(--pen); background: transparent; }
@@ -103,17 +104,36 @@ textarea.input { font: 1rem/1.6 var(--sans); padding: 10px 12px; border: 1.5px s
   .rail { display: none; }
   .content { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
   .shell.focus .content { padding-bottom: 0; }
-  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--paper);
+  .kbar { display: none; }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
   .shell.focus ~ .tabbar { display: none; }
-  .tabbar a { display: grid; justify-items: center; gap: 2px; padding: 8px 0 6px; color: var(--graphite); text-decoration: none; font: 500 .68rem var(--sans); min-height: 56px; }
-  .tabbar a svg { width: 20px; height: 20px; }
+  .tabbar a, .tabbar button { display: grid; justify-items: center; align-content: center; gap: 3px; padding: 8px 0 6px; color: var(--graphite); text-decoration: none;
+    font: 500 .68rem var(--sans); min-height: 58px; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tabbar svg { width: 21px; height: 21px; }
   .tabbar a[aria-current] { color: var(--pen); }
+  .tabbar a[aria-current] svg { transform: translateY(-1px); }
+  .tabbar .tab-search span { display: grid; place-items: center; width: 46px; height: 46px; margin-top: -22px; border-radius: 50%; background: var(--accent);
+    color: var(--on-accent); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--pen) 70%, transparent), 0 0 0 4px var(--paper); transition: transform .15s var(--ease); }
+  .tabbar .tab-search:active span { transform: scale(.94); }
+  .sheet-scrim { place-items: end stretch; padding: 0; }
+  .sheet { background: var(--card); border-radius: 16px 16px 0 0; border-top: 1px solid var(--rule); padding: 8px 10px calc(14px + env(safe-area-inset-bottom));
+    display: grid; gap: 2px; animation: sheet-up .22s var(--ease-out); }
+  .sheet .grab { justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--rule-strong); margin: 4px 0 8px; }
+  .sheet a, .sheet button { display: flex; align-items: center; gap: 14px; min-height: 50px; padding: 0 14px; border: 0; border-radius: 10px; background: none;
+    color: var(--ink); font: 500 1rem var(--sans); text-decoration: none; text-align: left; cursor: pointer; }
+  .sheet a[aria-current] { background: var(--pen-wash); color: var(--pen); }
+  .sheet svg { width: 20px; height: 20px; color: var(--graphite); }
   .page { padding-top: 20px; }
   .stamp { font-size: 2.1rem; }
   .scrim { padding-top: 8vh; }
+  .palette .pfoot { display: none; }
 }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .sheet { animation: none; } }
 @media print {
+  body::before, body::after { display: none !important; }
   .topbar, .rail, .tabbar, .no-print { display: none !important; }
   .shell { display: block; }
   body { background: #fff; color: #000; }

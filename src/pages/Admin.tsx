@@ -12,7 +12,7 @@ type Limits = { free: number; pro: number; global: number; tts: number };
 type State = {
   me: { email: string; via: 'cf-access' | 'firebase-admin' };
   health: { accessConfigured: boolean; masterKey: boolean; nvidia: string | null; r2: boolean; ai: boolean; adminEmails: number; rows: Record<string, number> };
-  key: { last4: string; at: number } | null; routes: Route[]; stats: Record<string, { calls: number; errors: number; p50: number | null }>;
+  key: { last4: string; at: number } | null; ocKey: { last4: string; at: number } | null; ocBase: string; difficulty: string; routes: Route[]; stats: Record<string, { calls: number; errors: number; p50: number | null }>;
   limits: Limits; users: any[]; log: any[]; reports: any[]; usedToday: number; workersAi: string;
 };
 type Deny = { code: string; hint: string; status: number; message: string };
@@ -20,7 +20,8 @@ type Deny = { code: string; hint: string; status: number; message: string };
 export function Admin() {
   useTitle('Admin');
   const [s, setS] = useState<State | null>(null), [deny, setDeny] = useState<Deny | null>(null), [err, setErr] = useState('');
-  const [key, setKey] = useState(''), [models, setModels] = useState<string[]>([]), [pick, setPick] = useState('');
+  const [key, setKey] = useState(''), [models, setModels] = useState<Record<string, string[]>>({}), [pick, setPick] = useState('');
+  const [prov, setProv] = useState<'nvidia' | 'opencode'>('nvidia'), [base, setBase] = useState('');
   const [routes, setRoutes] = useState<Route[]>([]), [lim, setLim] = useState<Limits>({ free: 5, pro: 25, global: 150, tts: 400 });
   const [q, setQ] = useState(''), [uf, setUf] = useState('all'), [open, setOpen] = useState<string | null>(null), [act, setAct] = useState<any>(null);
   const [tab, setTab] = useState<'ops' | 'users' | 'reports'>('ops');
@@ -68,15 +69,29 @@ export function Admin() {
 
     {tab === 'ops' && <div class="admingrid">
       <section class="card">
-        <h2>NVIDIA API key</h2>
-        <p class="muted small">{s.key ? `Saved, ending …${s.key.last4} (${fmtDate(s.key.at)}). Encrypted with MASTER_KEY; never shown again.` : 'No key saved. Marking falls back to Workers AI.'}</p>
-        <div class="row">
-          <div class="field" style="flex:1;min-width:220px;margin:0"><label for="k">{s.key ? 'Replace key' : 'Paste key'}</label>
-            <input id="k" type="password" autocomplete="off" placeholder="nvapi-…" value={key} onInput={e => setKey(e.currentTarget.value)} /></div>
-          <button class="btn" disabled={!key} onClick={() => run(adminApi('key', { key }), 'Key saved.').then(() => setKey(''))}>Save</button>
-          <button class="btn ghost" disabled={!s.key} onClick={() => run(adminApi('key/test', { model: routes.find(r => r.on && r.id !== s.workersAi)?.id }).then(r => { if (!r.ok) throw new Error(`Test failed (${r.status}) on ${r.model}. ${r.detail}`); return r; }), 'Key works.')}>Test key</button>
-          <button class="btn ghost" onClick={() => run(adminApi('speaking/test', {}).then(r => { if (!r.ok) throw new Error('Every route failed.'); toast(`Upgrader OK via ${String(r.route).split('/').pop()} in ${r.ms} ms`); return r; }), 'Speaking upgrader responded.')}>Test speaking upgrader</button>
-        </div>
+        <h2>Model providers</h2>
+        <div class="seg" role="tablist" aria-label="Provider">{(['nvidia', 'opencode'] as const).map(p => <button key={p} role="tab" aria-selected={prov === p} onClick={() => { setProv(p); setKey(''); }}>{p === 'nvidia' ? 'NVIDIA Build' : 'OpenCode Zen'}</button>)}</div>
+        {(() => { const k = prov === 'nvidia' ? s.key : s.ocKey; return <>
+          <p class="muted small">{k ? `Saved, ending …${k.last4} (${fmtDate(k.at)}). Encrypted with MASTER_KEY; never shown again.` : prov === 'nvidia' ? 'No key saved. NVIDIA routes are skipped.' : 'No key saved. Get one at opencode.ai (Zen needs credit on the account). OpenCode routes are skipped until then.'}</p>
+          <div class="row">
+            <div class="field" style="flex:1;min-width:220px;margin:0"><label for="k">{k ? 'Replace key' : 'Paste key'}</label>
+              <input id="k" type="password" autocomplete="off" placeholder={prov === 'nvidia' ? 'nvapi-…' : 'OpenCode API key'} value={key} onInput={e => setKey(e.currentTarget.value)} /></div>
+            <button class="btn" disabled={!key} onClick={() => run(adminApi('key', { key, provider: prov }), 'Key saved.').then(() => setKey(''))}>Save</button>
+            <button class="btn ghost" disabled={!k} onClick={() => { const id = routes.find(r => r.on && r.id !== s.workersAi && r.id.startsWith('opencode/') === (prov === 'opencode'))?.id; if (!id) { setErr(`Add a ${prov === 'nvidia' ? 'NVIDIA' : 'OpenCode'} model to the grader chain first.`); return; }
+              run(adminApi('key/test', { model: id }).then(r => { if (!r.ok) throw new Error(`Test failed (${r.status}) on ${r.model}. ${r.detail}`); return r; }), 'Key works.'); }}>Test key</button>
+          </div>
+          {prov === 'opencode' && <div class="row" style="margin-top:10px">
+            <div class="field" style="flex:1;min-width:220px;margin:0"><label for="ob">Chat base URL</label>
+              <input id="ob" type="url" value={base || s.ocBase} onInput={e => setBase(e.currentTarget.value)} /></div>
+            <button class="btn ghost" disabled={!base || base === s.ocBase} onClick={() => run(adminApi('opencode', { base }), 'Base URL saved.')}>Save URL</button></div>}
+        </>; })()}
+        <div class="row" style="margin-top:10px"><button class="btn ghost sm" onClick={() => run(adminApi('speaking/test', {}).then(r => { if (!r.ok) throw new Error('Every route failed.'); toast(`Chain OK via ${String(r.route).split('/').pop()} in ${r.ms} ms`); return r; }), 'The chain responded.')}>Test the whole chain</button></div>
+      </section>
+      <section class="card">
+        <h2>Writing difficulty</h2>
+        <p class="muted small">Sets which Task 1 and Task 2 prompts writers get, and how the examiner pitches its advice. Bands always follow the same descriptors. Auto gives easier prompts under band 6 and harder ones from 7.</p>
+        <div class="seg" role="radiogroup" aria-label="Writing difficulty">{['auto', 'easy', 'standard', 'hard'].map(d =>
+          <button key={d} role="radio" aria-checked={s.difficulty === d} onClick={() => run(adminApi('difficulty', { difficulty: d }), `Difficulty set to ${d}.`)}>{d[0].toUpperCase() + d.slice(1)}</button>)}</div>
       </section>
       <section class="card">
         <h2>Grader chain</h2>
@@ -84,7 +99,7 @@ export function Admin() {
         <ol class="routes">{routes.map((r, i) => { const st = s.stats[r.id]; return <li key={r.id}>
           <span class="n">{i + 1}</span>
           <label class="check" style="min-height:0"><input type="checkbox" checked={r.on} onChange={e => setRoutes(routes.map(x => x.id === r.id ? { ...x, on: e.currentTarget.checked } : x))} />
-            <span><span class="mono small" style="word-break:break-all">{r.id === s.workersAi ? 'Workers AI · gpt-oss-120b' : r.id}</span>
+            <span><span class="mono small" style="word-break:break-all">{r.id === s.workersAi ? 'Workers AI · gpt-oss-120b' : r.id.startsWith('opencode/') ? <><b>OpenCode</b> · {r.id.slice(9)}</> : <><b>NVIDIA</b> · {r.id}</>}</span>
               <span class="rstat mono">{st ? `${st.calls} calls · p50 ${st.p50 != null ? (st.p50 / 1000).toFixed(1) + 's' : '–'} · ${Math.round((st.errors / st.calls) * 100)}% errors` : 'no calls this week'}</span></span></label>
           <span class="acts">
             <button aria-label={`Move ${r.id} up`} onClick={() => move(i, -1)}>↑</button>
@@ -93,10 +108,10 @@ export function Admin() {
           </span>
         </li>; })}</ol>
         <div class="row">
-          <div class="field" style="flex:1;min-width:220px;margin:0"><label for="m">Add an NVIDIA model</label>
-            <input id="m" type="text" list="nv" placeholder={models.length ? 'Type to search…' : 'Focus to load the list, or type an id'} value={pick}
-              onFocus={() => !models.length && adminApi<string[]>('models').then(setModels).catch(e => setErr(e.message))} onInput={e => setPick(e.currentTarget.value)} />
-            <datalist id="nv">{models.map(m => <option key={m} value={m} />)}</datalist></div>
+          <div class="field" style="flex:1;min-width:220px;margin:0"><label for="m">Add {prov === 'nvidia' ? 'an NVIDIA' : 'an OpenCode'} model <span class="muted">(switch provider above)</span></label>
+            <input id="m" type="text" list="nv" placeholder={models[prov]?.length ? 'Type to search…' : prov === 'opencode' ? 'Focus to load, or type opencode/<model>' : 'Focus to load the list, or type an id'} value={pick}
+              onFocus={() => !models[prov] && adminApi<string[]>(`models${prov === 'opencode' ? '?provider=opencode' : ''}`).then(l => setModels({ ...models, [prov]: l })).catch(e => setErr(e.message))} onInput={e => setPick(e.currentTarget.value)} />
+            <datalist id="nv">{(models[prov] || []).map(m => <option key={m} value={m} />)}</datalist></div>
           <button class="btn ghost" disabled={!pick || routes.some(r => r.id === pick)} onClick={() => { setRoutes([...routes, { id: pick.trim(), on: true }]); setPick(''); }}>Add</button>
           {!routes.some(r => r.id === s.workersAi) && <button class="btn ghost" onClick={() => setRoutes([...routes, { id: s.workersAi, on: true }])}>Add Workers AI</button>}
           <button class="btn" disabled={!dirty} onClick={() => run(adminApi('routes', { routes }), 'Grader order saved.')}>Save order</button>

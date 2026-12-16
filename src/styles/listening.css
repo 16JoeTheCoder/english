@@ -18,7 +18,7 @@
 .vol { display: inline-flex; align-items: center; gap: 6px; color: var(--graphite); }
 .vol input { width: 80px; accent-color: var(--ink); }
 .onair { display: inline-flex; align-items: center; gap: 8px; font: 500 .85rem var(--mono); color: var(--pen); }
-.onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--pen); animation: blink 1.2s ease-in-out infinite; }
+.onair i { width: 8px; height: 8px; border-radius: 50%; background: var(--bad); animation: blink 1.2s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 .partdots { display: inline-flex; gap: 4px; }
 .partdots i { font: 600 .75rem var(--mono); font-style: normal; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 4px; color: var(--graphite); }

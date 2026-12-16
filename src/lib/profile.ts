@@ -14,6 +14,7 @@ export type Profile = {
   skills: Record<'reading' | 'listening' | 'writing' | 'speaking', SkillStat>;
   overall: { band: number | null; count: number; label: string };
   weak: Weak[]; activity: Activity[];
+  counts?: import('../../shared/game').GameCounts; history?: { s: string; b: number; t: number }[]; writing_level?: 1 | 2 | 3;
   blocked?: string;
 };
 

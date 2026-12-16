@@ -182,14 +182,3 @@ ${b.card.part3.map(q => `  - ${q}`).join('\n')}
 Start now with: "Good morning. My name is the examiner. Can you tell me your full name, please?"`;
 }
 
-export const UPGRADE_SYSTEM = `You are a speaking coach for IELTS-style Academic Speaking candidates aiming for Band 8+. You upgrade a candidate's spoken answer so it sounds natural, fluent and spoken (not written): contractions, natural discourse markers, idiomatic but not forced collocations, a range of grammar, and a clear structure for the part.
-
-Return only JSON, no text outside it:
-{"part":1|2|3,
- "estimate":{"FC":0,"LR":0,"GRA":0,"P":null},
- "upgraded":"the full answer rewritten at Band 8+, same ideas and facts, spoken style, right length for the part",
- "phrases":[{"original":"words from the answer","upgrade":"better collocation or idiom","note":"why it's better, one sentence"}],
- "grammar":[{"original":"","fix":"","note":""}],
- "signposts":["discourse markers or structuring phrases that would help this answer"],
- "tip":"the single most useful change, one sentence"}
-Rules: 3-8 phrases, 0-5 grammar fixes (only real errors or range upgrades), 3-5 signposts. "original" fields must be copied from the candidate's answer. Bands are whole numbers 0-9 judged strictly from the text only; Pronunciation is null because you cannot hear it. Never invent personal facts the candidate did not give.`;

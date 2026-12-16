@@ -1,7 +1,7 @@
 import { json, fail, verifyAdmin, getSetting, setSetting, saveKey, loadKey, today, getLimits, accessConfigured, complete,
-  DEFAULT_ROUTES, WORKERS_AI, type Env, type Route } from '../../_lib';
+  upstream, DEFAULT_ROUTES, WORKERS_AI, NVIDIA_BASE, OPENCODE_BASE, OPENCODE_MODELS, type Env, type Route, type KeyName } from '../../_lib';
 
-const NV = 'https://integrate.api.nvidia.com/v1';
+const DIFFS = ['auto', 'easy', 'standard', 'hard'];
 const p50 = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
 
 // Admin: Cloudflare Access JWT (header or cookie), or a verified Firebase sign-in on the ADMIN_EMAIL list.
@@ -14,7 +14,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
   const body = m === 'POST' ? await request.json<any>().catch(() => ({})) : {};
 
   if (path === 'state' && m === 'GET') {
-    const k = await getSetting<any>(env, 'nvidia_key', null);
+    const k = await getSetting<any>(env, 'nvidia_key', null), ok = await getSetting<any>(env, 'opencode_key', null);
     const users = (await env.DB.prepare(`SELECT u.uid,u.email,u.provider,u.human,u.disabled,u.created_at,u.last_seen,u.plan,u.custom_limit,u.streak_days,u.target_band,
       (SELECT COUNT(*) FROM attempts a WHERE a.uid=u.uid) writing,
       (SELECT COUNT(*) FROM skill_attempts s WHERE s.uid=u.uid AND s.skill='reading') reading,
@@ -39,24 +39,36 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
         r2: !!env.AUDIO, ai: !!env.AI, adminEmails: String(env.ADMIN_EMAIL || '').split(',').filter(Boolean).length,
         rows: { users: await count('users'), attempts: await count('attempts'), skill_attempts: await count('skill_attempts'), vocab_bank: await count('vocab_bank'), question_reports: await count('question_reports') },
       },
-      key: k ? { last4: k.last4, at: k.at } : null, routes: await getSetting(env, 'routes', DEFAULT_ROUTES), stats,
+      key: k ? { last4: k.last4, at: k.at } : null, ocKey: ok ? { last4: ok.last4, at: ok.at } : null,
+      ocBase: await getSetting(env, 'opencode_base', OPENCODE_BASE), difficulty: await getSetting(env, 'writing_difficulty', 'auto'), routes: await getSetting(env, 'routes', DEFAULT_ROUTES), stats,
       limits: await getLimits(env), users, log, reports, usedToday: used, workersAi: WORKERS_AI,
     });
   }
+  // body.provider: 'nvidia' (default) or 'opencode'
   if (path === 'key' && m === 'POST') {
-    const key = String(body.key || '').trim();
-    if (!/^nvapi-[\w-]{20,}$/.test(key)) return fail(400, 'That does not look like an NVIDIA key (nvapi-…).');
-    await saveKey(env, key);
+    const key = String(body.key || '').trim(), oc = body.provider === 'opencode';
+    if (oc ? !/^[\w-]{16,200}$/.test(key) : !/^nvapi-[\w-]{20,}$/.test(key)) return fail(400, oc ? 'That does not look like an OpenCode API key.' : 'That does not look like an NVIDIA key (nvapi-…).');
+    await saveKey(env, key, (oc ? 'opencode_key' : 'nvidia_key') as KeyName);
     return json({ ok: true, last4: key.slice(-4) });
   }
   if (path === 'key/test' && m === 'POST') {
-    const key = await loadKey(env).catch(() => null);
-    if (!key) return fail(400, 'No key saved yet.');
-    const model = String(body.model || DEFAULT_ROUTES[0].id);
+    const id = String(body.model || DEFAULT_ROUTES[0].id), ep = await upstream(env, id);
+    if (!ep.key) return fail(400, `No ${ep.label} key saved yet.`);
     const t = Date.now();
-    const r = await fetch(`${NV}/chat/completions`, { method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model, messages: [{ role: 'user', content: 'Reply with the word OK.' }], max_tokens: 16 }) });
-    return json({ ok: r.ok, status: r.status, ms: Date.now() - t, model, detail: r.ok ? '' : (await r.text()).slice(0, 300) });
+    const r = await fetch(ep.url, { method: 'POST', headers: { authorization: `Bearer ${ep.key}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ model: ep.model, messages: [{ role: 'user', content: 'Reply with the word OK.' }], max_tokens: 16 }) });
+    return json({ ok: r.ok, status: r.status, ms: Date.now() - t, model: id, detail: r.ok ? '' : (await r.text()).slice(0, 300) });
+  }
+  if (path === 'opencode' && m === 'POST') {
+    const base = String(body.base || OPENCODE_BASE).trim();
+    if (!/^https:\/\/[\w.-]+(\/[\w./-]*)?$/.test(base)) return fail(400, 'Base URL must be an https address.');
+    await setSetting(env, 'opencode_base', base.replace(/\/$/, ''));
+    return json({ ok: true });
+  }
+  if (path === 'difficulty' && m === 'POST') {
+    const d = DIFFS.includes(body.difficulty) ? body.difficulty : 'auto';
+    await setSetting(env, 'writing_difficulty', d);
+    return json({ ok: true, difficulty: d });
   }
   if (path === 'speaking/test' && m === 'POST') {
     const t = Date.now();
@@ -65,10 +77,11 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
     return json({ ok: !!r, route: r?.route || null, ms: Date.now() - t, sample: r?.text.slice(0, 300) || '' });
   }
   if (path === 'models' && m === 'GET') {
-    const key = await loadKey(env).catch(() => null);
-    const r = await fetch(`${NV}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {} });
-    if (!r.ok) return fail(502, `NVIDIA returned ${r.status}.`);
-    const ids: string[] = ((await r.json<any>()).data || []).map((x: any) => String(x.id)).sort();
+    const oc = url.searchParams.get('provider') === 'opencode';
+    const key = await loadKey(env, oc ? 'opencode_key' : 'nvidia_key').catch(() => null);
+    const r = await fetch(oc ? OPENCODE_MODELS : `${NVIDIA_BASE}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {} });
+    if (!r.ok) return fail(502, `${oc ? 'OpenCode' : 'NVIDIA'} returned ${r.status}.`);
+    const ids: string[] = ((await r.json<any>()).data || []).map((x: any) => (oc ? 'opencode/' : '') + String(x.id)).sort();
     return json(ids);
   }
   if (path === 'routes' && m === 'POST') {

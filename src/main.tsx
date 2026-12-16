@@ -11,5 +11,7 @@ import './lib/theme';
 import { render } from 'preact';
 import { App } from './app';
 import { installShortcuts } from './components/CommandPalette';
+import { initPwa } from './lib/pwa';
 installShortcuts();
+initPwa();
 render(<App />, document.getElementById('app')!);

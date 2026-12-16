@@ -4,8 +4,7 @@ import '../../styles/speaking.css';
 import { nav, query } from '../../lib/router';
 import { api, fmtClock, fmtDate, fmtBand } from '../../lib/api';
 import { loadProfile, profile } from '../../lib/profile';
-import { loadAllListening } from '../../lib/content';
-import { clip, playClip, say } from '../../lib/audio';
+import { say } from '../../lib/audio';
 import { Icon } from '../../components/Icon';
 import { Seg, toast, useTitle, Meter } from '../../components/ui';
 import {
@@ -13,31 +12,28 @@ import {
   fillerCount, bundle, examinerPrompt, type CueCard, type Contour,
 } from '../../../shared/speaking';
 import { speakingBand } from '../../../shared/bands';
-import type { ListeningPart } from '../../../shared/exam';
 
-type Tab = 'playbook' | 'cue' | 'lab' | 'shadow' | 'coach';
-const TABS: [Tab, string][] = [['playbook', 'Playbooks'], ['cue', 'Cue card studio'], ['lab', 'Pronunciation lab'], ['shadow', 'Shadowing'], ['coach', 'Coach & examiner']];
+type Tab = 'playbook' | 'cue' | 'lab' | 'examiners';
+const TABS: [Tab, string][] = [['playbook', 'Playbooks'], ['cue', 'Cue card studio'], ['lab', 'Pronunciation lab'], ['examiners', 'AI examiners']];
 
 export function Speaking() {
   useTitle('Speaking');
-  const tab = (query().get('tab') as Tab) || 'playbook';
-  const [handoff, setHandoff] = useState<{ part: number; question: string; answer: string } | null>(null);
+  const raw = query().get('tab'), tab: Tab = raw === 'coach' || raw === 'shadow' ? 'examiners' : (raw as Tab) || 'playbook';
   const go = (t: Tab) => nav(`/speaking?tab=${t}`);
   const est = profile.value?.skills.speaking;
   return <div class="wrap page speak">
     <header class="pagehead">
       <div><p class="eyebrow pen">Speaking · Parts 1, 2 and 3</p><h1>Speaking studio</h1>
-        <p class="muted">Structure for every part, a timed cue-card simulator, a pronunciation lab and a coach that rewrites your answer at Band 8. Recordings stay on this device.</p></div>
-      <div class="kpi"><span class="eyebrow">Logged band</span><span class="stamp">{fmtBand(est?.band)}</span><span class="small muted">{est?.n ? 'from your self-reports' : 'Log one in Coach & examiner'}</span></div>
+        <p class="muted">Structure for every part, a timed cue-card simulator, a pronunciation lab, and free AI examiners to talk to. Recordings stay on this device.</p></div>
+      <div class="kpi"><span class="eyebrow">Logged band</span><span class="stamp">{fmtBand(est?.band)}</span><span class="small muted">{est?.n ? 'from your self-reports' : 'Log one under AI examiners'}</span></div>
     </header>
     <div class="tabsline" role="tablist" aria-label="Speaking tools">
       {TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => go(k)}>{l}</button>)}
     </div>
     {tab === 'playbook' && <Playbooks />}
-    {tab === 'cue' && <CueStudio onUpgrade={h => { setHandoff(h); go('coach'); }} />}
+    {tab === 'cue' && <CueStudio onExaminer={() => go('examiners')} />}
     {tab === 'lab' && <Lab />}
-    {tab === 'shadow' && <Shadow />}
-    {tab === 'coach' && <Coach handoff={handoff} />}
+    {tab === 'examiners' && <Examiners />}
   </div>;
 }
 
@@ -104,7 +100,7 @@ function useDictation() {
 const wordCount = (s: string) => (s.match(/\S+/g) || []).length;
 
 // ---------- Cue card studio ----------
-function CueStudio({ onUpgrade }: { onUpgrade: (h: { part: number; question: string; answer: string }) => void }) {
+function CueStudio({ onExaminer }: { onExaminer: () => void }) {
   const q = query();
   const [theme, setTheme] = useState('All');
   const pool = CUE_CARDS.filter(c => theme === 'All' || c.theme === theme);
@@ -172,7 +168,7 @@ function CueStudio({ onUpgrade }: { onUpgrade: (h: { part: number; question: str
         {Object.keys(fillers).length > 0 && <p class="small">Fillers: {Object.entries(fillers).map(([k, v]) => `“${k}” ×${v}`).join(', ')}. Replace them with a short pause: silence sounds more fluent than “um”.</p>}
         {dict.text && <details><summary>Transcript ({wordCount(dict.text)} words)</summary><p class="livetext">{dict.text}</p></details>}
         <div class="row" style="margin-top:12px">
-          {dict.text && <button class="btn pen" onClick={() => onUpgrade({ part: 2, question: card.topic, answer: dict.text })}>Upgrade this answer</button>}
+          <button class="btn pen" onClick={onExaminer}>Get it marked by an AI examiner</button>
           <button class="btn ghost" onClick={() => startPrep()}>Same card again</button>
           <button class="btn ghost" onClick={() => setStage('pick')}>Another card</button>
         </div>
@@ -243,77 +239,30 @@ function Pairs() {
   </div>;
 }
 
-// ---------- Shadowing ----------
-function Shadow() {
-  const [parts, setParts] = useState<{ id: string; label: string; p: ListeningPart }[]>([]), [sel, setSel] = useState(0), [i, setI] = useState(0), [rate, setRate] = useState(0.9);
-  const [busy, setBusy] = useState(false);
-  const rec = useRecorder(), el = useRef(new Audio()), ctl = useRef<AbortController | null>(null);
-  useEffect(() => { loadAllListening().then(ts => setParts(ts.flatMap(t => t.parts.filter(p => p.n === 2 || p.n === 4).map(p => ({ id: t.id, label: `${t.title} · Part ${p.n}: ${p.title}`, p }))))); }, []);
-  useEffect(() => () => ctl.current?.abort(), []);
-  if (!parts.length) return <p class="muted" aria-busy="true">Loading monologues…</p>;
-  const cur = parts[sel], line = cur.p.script[Math.min(i, cur.p.script.length - 1)];
-  const voice = cur.p.speakers.find(s => s.id === line.speaker)?.voice || 'pandora';
-  const play = async () => {
-    ctl.current?.abort(); const c = new AbortController(); ctl.current = c; setBusy(true);
-    const cl = await clip(line.text, voice, { testId: cur.id, part: cur.p.n, lineId: line.id, firstLineId: cur.p.script[0].id });
-    await playClip(el.current, cl, line.text, voice, rate, c.signal); setBusy(false);
-  };
-  return <div class="studio">
-    <div class="studio-l">
-      <label class="field"><span class="small muted">Monologue</span>
-        <select value={sel} onChange={e => { setSel(+e.currentTarget.value); setI(0); rec.clear(); }}>{parts.map((x, k) => <option key={k} value={k}>{x.label}</option>)}</select></label>
-      <div class="shadowline"><p class="eyebrow">Chunk {i + 1} of {cur.p.script.length}</p><p class="sent">{line.text}</p></div>
-      <div class="row">
-        <button class="btn" onClick={play} disabled={busy}><Icon name="play" size={16} />{busy ? 'Playing…' : 'Play model'}</button>
-        <Seg label="Speed" value={String(rate)} onChange={v => setRate(+v)} options={[['0.8', '0.8×'], ['0.9', '0.9×'], ['1', '1×'], ['1.1', '1.1×']]} />
-        <button class="iconbtn" onClick={() => { setI(Math.max(0, i - 1)); rec.clear(); }} aria-label="Previous chunk"><Icon name="back" /></button>
-        <button class="iconbtn" onClick={() => { setI(Math.min(cur.p.script.length - 1, i + 1)); rec.clear(); }} aria-label="Next chunk"><Icon name="arrow" /></button>
-      </div>
-    </div>
-    <div class="studio-r"><div class="timerbox">
-      <p class="eyebrow">Your turn</p>
-      <ol class="steps-sm"><li>Play the model twice, reading along.</li><li>Record yourself saying it at the same speed, copying stress and pauses.</li><li>Play both back and compare.</li></ol>
-      <div class="row">{rec.on ? <button class="btn pen" onClick={rec.stop}><Icon name="stop" size={16} />Stop</button> : <button class="btn pen" onClick={rec.start}><Icon name="record" size={16} />Record</button>}</div>
-      {rec.err && <p class="small err">{rec.err}</p>}
-      {rec.url && <><p class="small muted" style="margin:12px 0 4px">You</p><audio controls src={rec.url} style="width:100%" /></>}
-    </div></div>
-  </div>;
-}
+// ---------- AI examiners: free outside tools (checked Dec 2026), the examiner script, and the band log ----------
+const TOOLS: { name: string; by: string; url: string; free: string; good: string; how: string }[] = [
+  { name: 'Speak & Improve', by: 'Cambridge University', url: 'https://speakandimprove.com/', free: 'Free, no account needed',
+    good: 'Short spoken tasks with instant level feedback and pronunciation notes, from the people behind Cambridge English.', how: 'Open Speaking practice, answer each question aloud, then read the feedback on fluency and pronunciation. Do 2-3 sessions a week.' },
+  { name: 'SmallTalk2Me', by: 'IELTS mock', url: 'https://smalltalk2.me/ielts', free: 'Free mock test',
+    good: 'A full three-part speaking mock that ends with an estimated band and a breakdown by criterion.', how: 'Run the free IELTS Speaking mock in a quiet room, then log its four criterion scores below.' },
+  { name: 'TalkDrill', by: 'AI speaking partner', url: 'https://www.talkdrill.com/', free: 'Free daily minutes',
+    good: 'Open conversation with an AI that corrects grammar and word choice as you go.', how: 'Pick an IELTS topic, talk for 5 minutes, and copy any corrected phrases into your vocab bank.' },
+  { name: 'SpeakShark', by: 'AI examiner', url: 'https://speakshark.com', free: '3 free sessions a day',
+    good: 'Examiner-style interviews with band estimates per answer.', how: 'Use one session for Part 2 and one for Part 3 each day; keep answers to the timings in the Playbooks.' },
+];
+const VOICE: [string, string][] = [['Gemini Live', 'https://gemini.google.com/'], ['ChatGPT voice', 'https://chatgpt.com/'], ['Copilot voice', 'https://copilot.microsoft.com/']];
 
-// ---------- Coach: upgrader, external examiner, band log ----------
-type Upg = { estimate: Record<string, number | null>; upgraded: string; phrases: { original: string; upgrade: string; note: string }[]; grammar: { original: string; fix: string; note: string }[]; signposts: string[]; tip: string; route: string };
-function Coach({ handoff }: { handoff: { part: number; question: string; answer: string } | null }) {
-  const [part, setPart] = useState(String(handoff?.part || 1)), [question, setQuestion] = useState(handoff?.question || ''), [answer, setAnswer] = useState(handoff?.answer || '');
-  const [res, setRes] = useState<Upg | null>(null), [busy, setBusy] = useState(false), [err, setErr] = useState('');
-  const dict = useDictation();
-  useEffect(() => { if (dict.text) setAnswer(dict.text); }, [dict.text]);
-  const run = () => { setBusy(true); setErr(''); setRes(null); api<Upg>('/api/speaking/upgrade', { part: +part, question, answer }).then(r => { setRes(r); loadProfile(); }).catch(e => setErr(e.message)).finally(() => setBusy(false)); };
-  const saveVocab = (original: string, upgrade: string, note: string) => api('/api/vocab', { source_skill: 'speaking', original, upgrade, note }).then(() => toast('Saved to your vocabulary bank.')).catch(e => toast(e.message));
+function Examiners() {
   return <div class="coach">
-    <section class="coach-up">
-      <h2 class="h-sec">Upgrade my answer</h2>
-      <div class="row" style="align-items:center"><Seg label="Part" value={part} onChange={setPart} options={[['1', 'Part 1'], ['2', 'Part 2'], ['3', 'Part 3']]} /></div>
-      <label class="field" style="margin-top:12px"><span class="small muted">Question (optional)</span><input type="text" value={question} onInput={e => setQuestion(e.currentTarget.value)} placeholder="e.g. Do you prefer mornings or evenings?" /></label>
-      <label class="field"><span class="small muted">Your answer, as you would say it</span>
-        <textarea class="input" rows={6} value={answer + (dict.on && dict.interim ? ' ' + dict.interim : '')} onInput={e => setAnswer(e.currentTarget.value)} placeholder="Type it, or press Dictate and speak." /></label>
-      <div class="row">
-        <button class="btn pen" disabled={busy || wordCount(answer) < 12} onClick={run}>{busy ? 'Coaching…' : 'Upgrade to Band 8'}</button>
-        {dict.supported && <button class="btn ghost" onClick={() => (dict.on ? dict.stop() : (dict.setText(''), dict.start()))}><Icon name={dict.on ? 'stop' : 'speaking'} size={16} />{dict.on ? 'Stop dictation' : 'Dictate'}</button>}
-        <span class="small muted">Uses one of today's markings.</span>
-      </div>
-      {err && <p class="err" role="alert">{err}</p>}
-      {res && <div class="upg">
-        <div class="estrow">{(['FC', 'LR', 'GRA'] as const).map(k => <div key={k}><b>{res.estimate[k] ?? '–'}</b><span>{k === 'FC' ? 'Fluency' : k === 'LR' ? 'Vocabulary' : 'Grammar'}</span></div>)}
-          <div><b>–</b><span>Pronunciation (not judged from text)</span></div></div>
-        <p class="eyebrow">Band 8 version</p>
-        <blockquote class="upgraded">{res.upgraded}<button class="iconbtn" aria-label="Listen" onClick={() => say(res.upgraded, 'pandora')}><Icon name="volume" /></button></blockquote>
-        {res.tip && <p class="note-box"><b>Biggest win:</b> {res.tip}</p>}
-        {res.phrases.length > 0 && <><p class="eyebrow">Phrase upgrades</p><ul class="phr">{res.phrases.map((p, i) => <li key={i}>
-          <span class="orig">{p.original}</span><Icon name="arrow" size={14} /><span class="up">{p.upgrade}</span>
-          <span class="small muted">{p.note}</span><button class="btn ghost sm" onClick={() => saveVocab(p.original, p.upgrade, p.note)}><Icon name="plus" size={14} />Vocab bank</button></li>)}</ul></>}
-        {res.grammar.length > 0 && <><p class="eyebrow">Grammar</p><ul class="phr">{res.grammar.map((g, i) => <li key={i}><span class="orig">{g.original}</span><Icon name="arrow" size={14} /><span class="up">{g.fix}</span><span class="small muted">{g.note}</span></li>)}</ul></>}
-        {res.signposts.length > 0 && <p><span class="eyebrow">Signposts to borrow </span>{res.signposts.map((s, i) => <span class="badge" key={i} style="margin:2px">{s}</span>)}</p>}
-      </div>}
+    <section>
+      <h2 class="h-sec"><Icon name="globe" size={18} />Free AI examiners <span class="small muted">talk to a real voice; log the band here</span></h2>
+      <div class="tools">{TOOLS.map(t => <article class="tool" key={t.name}>
+        <div class="tool-h"><div><h3>{t.name}</h3><p class="small muted">{t.by}</p></div><span class="badge ok">{t.free}</span></div>
+        <p>{t.good}</p>
+        <p class="small"><b>How to use it:</b> {t.how}</p>
+        <a class="btn ghost sm" href={t.url} target="_blank" rel="noopener noreferrer">Open {t.name}<Icon name="external" size={14} /></a>
+      </article>)}</div>
+      <p class="small muted" style="margin-top:12px">Free limits are set by each provider and can change. Bandmate is not linked to any of them.</p>
     </section>
     <aside class="coach-side">
       <Examiner />
@@ -329,7 +278,8 @@ function Examiner() {
   const copy = () => navigator.clipboard.writeText(prompt).then(() => toast('Examiner prompt copied. Paste it into a voice chat.'));
   return <section class="card">
     <h3>Full mock with a voice examiner</h3>
-    <p class="small muted">Copy a strict examiner script into Gemini Live or ChatGPT voice mode for an 11–14 minute test, then log the bands it gives you below.</p>
+    <p class="small muted">Any voice assistant can play the examiner. Copy this strict script, open one of these in voice mode, paste it, and talk for 11–14 minutes:</p>
+    <p class="small">{VOICE.map(([n, u], i) => <>{i ? ' · ' : ''}<a key={n} href={u} target="_blank" rel="noopener noreferrer">{n}</a></>)}</p>
     <p class="small"><b>Part 1:</b> {b.p1.map(t => t.topic).join(', ')}<br /><b>Part 2:</b> {b.card.topic}</p>
     <div class="row"><button class="btn" onClick={copy}><Icon name="copy" size={16} />Copy examiner prompt</button><button class="btn ghost sm" onClick={() => setSeed(Date.now())}><Icon name="refresh" size={14} />New topics</button></div>
     <details style="margin-top:10px"><summary class="small">Preview the prompt</summary><pre class="pre">{prompt}</pre></details>
