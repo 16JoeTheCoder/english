@@ -194,7 +194,7 @@ export function Landing() {
       <dl>
         <div><dt>Are the bands accurate?</dt><dd>Reading and Listening use the standard raw-score conversion. Writing is marked against the public band descriptors by a strict model whose every note must quote your essay. Treat all of it as a practice estimate, not an official score.</dd></div>
         <div><dt>Where does the content come from?</dt><dd>Every passage, recording script and question is written for Bandmate. Nothing is copied from past papers.</dd></div>
-        <div><dt>Does my voice get uploaded?</dt><dd>No. Speaking recordings and live transcripts stay in your browser. Only text you choose to send for coaching leaves your device.</dd></div>
+        <div><dt>Does my voice get uploaded?</dt><dd>No. Speaking recordings and live transcripts stay in your browser. For marking, you talk to a free AI examiner of your choice and log the band here.</dd></div>
         <div><dt>General Training?</dt><dd>Not yet. Bandmate covers the Academic module only.</dd></div>
       </dl>
     </section>

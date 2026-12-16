@@ -93,3 +93,10 @@
   .phr li { grid-template-columns: 1fr; } .phr li svg { display: none; } .phr li .small, .phr li .btn { grid-column: 1; grid-row: auto; justify-self: start; }
   .cuecard { padding: 18px; }
 }
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.tool { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.tool p { margin: 0; }
+.tool-h { display: flex; flex-direction: column-reverse; gap: 8px; align-items: flex-start; }
+.tool-h p { margin: 0; }
+.tool h3 { margin: 0; font-size: 1.1rem; }
+.tool .btn { align-self: flex-start; margin-top: auto; gap: 6px; }
