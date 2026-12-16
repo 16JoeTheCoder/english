@@ -8,7 +8,13 @@ const cache = new Map<string, Promise<Clip>>();
 const partHasR2 = new Map<string, Promise<boolean>>();
 export const r2Key = (testId: string, part: number, lineId: string) => `listening/${testId}/p${part}/${lineId}.mp3`;
 
+// At most 4 synthesis requests in flight; the rest queue in order, so the next line to play is always first.
+let busy = 0; const q: (() => void)[] = [];
+const slot = () => new Promise<void>(res => { if (busy < 4) { busy++; res(); } else q.push(() => { busy++; res(); }); });
+const release = () => { busy--; q.shift()?.(); };
+
 async function aura(text: string, voice: string): Promise<string | null> {
+  await slot();
   try {
     const t = await token();
     if (!t) return null;
@@ -16,7 +22,7 @@ async function aura(text: string, voice: string): Promise<string | null> {
     if (!r.ok) return null;
     const b = await r.blob();
     return b.size > 200 ? URL.createObjectURL(b) : null;
-  } catch { return null; }
+  } catch { return null; } finally { release(); }
 }
 
 /** Resolve one line to a playable source. `r2Part` names the test part so pre-rendered files are used when present. */
@@ -29,7 +35,11 @@ export function clip(text: string, voice: string, r2Part?: { testId: string; par
         const pk = `${r2Part.testId}/${r2Part.part}`;
         let has = partHasR2.get(pk);
         if (!has) { has = fetch('/api/audio/' + r2Key(r2Part.testId, r2Part.part, r2Part.firstLineId), { method: 'HEAD' }).then(r => r.ok).catch(() => false); partHasR2.set(pk, has); }
-        if (await has) return { url: '/api/audio/' + r2Key(r2Part.testId, r2Part.part, r2Part.lineId), source: 'r2' as Source };
+        if (await has) {
+          const url = '/api/audio/' + r2Key(r2Part.testId, r2Part.part, r2Part.lineId);
+          fetch(url, { priority: 'low' } as RequestInit).catch(() => {}); // warm the HTTP cache so playback starts at once
+          return { url, source: 'r2' as Source };
+        }
       }
       const u = await aura(text, voice);
       return u ? { url: u, source: 'aura' as Source } : { source: 'browser' as Source };

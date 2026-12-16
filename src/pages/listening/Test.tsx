@@ -64,7 +64,10 @@ function Runner({ t, drill, baseId }: { t: LT; drill?: string; baseId: string })
     const l = p.script[j], v = p.speakers.find(x => x.id === l.speaker)?.voice || 'pandora';
     return { l, v, c: clip(l.text, v, { testId: baseId, part: p.n, lineId: l.id, firstLineId: p.script[0].id }) };
   };
-  const prefetch = (p: ListeningPart, j: number) => { for (let k = j; k < Math.min(p.script.length, j + 4); k++) lineClip(p, k); };
+  /** Queue the next n lines (cached promises, so repeats are free; the audio module caps parallel requests). */
+  const prefetch = (p: ListeningPart, j: number, n = 6) => { for (let k = j; k < Math.min(p.script.length, j + n); k++) lineClip(p, k); };
+  // Warm the opening lines while the candidate reads the instructions, so the first Play starts at once.
+  useEffect(() => { const p = t.parts[s.part]; if (p) prefetch(p, Math.max(0, line), 3); }, [t.id, s.part]);
 
   /** Play lines of a part from j; in practice, stops at the part's end. */
   async function playFrom(pi: number, j: number, signal: AbortSignal, r = rate) {
@@ -86,7 +89,7 @@ function Runner({ t, drill, baseId }: { t: LT; drill?: string; baseId: string })
     ctl.current?.abort(); const c = new AbortController(); ctl.current = c;
     save({ stage: 'running' });
     for (let pi = fromPart; pi < t.parts.length && !c.signal.aborted; pi++) {
-      save({ part: pi }); setLine(-1); setPhase('prep'); prefetch(t.parts[pi], 0);
+      save({ part: pi }); setLine(-1); setPhase('prep'); prefetch(t.parts[pi], 0, 999);
       for (let k = t.parts[pi].prepSeconds; k > 0 && !c.signal.aborted; k--) { setCount(k); await wait(1000, c.signal); }
       setPhase('audio'); setPlaying(true);
       await playFrom(pi, 0, c.signal, 1);

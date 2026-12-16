@@ -19,7 +19,7 @@ async function toBytes(res: any): Promise<ArrayBuffer | null> {
   return null;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   const acc = await account(request, env);
   if (acc instanceof Response) return acc;
   const b = await request.json<any>().catch(() => ({}));
@@ -34,9 +34,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     if (hit) return new Response(hit.body, { headers: { ...headers, 'x-tts': 'cache' } });
   }
   const day = today(), cap = (await getLimits(env)).tts;
-  const n = (await env.DB.prepare('SELECT n FROM tts_usage WHERE uid=? AND day=?').bind(acc.u.uid, day).first<any>())?.n || 0;
-  if (n >= cap) return fail(429, 'Daily audio limit reached; using your browser voice instead.');
-  await env.DB.prepare('INSERT INTO tts_usage (uid,day,n) VALUES (?,?,1) ON CONFLICT(uid,day) DO UPDATE SET n=n+1').bind(acc.u.uid, day).run();
+  // One round trip: bump and read the counter together.
+  const n = (await env.DB.prepare('INSERT INTO tts_usage (uid,day,n) VALUES (?,?,1) ON CONFLICT(uid,day) DO UPDATE SET n=n+1 RETURNING n').bind(acc.u.uid, day).first<any>())?.n || 1;
+  if (n > cap) return fail(429, 'Daily audio limit reached; using your browser voice instead.');
 
   let bytes: ArrayBuffer | null = null;
   try {
@@ -46,6 +46,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return fail(502, 'Speech synthesis is unavailable: ' + String(e?.message || e).slice(0, 120));
   }
   if (!bytes || bytes.byteLength < 200) return fail(502, 'Speech synthesis returned no audio.');
-  if (env.AUDIO) await env.AUDIO.put(key, bytes, { httpMetadata: { contentType: 'audio/mpeg' } }).catch(() => {});
+  // Cache in R2 after the response goes out, so the first play doesn't wait on the write.
+  if (env.AUDIO) waitUntil(env.AUDIO.put(key, bytes, { httpMetadata: { contentType: 'audio/mpeg' } }).catch(() => {}));
   return new Response(bytes, { headers: { ...headers, 'x-tts': 'fresh' } });
 };
