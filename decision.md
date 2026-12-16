@@ -11,3 +11,10 @@
 2026-12-14. Workers free plan has 10ms CPU, so the server only pipes the model's stream; the browser parses it and the server validates the final JSON on save.
 2026-12-14. Bands are computed in code, never trusted from the model: criteria whole numbers, task = mean rounded to the half, Writing = (T1 + 2xT2)/3. Notes whose quote is not in the essay are dropped.
 2026-12-14. Limits: 5 gradings per user per day, 150 site-wide (UTC day, resets 07:00 Jakarta), editable in /admin.
+2026-12-16. Look v3 "highlighter": yellow accent (#FFCF33, ink text on it; pen #8A6200 for text), soft paper gradient and dot grid, content capped at --maxw with side gutters.
+2026-12-16. Gamification is computed from existing attempt rows (shared/game.ts): XP, 10 levels, 9 badges, 3 weekly quests. No new tables, so it can never drift from the record.
+2026-12-16. Grader providers: NVIDIA Build and OpenCode Zen (OpenAI-compatible, key stored encrypted like NVIDIA's). Route ids starting "opencode/" go to Zen; the fallback chain order is unchanged.
+2026-12-16. Writing difficulty (admin: auto/easy/standard/hard) picks the prompt pool and adds a feedback-register note to the grader. Bands always use the same descriptors. Auto: under 6 easy, 7+ hard.
+2026-12-16. Speaking marking moved out: the app lists verified free AI examiners and keeps the copy-paste examiner prompt and band log. Shadowing, coach and /api/speaking/upgrade removed.
+2026-12-16. Installable PWA. The service worker never caches /api or Firebase paths; pages are network-first, hashed assets cache-first.
+2026-12-16. Mobile signed-in nav is a bottom bar: Desk, Reading, centre Search (command palette), Writing, More sheet.

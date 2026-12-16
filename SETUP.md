@@ -56,6 +56,27 @@ Cloudflare: the account that owns the josefyang.com zone. Site: https://english.
    and which grader marked it (shown on the result). Then switch Nemotron off, grade again, and confirm Inkling marks it.
 6. Switch both NVIDIA models off and grade once to confirm Workers AI works, then switch them back on.
 
+## 4. Phase 2 update (2026-12-16)
+
+No new D1 migrations: make sure `0001` and `0002` are applied (`npm run db:migrate` is idempotent). New settings
+(`opencode_key`, `opencode_base`, `writing_difficulty`) are created at runtime from /admin. No new secrets.
+
+1. Build and deploy as in step 2.6. `public/_headers` serves `/sw.js` with `no-cache`; keep it.
+2. OpenCode (optional): in /admin > Model providers > OpenCode Zen, paste a key from opencode.ai/auth (Zen needs a
+   credit balance), press Test key, then add an `opencode/...` model to the grader order. The key is stored AES-GCM
+   encrypted with MASTER_KEY, like the NVIDIA key.
+3. `/api/speaking/upgrade` was removed; nothing else calls it.
+
+Smoke test (report each):
+1. `GET /api/me` signed in returns `counts`, `history` and `writing_level`.
+2. /admin: switch Writing difficulty to Easy, open /write/2 and see "Easier"; set it back to Auto.
+3. /admin: Test the whole chain passes with the current order.
+4. Desk shows level, XP, quests, badges and the band history chart.
+5. /speaking?tab=examiners lists the four free tools; Copy examiner prompt works.
+6. Listening Part 1 starts audio within about a second of pressing play.
+7. `/manifest.webmanifest`, `/sw.js` and `/icons/icon-192.png` return 200; Chrome on Android offers Install;
+   on a phone the signed-in bottom bar shows Search in the centre.
+
 ## Local dev
 
 `cp .dev.vars.example .dev.vars`, `npm run build`, `npx wrangler pages dev dist --d1 DB=bandmate`.
