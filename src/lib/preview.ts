@@ -29,8 +29,9 @@ const users = Array.from({ length: 6 }, (_, i) => ({ uid: 'u' + i, email: ['ana@
 const admin = {
   me: { email: 'preview@bandmate.test', via: 'cf-access' },
   health: { accessConfigured: true, masterKey: true, nvidia: '9f2c', r2: true, ai: true, adminEmails: 2, rows: { users: 6, attempts: 41, skill_attempts: 58, vocab_bank: 17, question_reports: 2 } },
-  key: { last4: '9f2c', at: now - 5 * day }, ocKey: null, ocBase: 'https://opencode.ai/inference/openai/v1', difficulty: 'auto', workersAi: 'workers-ai/@cf/openai/gpt-oss-120b',
-  routes: [{ id: 'opencode/kimi-k2.6', on: true }, { id: 'nvidia/nemotron-3-super-120b-a12b', on: true }, { id: 'thinkingmachines/inkling-2-small', on: true }, { id: 'workers-ai/@cf/openai/gpt-oss-120b', on: true }],
+  key: { last4: '9f2c', at: now - 5 * day }, ocKey: null, ocBase: 'https://opencode.ai/zen/go/v1', difficulty: 'auto', workersAi: 'workers-ai/@cf/openai/gpt-oss-120b',
+  routes: [{ id: 'thinkingmachines/inkling-2-small', on: true }, { id: 'nvidia/nemotron-3.5-lightning-30b-a3b', on: true }, { id: 'opencode/mimo-v2.6-flash-free', on: true }, { id: 'qwen/qwen4-35b-a3b', on: false }, { id: 'workers-ai/@cf/openai/gpt-oss-120b', on: true }],
+  defaults: [{ id: 'thinkingmachines/inkling-2-small', on: true }, { id: 'nvidia/nemotron-3.5-lightning-30b-a3b', on: true }, { id: 'qwen/qwen4-35b-a3b', on: true }, { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', on: true }, { id: 'minimaxai/minimax-m3.1-flash', on: true }, { id: 'workers-ai/@cf/openai/gpt-oss-120b', on: true }],
   stats: { 'nvidia/nemotron-3-super-120b-a12b': { calls: 34, errors: 2, p50: 24100 }, 'workers-ai/@cf/openai/gpt-oss-120b': { calls: 3, errors: 0, p50: 11800 } },
   limits: { free: 5, pro: 25, global: 150, tts: 400 }, users, usedToday: 9,
   log: [{ route: 'nvidia/nemotron-3-super-120b-a12b', ok: 1, error: null, ms: 23011, created_at: now - 600e3, email: 'ana@example.com' }, { route: 'thinkingmachines/inkling-2-small', ok: 0, error: 'HTTP 503', ms: 2011, created_at: now - 900e3, email: 'budi@example.com' }],
@@ -43,6 +44,14 @@ const vocab = [
   { id: 'v3', source_skill: 'writing', original: 'show this is true', upgrade: 'bear this out', note: 'Academic phrasal verb for evidence.', mastered: 1, created_at: now - 6 * day },
 ];
 
+const ess = 'Some people believe that university should be free for every student.\n\nIn my opinion, this is partly true because education helps the whole society.';
+const bench = {
+  samples: [{ id: 1, task: 'T2', prompt_id: 'e1', expected: 7, label: 'Official band 7 sample', essay: ess, created_at: now - day }, { id: 2, task: 'T2', prompt_id: 'e2', expected: 5, label: 'Weak band 5', essay: ess, created_at: now - day }],
+  runs: [{ id: 1, sample_id: 1, route: 'thinkingmachines/inkling-2-small', expected: 7, band: 7, bands: '{"TR":7,"CC":7,"LR":7,"GRA":7}', ok: 1, ms: 21400, error: null },
+    { id: 2, sample_id: 1, route: 'nvidia/nemotron-3.5-lightning-30b-a3b', expected: 7, band: 6, bands: '{"TR":6,"CC":6,"LR":6,"GRA":6}', ok: 1, ms: 9800, error: null },
+    { id: 3, sample_id: 2, route: 'thinkingmachines/inkling-2-small', expected: 5, band: 5.5, bands: '{"TR":6,"CC":5,"LR":5,"GRA":6}', ok: 1, ms: 18800, error: null },
+    { id: 4, sample_id: 2, route: 'nvidia/nemotron-3.5-lightning-30b-a3b', expected: 5, band: null, bands: null, ok: 0, ms: 100000, error: 'unreadable JSON' }],
+};
 export function fixture(method: string, path: string): any {
   const p = path.split('?')[0];
   if (p === '/api/me') return method === 'GET' ? profile : { ok: true };
@@ -51,6 +60,8 @@ export function fixture(method: string, path: string): any {
   if (p === '/api/vocab') return method === 'GET' ? vocab : { ok: true };
   if (p === '/api/drafts') return null;
   if (p === '/api/admin/state') return admin;
+  if (p === '/api/admin/bench') return bench;
+  if (p === '/api/admin/bench/raw') return { raw: '{"bands":{"TR":7,"CC":7,"LR":6,"GRA":7},"notes":[]}' };
   if (p.startsWith('/api/admin/user/activity')) return { attempts: profile.activity, weak: profile.weak };
   return { ok: true };
 }

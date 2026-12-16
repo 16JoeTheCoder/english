@@ -6,13 +6,14 @@ import { me } from '../lib/auth';
 import { Icon } from '../components/Icon';
 import { useTitle, toast } from '../components/ui';
 import { QTYPE_NAMES } from '../../shared/exam';
+import { Bench } from './AdminBench';
 
 type Route = { id: string; on: boolean };
 type Limits = { free: number; pro: number; global: number; tts: number };
 type State = {
   me: { email: string; via: 'cf-access' | 'firebase-admin' };
   health: { accessConfigured: boolean; masterKey: boolean; nvidia: string | null; r2: boolean; ai: boolean; adminEmails: number; rows: Record<string, number> };
-  key: { last4: string; at: number } | null; ocKey: { last4: string; at: number } | null; ocBase: string; difficulty: string; routes: Route[]; stats: Record<string, { calls: number; errors: number; p50: number | null }>;
+  key: { last4: string; at: number } | null; ocKey: { last4: string; at: number } | null; ocBase: string; difficulty: string; routes: Route[]; defaults: Route[]; stats: Record<string, { calls: number; errors: number; p50: number | null }>;
   limits: Limits; users: any[]; log: any[]; reports: any[]; usedToday: number; workersAi: string;
 };
 type Deny = { code: string; hint: string; status: number; message: string };
@@ -24,7 +25,7 @@ export function Admin() {
   const [prov, setProv] = useState<'nvidia' | 'opencode'>('nvidia'), [base, setBase] = useState('');
   const [routes, setRoutes] = useState<Route[]>([]), [lim, setLim] = useState<Limits>({ free: 5, pro: 25, global: 150, tts: 400 });
   const [q, setQ] = useState(''), [uf, setUf] = useState('all'), [open, setOpen] = useState<string | null>(null), [act, setAct] = useState<any>(null);
-  const [tab, setTab] = useState<'ops' | 'users' | 'reports'>('ops');
+  const [tab, setTab] = useState<'ops' | 'bench' | 'users' | 'reports'>('ops');
   const load = () => adminApi<State>('state').then(x => { setS(x); setDeny(null); setRoutes(x.routes); setLim(x.limits); })
     .catch((e: ApiError) => { if (e.status === 403) setDeny({ code: e.data?.code || 'UNKNOWN', hint: e.data?.hint || '', status: 403, message: e.message }); else setErr(e.message); });
   useEffect(() => { if (me.value !== undefined) load(); }, [me.value]);
@@ -63,6 +64,7 @@ export function Admin() {
     </section>
     <div class="tabsline" role="tablist">
       <button role="tab" aria-selected={tab === 'ops'} onClick={() => setTab('ops')}>Graders & limits</button>
+      <button role="tab" aria-selected={tab === 'bench'} onClick={() => setTab('bench')}>Band benchmark</button>
       <button role="tab" aria-selected={tab === 'users'} onClick={() => setTab('users')}>Users ({s.users.length})</button>
       <button role="tab" aria-selected={tab === 'reports'} onClick={() => setTab('reports')}>Question reports {openReports > 0 && <span class="badge pen">{openReports}</span>}</button>
     </div>
@@ -70,9 +72,9 @@ export function Admin() {
     {tab === 'ops' && <div class="admingrid">
       <section class="card">
         <h2>Model providers</h2>
-        <div class="seg" role="tablist" aria-label="Provider">{(['nvidia', 'opencode'] as const).map(p => <button key={p} role="tab" aria-selected={prov === p} onClick={() => { setProv(p); setKey(''); }}>{p === 'nvidia' ? 'NVIDIA Build' : 'OpenCode Zen'}</button>)}</div>
+        <div class="seg" role="tablist" aria-label="Provider">{(['nvidia', 'opencode'] as const).map(p => <button key={p} role="tab" aria-selected={prov === p} onClick={() => { setProv(p); setKey(''); }}>{p === 'nvidia' ? 'NVIDIA Build' : 'OpenCode Go'}</button>)}</div>
         {(() => { const k = prov === 'nvidia' ? s.key : s.ocKey; return <>
-          <p class="muted small">{k ? `Saved, ending …${k.last4} (${fmtDate(k.at)}). Encrypted with MASTER_KEY; never shown again.` : prov === 'nvidia' ? 'No key saved. NVIDIA routes are skipped.' : 'No key saved. Get one at opencode.ai (Zen needs credit on the account). OpenCode routes are skipped until then.'}</p>
+          <p class="muted small">{k ? `Saved, ending …${k.last4} (${fmtDate(k.at)}). Encrypted with MASTER_KEY; never shown again.` : prov === 'nvidia' ? 'No key saved. NVIDIA routes are skipped.' : 'No key saved. Use the API key from your OpenCode Go plan (opencode.ai). OpenCode routes are skipped until then.'}</p>
           <div class="row">
             <div class="field" style="flex:1;min-width:220px;margin:0"><label for="k">{k ? 'Replace key' : 'Paste key'}</label>
               <input id="k" type="password" autocomplete="off" placeholder={prov === 'nvidia' ? 'nvapi-…' : 'OpenCode API key'} value={key} onInput={e => setKey(e.currentTarget.value)} /></div>
@@ -95,7 +97,7 @@ export function Admin() {
       </section>
       <section class="card">
         <h2>Grader chain</h2>
-        <p class="muted small">Essays and speaking answers go to number 1 first; on an error or 25 s of silence the next takes over. Stats cover the last 7 days.</p>
+        <p class="muted small">Essays and speaking answers go to number 1 first. Thinking is switched off or kept low. If a model errors, is silent for 20 s, stalls, keeps reasoning without answering, runs past 100 s or returns unreadable JSON, the next one takes over without using another marking. Stats cover the last 7 days.</p>
         <ol class="routes">{routes.map((r, i) => { const st = s.stats[r.id]; return <li key={r.id}>
           <span class="n">{i + 1}</span>
           <label class="check" style="min-height:0"><input type="checkbox" checked={r.on} onChange={e => setRoutes(routes.map(x => x.id === r.id ? { ...x, on: e.currentTarget.checked } : x))} />
@@ -114,6 +116,7 @@ export function Admin() {
             <datalist id="nv">{(models[prov] || []).map(m => <option key={m} value={m} />)}</datalist></div>
           <button class="btn ghost" disabled={!pick || routes.some(r => r.id === pick)} onClick={() => { setRoutes([...routes, { id: pick.trim(), on: true }]); setPick(''); }}>Add</button>
           {!routes.some(r => r.id === s.workersAi) && <button class="btn ghost" onClick={() => setRoutes([...routes, { id: s.workersAi, on: true }])}>Add Workers AI</button>}
+          <button class="btn ghost" disabled={JSON.stringify(routes) === JSON.stringify(s.defaults)} onClick={() => setRoutes(s.defaults)}>Use recommended order</button>
           <button class="btn" disabled={!dirty} onClick={() => run(adminApi('routes', { routes }), 'Grader order saved.')}>Save order</button>
         </div>
       </section>
@@ -135,6 +138,8 @@ export function Admin() {
         </tbody></table></div>
       </section>
     </div>}
+
+    {tab === 'bench' && <Bench routes={routes} onErr={setErr} />}
 
     {tab === 'users' && <section>
       <div class="row" style="margin-bottom:12px;align-items:center">

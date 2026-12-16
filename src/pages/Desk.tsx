@@ -3,7 +3,9 @@ import { profile, countdown, loadProfile, type Profile, type Weak } from '../lib
 import { reloadUser } from '../lib/auth';
 import { fmtBand, fmtDate } from '../lib/api';
 import { Icon } from '../components/Icon';
-import { Meter, useTitle } from '../components/ui';
+import { Meter, Modal, useTitle } from '../components/ui';
+import { sessions, dropSession, type Session } from '../lib/sessions';
+import { nav } from '../lib/router';
 import { rung } from '../../shared/bands';
 import { QTYPE_NAMES, type QType } from '../../shared/exam';
 import { game } from '../../shared/game';
@@ -85,6 +87,25 @@ function todaysSet(p: Profile) {
   return out.filter((x, i) => out.findIndex(y => y.href === x.href) === i).slice(0, 3);
 }
 
+/** Centred "pick up where you left off" prompt: unfinished work in this browser, up to 4, once per visit. */
+function Resume() {
+  const [list, setList] = useState<Session[]>(() => sessionStorage.getItem('bm:resumed') ? [] : sessions());
+  if (!list.length) return null;
+  const close = () => { sessionStorage.setItem('bm:resumed', '1'); setList([]); };
+  const ago = (t: number) => { const m = Math.round((Date.now() - t) / 60000); return m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : fmtDate(t); };
+  return <Modal label="Continue your session" onClose={close} center class="resume">
+    <div class="mhead"><p class="eyebrow">Welcome back</p><h2 style="margin:0">Continue where you left off?</h2></div>
+    <div class="mbody">
+      <ul class="resumelist">{list.map(x => <li key={x.id}>
+        <div style="min-width:0"><b>{x.title}</b><span class="small muted">{x.detail ? `${x.detail} · ` : ''}{ago(x.at)}</span></div>
+        <button class="btn sm" onClick={() => { close(); nav(x.href); }}>Continue</button>
+        <button class="iconbtn" aria-label={`Forget ${x.title}`} title="Forget this one" onClick={() => { dropSession(x.id); const l = list.filter(y => y.id !== x.id); l.length ? setList(l) : close(); }}><Icon name="x" size={16} /></button>
+      </li>)}</ul>
+      <button class="link small" style="margin-top:12px" onClick={close}>Not now</button>
+    </div>
+  </Modal>;
+}
+
 export function Desk() {
   useTitle('Desk');
   const p = profile.value;
@@ -97,6 +118,7 @@ export function Desk() {
   const lastIdx = p.streak.last ? Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(p.streak.last)) / 864e5) : 99;
 
   return <div class="wrap page desk2">
+    <Resume />
     <header class="pagehead">
       <div><p class="eyebrow">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
         <h1>{hello}.</h1>

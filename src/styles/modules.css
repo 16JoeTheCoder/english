@@ -167,3 +167,9 @@
 @media (prefers-reduced-motion: reduce) { .bandchart *, .gamerow * { animation: none !important; } }
 @media (max-width: 1000px) { .gamerow { grid-template-columns: 1fr 1fr; } .gamerow .lvl { grid-column: 1 / -1; } }
 @media (max-width: 620px) { .gamerow { grid-template-columns: 1fr; } }
+
+/* Desk: continue-session prompt */
+.resumelist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.resumelist li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+.resumelist li > div { flex: 1; display: grid; gap: 2px; }
+.resumelist b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

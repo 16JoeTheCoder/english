@@ -18,3 +18,10 @@
 2026-12-16. Speaking marking moved out: the app lists verified free AI examiners and keeps the copy-paste examiner prompt and band log. Shadowing, coach and /api/speaking/upgrade removed.
 2026-12-16. Installable PWA. The service worker never caches /api or Firebase paths; pages are network-first, hashed assets cache-first.
 2026-12-16. Mobile signed-in nav is a bottom bar: Desk, Reading, centre Search (command palette), Writing, More sheet.
+2026-12-16. Grader v2: short firm prompt; thinking off (Nemotron/Qwen enable_thinking false, Inkling reasoning_effort none, others low) and JSON mode where supported, retried plain on a 400. Paragraphs are split from blank lines in code, sentence numbers computed in code.
+2026-12-16. Each model gets a budget in the browser (25 s stall, 100 s total, about 9k characters of reasoning with no answer, unreadable JSON); then the browser asks /api/grade for the next model with a signed resume ticket (HMAC of uid+expiry, 15 min) so it costs no second marking. Replaces the old whole-grade retry.
+2026-12-16. Default chain: Inkling 2 Small, Nemotron 3.5 Lightning, Qwen 4, Nemotron 3.5 Super VL, MiniMax M3.1 Flash, Workers AI. Nemotron 3 Super was retired from NVIDIA's catalog and is remapped.
+2026-12-16. OpenCode moved from Zen to the Go plan (base https://opencode.ai/zen/go/v1); model list comes live from its /models so truncated names in the UI don't matter. NVIDIA and OpenCode share one priority list.
+2026-12-16. Band benchmark in /admin stores samples and runs in D1 (0003). Runs go one model at a time with the real grader prompt, two in parallel from the browser.
+2026-12-16. Unfinished sessions live in localStorage (bm:sessions, newest 4). Entries are validated against the saved work when read, so finished work drops out without every page having to clear it.
+2026-12-16. Writing layout: task on top, answer below, planning pad on the left. The pad stays on the device and is never sent.

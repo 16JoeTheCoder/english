@@ -1,3 +1,4 @@
+import { touchSession } from '../lib/sessions';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { task1, task2, t1Prompt, T2_TAIL, poolFor } from '../../shared/content';
 import { profile } from '../lib/profile';
@@ -18,7 +19,7 @@ const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 export function WriteMock() {
   useTitle('Writing mock');
   const [s, setS] = useState<S>(() => { try { return JSON.parse(localStorage.getItem(KEY) || ''); } catch { return { t1: pick(poolFor(task1, profile.value?.writing_level ?? 2)).id, t2: pick(poolFor(task2, profile.value?.writing_level ?? 2)).id, e1: '', e2: '' }; } });
-  const save = (x: S) => { setS(x); localStorage.setItem(KEY, JSON.stringify(x)); };
+  const save = (x: S) => { setS(x); localStorage.setItem(KEY, JSON.stringify(x)); touchSession({ id: KEY, title: 'Writing mock', href: '/write/mock', detail: `${words(x.e1) + words(x.e2)} words so far` }); };
   const done = !!s.bands?.t1 && !!s.bands?.t2;
   const { left, reset } = useCountdown(KEY + ':t', 3600, !done);
   const [tab, setTab] = useState<'t1' | 't2'>('t1'), [view, setView] = useState<'prompt' | 'write'>('prompt');

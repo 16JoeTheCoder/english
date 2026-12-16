@@ -24,7 +24,7 @@ export function toast(m: string) { toastMsg.value = m; clearTimeout(toastTimer);
 export const Toast = () => toastMsg.value ? <div class="toast" role="status">{toastMsg.value}</div> : null;
 
 // ---- Modal: focus-trapped, Esc closes, scrim click closes ----
-export function Modal({ onClose, label, children, class: cls = '' }: { onClose: () => void; label: string; children: ComponentChildren; class?: string }) {
+export function Modal({ onClose, label, children, class: cls = '', center }: { onClose: () => void; label: string; children: ComponentChildren; class?: string; center?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const prev = document.activeElement as HTMLElement | null;
@@ -43,7 +43,7 @@ export function Modal({ onClose, label, children, class: cls = '' }: { onClose: 
     document.body.style.overflow = 'hidden';
     return () => { removeEventListener('keydown', key); document.body.style.overflow = ''; prev?.focus?.(); };
   }, []);
-  return <div class="scrim" onMouseDown={e => e.target === e.currentTarget && onClose()}>
+  return <div class={`scrim ${center ? 'center' : ''}`} onMouseDown={e => e.target === e.currentTarget && onClose()}>
     <div ref={box} class={`modal ${cls}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1}>{children}</div>
   </div>;
 }
