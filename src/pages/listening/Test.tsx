@@ -1,3 +1,4 @@
+import { touchSession } from '../../lib/sessions';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import '../../styles/exam.css';
 import '../../styles/listening.css';
@@ -40,7 +41,7 @@ function Runner({ t, drill, baseId }: { t: LT; drill?: string; baseId: string })
   const fresh: Saved = { answers: {}, flagged: [], mode: 'exam', stage: 'intro', part: 0 };
   const [s, setS] = useState<Saved>(() => { try { const x = JSON.parse(localStorage.getItem(key) || '') as Saved; return x.stage === 'running' || x.stage === 'check' ? { ...x, stage: 'intro' } : x; } catch { return fresh; } });
   const sRef = useRef(s); sRef.current = s;
-  const save = (x: Partial<Saved>) => { const n = { ...sRef.current, ...x }; sRef.current = n; setS(n); localStorage.setItem(key, JSON.stringify(n)); };
+  const save = (x: Partial<Saved>) => { const n = { ...sRef.current, ...x }; sRef.current = n; setS(n); localStorage.setItem(key, JSON.stringify(n)); touchSession({ id: key, title: t.title, href: location.pathname + location.search, detail: `Listening · ${Object.keys(n.answers).length} answered` }); };
   const [phase, setPhase] = useState<'prep' | 'audio' | 'idle'>('idle'), [count, setCount] = useState(0), [line, setLine] = useState(-1);
   const [rate, setRate] = useState(1), [loop, setLoop] = useState(false), [playing, setPlaying] = useState(false), [vol, setVol] = useState(1);
   const [source, setSource] = useState<Source | null>(null), [confirm, setConfirm] = useState(false), [report, setReport] = useState<number | null>(null);

@@ -126,21 +126,63 @@ export async function loadKey(env: Env, name: KeyName = 'nvidia_key'): Promise<s
 export type Route = { id: string; on: boolean };
 export const WORKERS_AI = 'workers-ai/@cf/openai/gpt-oss-120b';
 export const DEFAULT_ROUTES: Route[] = [
-  { id: 'nvidia/nemotron-3-super-120b-a12b', on: true },
   { id: 'thinkingmachines/inkling-2-small', on: true },
+  { id: 'nvidia/nemotron-3.5-lightning-30b-a3b', on: true },
+  { id: 'qwen/qwen4-35b-a3b', on: true },
+  { id: 'nvidia/nemotron-3.5-super-vl-120b-a12b', on: true },
+  { id: 'minimaxai/minimax-m3.1-flash', on: true },
   { id: WORKERS_AI, on: true },
 ];
-// ---- Upstream providers: route ids starting "opencode/" go to OpenCode Zen, everything else (except Workers AI) to NVIDIA ----
+/** Models NVIDIA has retired, mapped to their successor so an old saved chain keeps working. */
+const RETIRED: Record<string, string> = { 'nvidia/nemotron-3-super-120b-a12b': 'nvidia/nemotron-3.5-super-vl-120b-a12b' };
+export async function getRoutes(env: Env) {
+  const seen = new Set<string>();
+  return (await getSetting<Route[]>(env, 'routes', DEFAULT_ROUTES))
+    .map(r => ({ ...r, id: RETIRED[r.id] || r.id })).filter(r => !seen.has(r.id) && !!seen.add(r.id));
+}
+// ---- Upstream providers: route ids starting "opencode/" go to OpenCode Go, everything else (except Workers AI) to NVIDIA ----
 export const NVIDIA_BASE = 'https://integrate.api.nvidia.com/v1';
-export const OPENCODE_BASE = 'https://opencode.ai/inference/openai/v1';
-export const OPENCODE_MODELS = 'https://opencode.ai/inference/v1/models';
+export const OPENCODE_BASE = 'https://opencode.ai/zen/go/v1';
 export const isOpenCode = (id: string) => id.startsWith('opencode/');
+/** The saved OpenCode base, ignoring the old Zen address from phase 2. */
+export const opencodeBase = async (env: Env) => {
+  const b = await getSetting<string>(env, 'opencode_base', OPENCODE_BASE);
+  return (/\/inference\//.test(b) ? OPENCODE_BASE : b).replace(/\/$/, '');
+};
 /** Resolve a route to its chat endpoint, key and model name. Keys are cached per call site via the passed map. */
 export async function upstream(env: Env, id: string, cache: Map<string, string | null> = new Map()) {
   const oc = isOpenCode(id), name: KeyName = oc ? 'opencode_key' : 'nvidia_key';
   if (!cache.has(name)) cache.set(name, await loadKey(env, name).catch(() => null));
-  const base = oc ? await getSetting<string>(env, 'opencode_base', OPENCODE_BASE) : NVIDIA_BASE;
-  return { url: `${base.replace(/\/$/, '')}/chat/completions`, key: cache.get(name)!, model: oc ? id.slice(9) : id, label: oc ? 'OpenCode' : 'NVIDIA' };
+  const base = oc ? await opencodeBase(env) : NVIDIA_BASE;
+  return { url: `${base}/chat/completions`, key: cache.get(name)!, model: oc ? id.slice(9) : id, label: oc ? 'OpenCode' : 'NVIDIA' };
+}
+/** Chat request body for grading-style calls: thinking off or low, JSON mode where the model has it.
+ * plain=true drops the extras, for a model that rejects them with a 400. */
+export function chatBody(id: string, model: string, messages: unknown[], o: { stream?: boolean; plain?: boolean; maxTokens?: number } = {}) {
+  const b: Record<string, unknown> = { model, messages, stream: !!o.stream, temperature: 0.2, max_tokens: o.maxTokens ?? 4096 };
+  if (o.plain) return b;
+  if (isOpenCode(id)) b.reasoning_effort = 'low';
+  else if (/nemotron|qwen/i.test(id)) { b.chat_template_kwargs = { enable_thinking: false }; b.response_format = { type: 'json_object' }; }
+  else if (/inkling/i.test(id)) { b.reasoning_effort = 'none'; b.response_format = { type: 'json_object' }; }
+  else b.reasoning_effort = 'low';
+  return b;
+}
+/** POST a chat body; on 400/422 (a model that rejects an extra field) retry once with the plain body. */
+export async function chatFetch(ep: { url: string; key: string }, id: string, model: string, messages: unknown[], o: { stream?: boolean; maxTokens?: number; signal?: AbortSignal } = {}) {
+  const go = (plain: boolean) => fetch(ep.url, { method: 'POST', signal: o.signal,
+    headers: { authorization: `Bearer ${ep.key}`, 'content-type': 'application/json', ...(o.stream ? { accept: 'text/event-stream' } : {}) },
+    body: JSON.stringify(chatBody(id, model, messages, { ...o, plain })) });
+  const r = await go(false);
+  return r.status === 400 || r.status === 422 ? go(true) : r;
+}
+
+// ---- Resume ticket: lets the browser move a grading to the next model without spending another marking ----
+const hmacKey = (env: Env) => crypto.subtle.importKey('raw', unb64(env.MASTER_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+const sig = async (env: Env, msg: string) => b64(new Uint8Array(await crypto.subtle.sign('HMAC', await hmacKey(env), new TextEncoder().encode(msg)))).replace(/[+/=]/g, '');
+export async function ticket(env: Env, uid: string) { const exp = now() + 15 * 60_000; return `${exp}.${await sig(env, `${uid}.${exp}`)}`; }
+export async function ticketOk(env: Env, uid: string, t: unknown) {
+  const [exp, s] = String(t || '').split('.');
+  return Number(exp) > now() && !!s && s === await sig(env, `${uid}.${exp}`);
 }
 export type Limits = { free: number; pro: number; global: number; tts: number };
 export const DEFAULT_LIMITS: Limits = { free: 5, pro: 25, global: 150, tts: 400 };
@@ -224,31 +266,31 @@ export async function touchWeak(env: Env, uid: string, skill: string, tallies: {
 }
 
 // ---- Non-streaming call through the grader chain (speaking upgrades, admin tests) ----
-export async function complete(env: Env, messages: { role: string; content: string }[], maxTokens = 3000): Promise<{ text: string; route: string } | null> {
-  const routes = (await getSetting<Route[]>(env, 'routes', DEFAULT_ROUTES)).filter(r => r.on);
+/** only: try just these route ids. A grading-style call (bench) passes a longer timeout and gets the raw text back too. */
+export async function complete(env: Env, messages: { role: string; content: string }[], maxTokens = 3000, only?: string[], timeoutMs = 60_000, uncut = false): Promise<{ text: string; route: string; raw: string } | null> {
+  const routes = only ? only.map(id => ({ id, on: true })) : (await getRoutes(env)).filter(r => r.on);
   const keys = new Map<string, string | null>();
   for (const r of routes) {
     const t0 = now();
     try {
       let text = '';
       if (r.id === WORKERS_AI) {
-        const res: any = await env.AI.run('@cf/openai/gpt-oss-120b' as any, { messages, max_tokens: maxTokens, temperature: 0.4 } as any);
+        const res: any = await env.AI.run('@cf/openai/gpt-oss-120b' as any, { messages, max_tokens: maxTokens, temperature: 0.2 } as any);
         text = res?.response ?? res?.choices?.[0]?.message?.content ?? res?.output?.flatMap?.((o: any) => o?.content || []).map((c: any) => c?.text || '').join('') ?? '';
       } else {
         const u = await upstream(env, r.id, keys);
         if (!u.key) throw new Error(`no ${u.label} key set in /admin`);
-        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 45_000);
-        const up = await fetch(u.url, { method: 'POST', signal: ctl.signal,
-          headers: { authorization: `Bearer ${u.key}`, 'content-type': 'application/json' },
-          body: JSON.stringify({ model: u.model, messages, temperature: 0.4, max_tokens: maxTokens }) });
+        const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), timeoutMs);
+        const up = await chatFetch({ url: u.url, key: u.key }, r.id, u.model, messages, { maxTokens, signal: ctl.signal });
         clearTimeout(timer);
-        if (!up.ok) throw new Error(`HTTP ${up.status}`);
+        if (!up.ok) throw new Error(`HTTP ${up.status} ${(await up.text().catch(() => '')).slice(0, 120)}`);
         text = (await up.json<any>())?.choices?.[0]?.message?.content || '';
       }
-      text = String(text).replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-      if (!text) throw new Error('empty answer');
+      const raw = String(text);
+      text = raw.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      if (!text && !uncut) throw new Error('empty answer');
       await logRoute(env, 'system', r.id, true, undefined, now() - t0);
-      return { text, route: r.id };
+      return { text, route: r.id, raw };
     } catch (e: any) {
       await logRoute(env, 'system', r.id, false, String(e?.name === 'AbortError' ? 'timeout' : e?.message || e).slice(0, 200), now() - t0);
     }

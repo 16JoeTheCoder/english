@@ -50,10 +50,10 @@ Cloudflare: the account that owns the josefyang.com zone. Site: https://english.
 1. Open https://english.josefyang.com, create an account with email, confirm the verification email arrives, verify.
 2. Sign in with Google.
 3. Open /admin: Access should ask for a one-time PIN, then the admin page loads.
-4. Paste the NVIDIA key, press Test key. Load the model list. Check that the order is
-   1 `nvidia/nemotron-3-super-120b-a12b`, 2 `thinkingmachines/inkling-2-small`, 3 Workers AI.
-5. Submit a 250-word Task 2 essay. Note whether "Examiner's working" shows live text (thinking streams)
-   and which grader marked it (shown on the result). Then switch Nemotron off, grade again, and confirm Inkling marks it.
+4. Paste the NVIDIA key, press Test key. Load the model list. Check that the order matches the recommended
+   order in section 5.
+5. Submit a 250-word Task 2 essay and note which grader marked it (shown on the result). Then switch that model off,
+   grade again, and confirm the next one marks it.
 6. Switch both NVIDIA models off and grade once to confirm Workers AI works, then switch them back on.
 
 ## 4. Phase 2 update (2026-12-16)
@@ -76,6 +76,27 @@ Smoke test (report each):
 6. Listening Part 1 starts audio within about a second of pressing play.
 7. `/manifest.webmanifest`, `/sw.js` and `/icons/icon-192.png` return 200; Chrome on Android offers Install;
    on a phone the signed-in bottom bar shows Search in the centre.
+
+## 5. Phase 3 update (2026-12-16)
+
+One new D1 migration, `0003_bench.sql` (benchmark tables). No new secrets. Firebase is unchanged.
+
+1. `npm ci`, then `npm run db:migrate` (applies 0003 to the remote `bandmate` D1; idempotent).
+2. Build and deploy as in step 2.6.
+3. /admin > Graders & limits: press **Use recommended order**, then **Save order**. Recommended: Inkling 2 Small,
+   Nemotron 3.5 Lightning, Qwen 4, Nemotron 3.5 Super VL, MiniMax M3.1 Flash, Workers AI. A saved chain that still
+   holds the retired `nvidia/nemotron-3-super-120b-a12b` is mapped to Nemotron 3.5 Super VL automatically.
+4. OpenCode Go (optional): /admin > Model providers > OpenCode Go, paste the Go plan API key, keep the base URL
+   `https://opencode.ai/zen/go/v1` (an old Zen URL saved in phase 2 is ignored), switch the picker to OpenCode, focus
+   the Add box to load the live model list, add models, put them in the order you want, Save order.
+
+Smoke test (report each):
+1. `/admin` > Test the whole chain passes.
+2. Submit a 250-word Task 2 essay: the marking screen names the model, and the result arrives in under about a minute.
+3. /admin > Band benchmark: save one sample, Run it against one model; a band, the difference and the time appear,
+   and clicking the band shows the raw answer.
+4. Start a Task 2 draft, go to the Desk in a new tab: the centred "Continue where you left off?" box lists it.
+5. /write/2 shows the task on top, the answer box below, and the planning pad on the left (toggle in the top bar).
 
 ## Local dev
 

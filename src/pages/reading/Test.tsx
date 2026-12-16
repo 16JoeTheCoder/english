@@ -1,3 +1,4 @@
+import { touchSession } from '../../lib/sessions';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import '../../styles/exam.css';
 import { loadReading, loadAllReading } from '../../lib/content';
@@ -54,7 +55,7 @@ function Workspace({ t, drill }: { t: RT; drill?: string }) {
   const secs = drill ? 10 * 60 : 60 * 60;
   const [s, setS] = useState<Saved>(() => { try { return JSON.parse(localStorage.getItem(key) || '') as Saved; } catch { return { answers: {}, flagged: [], hls: [] }; } });
   const sRef = useRef(s); sRef.current = s;
-  const save = (x: Saved) => { sRef.current = x; setS(x); localStorage.setItem(key, JSON.stringify(x)); };
+  const save = (x: Saved) => { sRef.current = x; setS(x); localStorage.setItem(key, JSON.stringify(x)); touchSession({ id: key, title: t.title, href: location.pathname + location.search, detail: `Reading · ${Object.keys(x.answers).length} answered` }); };
   const patch = (f: (o: Saved) => Partial<Saved>) => save({ ...sRef.current, ...f(sRef.current) });
   const [pi, setPi] = useState(0), [mtab, setMtab] = useState<'passage' | 'questions'>('passage');
   const [cur, setCur] = useState<number | null>(null), [confirm, setConfirm] = useState(false), [report, setReport] = useState<number | null>(null);

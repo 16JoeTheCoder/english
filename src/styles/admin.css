@@ -23,3 +23,10 @@
 .dimrow { opacity: .6; }
 @media (max-width: 1100px) { .health { grid-template-columns: repeat(3, 1fr); } .hc:nth-child(4) { border-left: 0; } .hc:nth-child(n+4) { border-top: 1px solid var(--rule); } .hc.rows { grid-column: 1 / -1; border-left: 0; } }
 @media (max-width: 860px) { .admingrid { grid-template-columns: 1fr; } .health { grid-template-columns: 1fr 1fr; } .hc:nth-child(odd) { border-left: 0; } .hc:nth-child(even) { border-left: 1px solid var(--rule); } .hc:nth-child(n+3) { border-top: 1px solid var(--rule); } .limgrid, .uact { grid-template-columns: 1fr; } }
+.bench { display: grid; gap: 20px; }
+.bench h2 { font-size: 1.2rem; }
+.bench textarea.input { width: 100%; font: .95rem/1.6 var(--serif); }
+.bench td.row { align-items: center; }
+.diff { font-size: .78rem; color: var(--graphite); } .diff.ok { color: var(--ok); } .diff.bad { color: var(--bad); }
+.modal.wide { width: min(880px, 100%); }
+.rawpre { white-space: pre-wrap; word-break: break-word; font: .8rem/1.5 var(--mono); max-height: 60vh; overflow: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 12px; }

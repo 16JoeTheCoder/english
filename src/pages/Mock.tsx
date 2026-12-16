@@ -1,3 +1,4 @@
+import { touchSession } from '../lib/sessions';
 import { useEffect, useState } from 'preact/hooks';
 import '../styles/modules.css';
 import { api, fmtBand, fmtDate } from '../lib/api';
@@ -35,6 +36,7 @@ export function Mock(_: { run: boolean }) {
     ['reading:' + pickR, 'listening:' + pickL, 'writemock'].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k + ':t'); });
     const x: M = { started: Date.now(), listening: pickL, reading: pickR, bands: {} };
     localStorage.setItem(KEY, JSON.stringify(x)); setM(x);
+    touchSession({ id: KEY, title: 'Full mock', href: '/mock', detail: 'Listening, reading and writing' });
   };
   const speaking = profile.value?.skills.speaking.band ?? null;
   const all = m && STAGES.every(s => m.bands[s.k] != null);

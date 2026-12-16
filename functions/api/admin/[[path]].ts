@@ -1,5 +1,7 @@
-import { json, fail, verifyAdmin, getSetting, setSetting, saveKey, loadKey, today, getLimits, accessConfigured, complete,
-  upstream, DEFAULT_ROUTES, WORKERS_AI, NVIDIA_BASE, OPENCODE_BASE, OPENCODE_MODELS, type Env, type Route, type KeyName } from '../../_lib';
+import { json, fail, verifyAdmin, setSetting, saveKey, loadKey, today, getLimits, accessConfigured, complete, getSetting, getRoutes, opencodeBase,
+  upstream, DEFAULT_ROUTES, WORKERS_AI, NVIDIA_BASE, type Env, type Route, type KeyName } from '../../_lib';
+import { SYSTEM, buildUser, check, levelNote } from '../../../shared/grade';
+import { LEVEL } from '../../../shared/content';
 
 const DIFFS = ['auto', 'easy', 'standard', 'hard'];
 const p50 = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); return s[Math.floor(s.length / 2)]; };
@@ -40,7 +42,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
         rows: { users: await count('users'), attempts: await count('attempts'), skill_attempts: await count('skill_attempts'), vocab_bank: await count('vocab_bank'), question_reports: await count('question_reports') },
       },
       key: k ? { last4: k.last4, at: k.at } : null, ocKey: ok ? { last4: ok.last4, at: ok.at } : null,
-      ocBase: await getSetting(env, 'opencode_base', OPENCODE_BASE), difficulty: await getSetting(env, 'writing_difficulty', 'auto'), routes: await getSetting(env, 'routes', DEFAULT_ROUTES), stats,
+      ocBase: await opencodeBase(env), difficulty: await getSetting(env, 'writing_difficulty', 'auto'), routes: await getRoutes(env), defaults: DEFAULT_ROUTES, stats,
       limits: await getLimits(env), users, log, reports, usedToday: used, workersAi: WORKERS_AI,
     });
   }
@@ -60,7 +62,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
     return json({ ok: r.ok, status: r.status, ms: Date.now() - t, model: id, detail: r.ok ? '' : (await r.text()).slice(0, 300) });
   }
   if (path === 'opencode' && m === 'POST') {
-    const base = String(body.base || OPENCODE_BASE).trim();
+    const base = String(body.base || '').trim() || 'https://opencode.ai/zen/go/v1';
     if (!/^https:\/\/[\w.-]+(\/[\w./-]*)?$/.test(base)) return fail(400, 'Base URL must be an https address.');
     await setSetting(env, 'opencode_base', base.replace(/\/$/, ''));
     return json({ ok: true });
@@ -79,14 +81,14 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
   if (path === 'models' && m === 'GET') {
     const oc = url.searchParams.get('provider') === 'opencode';
     const key = await loadKey(env, oc ? 'opencode_key' : 'nvidia_key').catch(() => null);
-    const r = await fetch(oc ? OPENCODE_MODELS : `${NVIDIA_BASE}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {} });
+    const r = await fetch(`${oc ? await opencodeBase(env) : NVIDIA_BASE}/models`, { headers: key ? { authorization: `Bearer ${key}` } : {} });
     if (!r.ok) return fail(502, `${oc ? 'OpenCode' : 'NVIDIA'} returned ${r.status}.`);
     const ids: string[] = ((await r.json<any>()).data || []).map((x: any) => (oc ? 'opencode/' : '') + String(x.id)).sort();
     return json(ids);
   }
   if (path === 'routes' && m === 'POST') {
     const routes: Route[] = (Array.isArray(body.routes) ? body.routes : [])
-      .filter((r: any) => typeof r?.id === 'string' && /^[\w.@/-]{3,120}$/.test(r.id)).slice(0, 8)
+      .filter((r: any) => typeof r?.id === 'string' && /^[\w.@/:-]{3,120}$/.test(r.id)).slice(0, 16)
       .map((r: any) => ({ id: r.id, on: !!r.on }));
     if (!routes.some(r => r.on)) return fail(400, 'Keep at least one grader switched on.');
     await setSetting(env, 'routes', routes);
@@ -120,5 +122,42 @@ export const onRequest: PagesFunction<Env> = async ({ request, env, params }) =>
     await env.DB.prepare('UPDATE question_reports SET status=? WHERE id=?').bind(status, Number(body.id) | 0).run();
     return json({ ok: true });
   }
+  // ---- Band benchmark: sample essays with an expected band, sent straight to one model at a time ----
+  if (path === 'bench' && m === 'GET') {
+    const samples = (await env.DB.prepare('SELECT id,task,prompt_id,expected,label,essay,created_at FROM bench_samples ORDER BY id DESC LIMIT 200').all()).results;
+    const runs = (await env.DB.prepare('SELECT id,sample_id,route,expected,band,bands,ok,ms,error,created_at FROM bench_runs ORDER BY id DESC LIMIT 400').all()).results;
+    return json({ samples, runs });
+  }
+  if (path === 'bench/sample' && m === 'POST') {
+    const task = body.task === 'T1' ? 'T1' : 'T2', essay = String(body.essay || '').trim(), expected = Math.round(Number(body.expected) * 2) / 2;
+    if (!buildUser(task, String(body.promptId || ''), essay)) return fail(400, 'Pick a prompt for the sample.');
+    if (essay.length < 40 || essay.length > 12_000 || !(expected >= 0 && expected <= 9)) return fail(400, 'Paste an essay and an expected band from 0 to 9.');
+    const r = await env.DB.prepare('INSERT INTO bench_samples (task,prompt_id,expected,label,essay,created_at) VALUES (?,?,?,?,?,?)')
+      .bind(task, String(body.promptId), expected, String(body.label || '').slice(0, 80) || null, essay, Date.now()).run();
+    return json({ ok: true, id: r.meta.last_row_id });
+  }
+  if (path === 'bench/delete' && m === 'POST') {
+    const id = Number(body.id) | 0;
+    await env.DB.batch([env.DB.prepare('DELETE FROM bench_runs WHERE sample_id=?').bind(id), env.DB.prepare('DELETE FROM bench_samples WHERE id=?').bind(id)]);
+    return json({ ok: true });
+  }
+  if (path === 'bench/run' && m === 'POST') {
+    const smp = await env.DB.prepare('SELECT * FROM bench_samples WHERE id=?').bind(Number(body.sampleId) | 0).first<any>();
+    const route = String(body.route || '');
+    if (!smp || !route) return fail(400, 'Unknown sample or model.');
+    const messages = [{ role: 'system', content: SYSTEM + levelNote(LEVEL[smp.prompt_id] ?? 2) }, { role: 'user', content: buildUser(smp.task, smp.prompt_id, smp.essay)! }];
+    const t = Date.now(), out = await complete(env, messages, 4096, [route], 100_000, true);
+    const res = out ? check(out.text, smp.task, smp.essay) : null, ms = Date.now() - t;
+    const error = !out ? (out === null ? 'no answer (see Recent model calls)' : '') : !res ? 'unreadable JSON' : null;
+    const row = { sample_id: smp.id, route, expected: smp.expected, band: res?.band ?? null, bands: res ? JSON.stringify(res.bands) : null, ok: res ? 1 : 0, ms, error };
+    await env.DB.prepare('INSERT INTO bench_runs (sample_id,route,expected,band,bands,ok,ms,raw,error,created_at) VALUES (?,?,?,?,?,?,?,?,?,?)')
+      .bind(row.sample_id, route, row.expected, row.band, row.bands, row.ok, ms, (out?.raw ?? '').slice(0, 60_000), error, Date.now()).run();
+    return json({ ...row, raw: out?.raw ?? '' });
+  }
+  if (path === 'bench/raw' && m === 'GET') {
+    const r = await env.DB.prepare('SELECT raw FROM bench_runs WHERE id=?').bind(Number(url.searchParams.get('id')) | 0).first<any>();
+    return json({ raw: r?.raw ?? '' });
+  }
+  if (path === 'bench/clear' && m === 'POST') { await env.DB.prepare('DELETE FROM bench_runs').run(); return json({ ok: true }); }
   return fail(404, 'Unknown admin action.');
 };
