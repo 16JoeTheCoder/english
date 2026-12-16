@@ -6,6 +6,7 @@ import { theme, toggleTheme } from './lib/theme';
 import { Icon, Tick } from './components/Icon';
 import { CommandPalette, paletteOpen } from './components/CommandPalette';
 import { Toast, lazy } from './components/ui';
+import { installState, promptInstall } from './lib/pwa';
 import { SignIn } from './pages/SignIn';
 
 // Each module is its own chunk.
@@ -58,6 +59,8 @@ const NAV: [string, string, string][] = [
 
 export function App() {
   const p = path.value.split('?')[0];
+  const [more, setMore] = useState(false);
+  useEffect(() => { if (!more) return; const k = (e: KeyboardEvent) => e.key === 'Escape' && setMore(false); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [more]);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('rail') === 'min');
   useEffect(() => { if (me.value) loadProfile(); else if (me.value === null) profile.value = null; }, [me.value]);
   // Refresh streak and bands when coming back to the desk.
@@ -103,14 +106,28 @@ export function App() {
         {isAdmin.value && <a href="/admin" {...cur('/admin')} title={collapsed ? 'Admin' : undefined}><Icon name="admin" /><span class="label">Admin</span></a>}
         <div class="foot">
           {pr && !pr.blocked && <span class="sec" style="padding-top:0">{pr.used} of {pr.limit} markings today</span>}
+          {installState.value === 'ready' && <button class="item" onClick={promptInstall} title={collapsed ? 'Install app' : undefined}><Icon name="download" /><span class="label">Install app</span></button>}
           <button class="item" onClick={() => { signOut(); nav('/'); }} title={collapsed ? 'Sign out' : undefined}><Icon name="logout" /><span class="label">Sign out</span></button>
         </div>
       </nav>}
       <main id="main" class="content" tabIndex={-1}>{r.page}</main>
     </div>
-    {shell && <nav class="tabbar" aria-label="Skills">
-      {NAV.slice(0, 5).map(([to, label, icon]) => <a key={to} href={to} {...cur(to)}><Icon name={icon} />{label}</a>)}
+    {shell && <nav class="tabbar" aria-label="App">
+      {NAV.slice(0, 2).map(([to, label, icon]) => <a key={to} href={to} {...cur(to)}><Icon name={icon} />{label}</a>)}
+      <button class="tab-search" onClick={() => (paletteOpen.value = true)} aria-label="Search tests, drills and skills"><span><Icon name="search" /></span>Search</button>
+      <a href="/write/2" {...cur('/write/2')}><Icon name="writing" />Writing</a>
+      <button onClick={() => setMore(true)} aria-expanded={more} aria-haspopup="dialog"><Icon name="menu" />More</button>
     </nav>}
+    {shell && more && <div class="scrim sheet-scrim" onClick={e => e.target === e.currentTarget && setMore(false)}>
+      <div class="sheet" role="dialog" aria-modal="true" aria-label="More" onClick={e => (e.target as HTMLElement).closest('a,button') && setMore(false)}>
+        <i class="grab" aria-hidden="true" />
+        {NAV.slice(2).filter(n => n[0] !== '/write/2').concat([['/history', 'History & vocab', 'history'], ['/settings', 'Settings', 'settings']] as typeof NAV)
+          .concat(isAdmin.value ? [['/admin', 'Admin', 'admin']] as typeof NAV : [])
+          .map(([to, label, icon]) => <a key={to} href={to} {...cur(to)}><Icon name={icon} />{label}</a>)}
+        {installState.value === 'ready' && <button onClick={promptInstall}><Icon name="download" />Install app</button>}
+        <button onClick={() => { signOut(); nav('/'); }}><Icon name="logout" />Sign out</button>
+      </div>
+    </div>}
     {needsOnboarding && <Onboarding />}
     <CommandPalette />
     <Toast />
